@@ -12,7 +12,7 @@ const zaRadnju = async (env, db) => (db && await podesavanje(db, 'email').catch(
 function stavke(ulaz, iz) {
   if (!Array.isArray(ulaz) || !ulaz.length || ulaz.length > 100) return { greska: gr('Korpa je prazna.') };
   const s = [];
-  for (const x of ulaz) { const c = Object.hasOwn(CENE, x.id) && CENE[x.id], i = iz?.v[x.id], q = Math.floor(+x.q); if (!c || (i ? i.n : c[4]) || iz?.s.includes(c[3])) return { greska: gr('Neki proizvod više nije dostupan.', 409, { cene: true }) }; if (!(q >= 1 && q <= 99)) return { greska: gr('Neispravna količina.') }; s.push({ id: x.id, h: c[3], n: c[0], v: c[1], c: i ? i.c : c[2], q, m: Object.entries(nazivi).filter(([a]) => x.m?.[a]).map(([a, b]) => `${b}: ${t(x.m[a], 80)}`) }); }
+  for (const x of ulaz) { const c = Object.hasOwn(CENE, x.id) && CENE[x.id], i = iz?.v[x.id], q = Math.floor(+x.q); if (!c || (i ? i.n : c[4]) || iz?.s.includes(c[3])) return { greska: gr('Neki proizvod više nije dostupan.', 409, { cene: true }) }; if (!(q >= 1 && q <= 999)) return { greska: gr('Neispravna količina.') }; s.push({ id: x.id, h: c[3], n: c[0], v: c[1], c: i ? i.c : c[2], q, m: Object.entries(nazivi).filter(([a]) => x.m?.[a]).map(([a, b]) => `${b}: ${t(x.m[a], 80)}`) }); }
   return { s, zbir: s.reduce((a, x) => a + x.c * x.q, 0) };
 }
 async function porudzbina(d, env, ctx, osnova) {
