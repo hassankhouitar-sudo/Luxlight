@@ -4,7 +4,7 @@ import { din } from './baza.js';
 export const e = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export async function posalji(env, { na, naslov, html, odgovor }) {
   if (!env.RESEND_API_KEY) throw Error('email nije podesen');
-  const r = await fetch(env.RESEND_URL || 'https://api.resend.com/emails', { method: 'POST', headers: { authorization: 'Bearer ' + env.RESEND_API_KEY, 'content-type': 'application/json' }, body: JSON.stringify({ from: env.EMAIL_SA || 'LuxLight <porudzbine@luxlight.rs>', to: [na], subject: naslov, html: okvir(html), ...(odgovor ? { reply_to: odgovor } : {}) }) });
+  const r = await fetch(env.RESEND_URL || 'https://api.resend.com/emails', { method: 'POST', headers: { authorization: 'Bearer ' + env.RESEND_API_KEY, 'content-type': 'application/json' }, body: JSON.stringify({ from: env.EMAIL_SA || 'LuxLight <porudzbine@mail.luxlight.rs>', to: [na], subject: naslov, html: okvir(html), ...(odgovor ? { reply_to: odgovor } : {}) }) });
   if (!r.ok) throw Error('email ' + r.status);
 }
 const okvir = h => `<div style="background:#f4f2ec;padding:24px 12px"><div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;background:#fff;color:#1c1f24;line-height:1.55;border-top:3px solid #b07d0a;padding:28px"><p style="margin:0 0 18px;font-family:Georgia,serif;font-size:22px"><span style="color:#b07d0a">Lux</span>Light</p>${h}</div></div>`;

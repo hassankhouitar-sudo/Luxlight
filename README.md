@@ -6,7 +6,7 @@ Ceo sajt luxlight.rs kao obične stranice, plus mali program (Cloudflare Worker)
 
 1. **GitHub**: ubaci ovaj folder u privatni repozitorijum `luxlight`.
 2. **Cloudflare**: Workers & Pages > Create > Import a repository > `luxlight`. Build komanda: `npm run build`, deploy komanda: `npx wrangler deploy`. Dobijaš privremenu adresu `luxlight.<nalog>.workers.dev`.
-3. **Resend** (slanje emailova): dodaj domen `luxlight.rs`, upiši DNS zapise koje traži, pa napravi API ključ.
+3. **Resend** (slanje emailova): dodaj domen `mail.luxlight.rs` (poddomen, jer `luxlight.rs` zapise već koristi Amboras), upiši DNS zapise koje traži, pa napravi API ključ.
 4. U Cloudflare projektu: Settings > Variables and Secrets > dodaj dva *Secret* polja: `RESEND_API_KEY` i `ADMIN_LOZINKA` (lozinka za panel, najmanje 12 znakova, smisli je sam). Korisničko ime je `hassan` i menja se u `wrangler.jsonc` (`ADMIN_KORISNIK`).
 5. Napravi probnu porudžbinu na privremenoj adresi.
 6. Poveži domen `luxlight.rs` i `www.luxlight.rs`: Settings > Domains & Routes.
