@@ -2,9 +2,9 @@
 import { CENE, CFG } from './podaci.js';
 import { baza, sada, dan, t, red, mejl, tel, J, gr, STATUSI, dogadjaj, podesavanje, upisi, izmene, nasumicno, din } from './baza.js';
 import { posalji, zaKupca, kraj, e } from './mejl.js';
-const KOL = '__Host-ll_sesija', TRAJE = 30 * 864e2, enc = new TextEncoder();
-const hmac = async (k, s) => { const c = await crypto.subtle.importKey('raw', enc.encode(k), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']); return [...new Uint8Array(await crypto.subtle.sign('HMAC', c, enc.encode(s)))].map(x => x.toString(16).padStart(2, '0')).join(''); };
-const isto = (a, b) => { if (a.length !== b.length) return false; let r = 0; for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i); return r === 0; };
+import { hmac, isto, sha } from './kripto.js';
+import { kljucevi, uredjaji, ispravan, javi } from './push.js';
+const KOL = '__Host-ll_sesija', TRAJE = 30 * 864e2;
 const spremnaLozinka = env => typeof env.ADMIN_LOZINKA === 'string' && env.ADMIN_LOZINKA.length >= 12;
 const tajna = env => 'sesija:' + env.ADMIN_LOZINKA;
 async function sesija(req, env) { const c = (req.headers.get('cookie') || '').match(/(?:^|;\s*)__Host-ll_sesija=(\d+)\.([0-9a-f]{64})/); return !!c && +c[1] > Date.now() / 1000 && isto(c[2], await hmac(tajna(env), c[1])); }
@@ -82,6 +82,12 @@ export async function admin(p, req, env, ctx) {
   const q = (s, ...b) => db.prepare(s).bind(...b);
   if (sta === 'novo') return J(await q(`SELECT (SELECT COUNT(*) FROM porudzbine WHERE status = 'nova') nove, (SELECT COUNT(*) FROM porudzbine WHERE vidjena = 0) nevidjene, (SELECT MAX(id) FROM porudzbine) poslednja, (SELECT COUNT(*) FROM poruke WHERE resena = 0) poruke`).first());
   if (sta === 'pregled') return pregled(db, u);
+  if (sta === 'vest') { const v = await podesavanje(db, 'vest', ''); return J({ ...(v ? JSON.parse(v) : {}), nove: (await q(`SELECT COUNT(*) n FROM porudzbine WHERE status = 'nova'`).first()).n }); }
+  if (sta === 'push') {
+    if (m === 'GET') return J({ kljuc: (await kljucevi(db)).j, uredjaji: await uredjaji(db) });
+    if (m === 'POST' && deo[0] === 'proba') { const n = await javi(env, db, url.origin, { naslov: 'Obaveštenja rade', tekst: 'Ovako će ti telefon javiti kad stigne porudžbina.', url: '/admin#porudzbine' }); return n ? J({ ok: true, poslato: n }) : gr('Nijedan uređaj nije primio obaveštenje. Isključi ga pa uključi ponovo.', 502); }
+    if (m === 'POST') { const ep = String(d.endpoint || '').slice(0, 1000); if (!ispravan(ep, env)) return gr('Ovaj pregledač ne podržava obaveštenja.'); if ((await q('SELECT COUNT(*) n FROM uredjaji WHERE endpoint != ?', ep).first()).n >= 10) return gr('Najviše 10 uređaja. Ukloni neki pa probaj ponovo.'); await q('INSERT OR REPLACE INTO uredjaji VALUES (?, ?, ?)', ep, t(d.naziv, 60) || 'Uređaj', sada()).run(); return J({ ok: true, id: (await sha(ep)).slice(0, 16) }); }
+    if (m === 'DELETE') { for (const x of (await q('SELECT endpoint FROM uredjaji').all()).results) if ((await sha(x.endpoint)).slice(0, 16) === deo[0]) await q('DELETE FROM uredjaji WHERE endpoint = ?', x.endpoint).run(); return J({ ok: true }); } }
   if (sta === 'porudzbine') return porudzbine(req, env, db, u, deo, d);
   if (sta === 'kupci') { if (deo[0]) { const { results } = await q('SELECT id, vreme, status, placeno, ukupno, ime, prezime, email, telefon, adresa, grad, posta, stavke FROM porudzbine WHERE kljuc = ? ORDER BY id DESC LIMIT 100', deo[0]).all(); return J(results.map(raz)); }
     return J((await q(`SELECT kljuc, ime, prezime, email, telefon, grad, MAX(id) poslednja, MAX(vreme) vreme, COUNT(*) broj, SUM(CASE WHEN ${VAZI} THEN ukupno ELSE 0 END) promet, SUM(status IN ('otkazana', 'vracena')) lose FROM porudzbine GROUP BY kljuc ORDER BY poslednja DESC LIMIT 2000`).all()).results); }
@@ -102,7 +108,8 @@ export async function admin(p, req, env, ctx) {
     if (m === 'PATCH') { await q('UPDATE poruke SET resena = ? WHERE id = ?', d.resena ? 1 : 0, x.id).run(); return J({ ok: true }); }
     if (m === 'POST') { const o = red(d.tekst, 5000); if (!o) return gr('Odgovor je prazan.'); try { await posalji(env, { na: x.email, odgovor: await podesavanje(db, 'email', undefined) || undefined, naslov: 'Re: ' + (x.tema || 'Vaša poruka') + ' | LuxLight', html: `<p style="white-space:pre-line">${e(o)}</p><blockquote style="border-left:3px solid #e5e7eb;margin:18px 0;padding-left:12px;color:#6b7280;white-space:pre-line">${e(x.tekst)}</blockquote>${kraj}` }); } catch { return gr('Email nije poslat. Proveri podešavanje slanja.', 503); } await q('UPDATE poruke SET resena = 1, odgovor = ? WHERE id = ?', o, x.id).run(); return J({ ok: true }); } }
   if (sta === 'napustene') { if (m === 'GET') return J((await q('SELECT * FROM napustene ORDER BY resena, vreme DESC LIMIT 200').all()).results.map(raz)); if (m === 'PATCH') { await q('UPDATE napustene SET resena = ? WHERE id = ?', d.resena ? 1 : 0, deo[0] || '').run(); return J({ ok: true }); } if (m === 'DELETE') { await q('DELETE FROM napustene WHERE id = ?', deo[0] || '').run(); return J({ ok: true }); } }
-  if (sta === 'podesavanja') { if (m === 'GET') return J({ ...Object.fromEntries((await q(`SELECT kljuc, vrednost FROM podesavanja WHERE kljuc != 'verzija'`).all()).results.map(x => [x.kljuc, x.vrednost])), _email: !!env.RESEND_API_KEY, _korisnik: env.ADMIN_KORISNIK || 'hassan', _emailPodrazumevani: env.EMAIL_ZA || CFG.emailPorudzbine, _racun: CFG.racun, _primalac: CFG.primalac, _telefon: CFG.telefon, _sajt: url.origin });
+  if (sta === 'probni-email' && m === 'POST') { if (!env.RESEND_API_KEY) return gr('Slanje emailova još nije podešeno.'); const na = await podesavanje(db, 'email', '') || env.EMAIL_ZA || CFG.emailPorudzbine; try { await posalji(env, { na, naslov: 'Probni email | LuxLight', html: '<h2 style="margin:0 0 10px">Emailovi rade</h2><p>Ovako će ti stizati nove porudžbine, a kupcima potvrde.</p>' }); } catch (x) { return gr(`Resend nije primio poruku (${x.message}). Proveri ključ i da li je domen u Resend-u potvrđen.`, 502); } return J({ ok: true, na }); }
+  if (sta === 'podesavanja') { if (m === 'GET') return J({ ...Object.fromEntries((await q(`SELECT kljuc, vrednost FROM podesavanja WHERE kljuc IN ('email', 'sabloni')`).all()).results.map(x => [x.kljuc, x.vrednost])), _email: !!env.RESEND_API_KEY, _korisnik: env.ADMIN_KORISNIK || 'hassan', _emailPodrazumevani: env.EMAIL_ZA || CFG.emailPorudzbine, _racun: CFG.racun, _primalac: CFG.primalac, _telefon: CFG.telefon, _sajt: url.origin });
     if (m === 'PUT') { if (d.email !== undefined && d.email && !mejl(t(d.email))) return gr('Email nije ispravan.'); const S = ['email', 'sabloni'].filter(k => d[k] !== undefined).map(k => q('INSERT OR REPLACE INTO podesavanja VALUES (?, ?)', k, k === 'sabloni' ? JSON.stringify(d.sabloni).slice(0, 20000) : t(d[k]))); if (S.length) await db.batch(S); return J({ ok: true }); } }
   return gr('Ne postoji', 404);
 }

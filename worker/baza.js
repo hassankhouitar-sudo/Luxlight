@@ -13,13 +13,18 @@ const SEMA = [
   `CREATE TABLE IF NOT EXISTS pokusaji (kljuc TEXT PRIMARY KEY, broj INTEGER NOT NULL, do INTEGER NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS podesavanja (kljuc TEXT PRIMARY KEY, vrednost TEXT NOT NULL)`,
   `INSERT INTO kodovi (kod, tip, vrednost, prva) SELECT 'LUXLIGHT10', 'procenat', 10, 1 WHERE NOT EXISTS (SELECT 1 FROM podesavanja WHERE kljuc = 'verzija')`,
-  `INSERT OR IGNORE INTO podesavanja VALUES ('verzija', '1')`
+  `CREATE INDEX IF NOT EXISTS i_por_email ON porudzbine(lower(email))`,
+  `CREATE TABLE IF NOT EXISTS nalozi (email TEXT PRIMARY KEY, vreme TEXT NOT NULL, ime TEXT, prezime TEXT, telefon TEXT, adresa TEXT, stan TEXT, grad TEXT, opstina TEXT, posta TEXT, omiljeni TEXT NOT NULL DEFAULT '[]')`,
+  `CREATE TABLE IF NOT EXISTS sesije (hes TEXT PRIMARY KEY, email TEXT NOT NULL, istice INTEGER NOT NULL)`, `CREATE INDEX IF NOT EXISTS i_ses ON sesije(email)`,
+  `CREATE TABLE IF NOT EXISTS ulazi (email TEXT PRIMARY KEY, hes TEXT NOT NULL, istice INTEGER NOT NULL, pokusaja INTEGER NOT NULL DEFAULT 0, poslato INTEGER NOT NULL DEFAULT 0, danas INTEGER NOT NULL DEFAULT 0, dan TEXT)`,
+  `CREATE TABLE IF NOT EXISTS uredjaji (endpoint TEXT PRIMARY KEY, naziv TEXT, vreme TEXT NOT NULL)`,
+  `INSERT INTO podesavanja VALUES ('verzija', '2') ON CONFLICT (kljuc) DO UPDATE SET vrednost = '2'`
 ];
 let spremna;
 export async function baza(env) {
   if (!env.BAZA) return null;
   // prvo jedan upit: ako je baza vec napravljena, tabele se ne proveravaju ponovo
-  spremna ??= env.BAZA.prepare(`SELECT 1 FROM podesavanja WHERE kljuc = 'verzija'`).first().catch(() => null).then(x => x || env.BAZA.batch(SEMA.map(s => env.BAZA.prepare(s)))).catch(e => { spremna = null; throw e; });
+  spremna ??= env.BAZA.prepare(`SELECT 1 FROM podesavanja WHERE kljuc = 'verzija' AND vrednost = '2'`).first().catch(() => null).then(x => x || env.BAZA.batch(SEMA.map(s => env.BAZA.prepare(s)))).catch(e => { spremna = null; throw e; });
   await spremna; return env.BAZA;
 }
 export const sada = () => new Date().toISOString();

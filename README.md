@@ -29,6 +29,20 @@ Porudžbina se ne gubi: ako email ne radi, upisana je u panel. Ako baza ne radi,
 
 Posle svake izmene na GitHub-u sajt se sam ponovo napravi, obično za 1–2 minuta.
 
+## Nalozi kupaca
+
+- Strana `/nalog`. Kupac upiše email, dobije kod od 6 cifara i prijavljen je, bez lozinke. Radi tek kad je upisan `RESEND_API_KEY`.
+- U nalogu su omiljeni proizvodi (isti na svakom uređaju), porudžbine sa tog emaila i podaci za dostavu.
+- Kod važi 10 minuta i 5 pokušaja. Najviše 6 kodova dnevno po adresi i 60 za ceo sajt, da u besplatnom Resend paketu (100 emailova dnevno) ostane mesta za potvrde porudžbina.
+- Kod: `worker/nalog.js`, `src/nalog.js`.
+
+## Obaveštenja na telefonu
+
+- Panel > Podešavanja > Uključi na ovom uređaju. Javlja za novu porudžbinu, potvrdu ili otkazivanje kupca i poruku sa sajta. Ne zavisi od Resend-a.
+- Na iPhone-u panel prvo mora da se doda na početni ekran.
+- Ključevi se prave sami i stoje u bazi. Kod: `worker/push.js`, `src/admin/admin-sw.js`.
+- Kad se promeni adresa sajta (na primer sa workers.dev na luxlight.rs), obaveštenja treba uključiti ponovo na novoj adresi.
+
 ## Admin panel
 
 - Adresa `/admin`, radi i na telefonu (Podeli > Dodaj na početni ekran).

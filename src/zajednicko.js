@@ -98,7 +98,7 @@ export function izborOpcija(p, s) {
     if (kom && o.title === 'Tip reflektora') return '';
     if (o.values.length <= 1 && ['One Size', 'Default'].includes(o.values[0])) return '';
     const z = s[o.title];
-    return `<div><h3 class="${OH} flex items-center gap-0"><span>${esc(o.title)}</span>${z ? `<span class="ml-2 normal-case tracking-normal font-normal text-muted-foreground" style="font-weight:400">— <span class="text-sm text-muted-foreground" style="font-weight:400">${esc(natpisIzbora(p, o.title, z))}</span></span>` : ''}</h3><div class="flex flex-wrap gap-2">${o.values.map(v => {
+    return `<div><h3 class="${OH} flex items-center gap-0"><span>${esc(o.title)}</span>${z ? `<span class="ml-2 normal-case tracking-normal font-normal text-muted-foreground" style="font-weight:400">— <span class="text-sm text-muted-foreground" style="font-weight:400">${esc(natpisIzbora(p, o.title, z))}</span></span>` : ''}</h3><div class="flex flex-wrap gap-2${o.values.length > 3 && o.values.some(v => natpis(p, o.title, v).length > 14) && o.values.every(v => natpis(p, o.title, v).length < 32) ? ' opc-dva' : ''}">${o.values.map(v => {
       const ima = p.variants.some(x => x.o[o.title] === v && !x.out && (o.title === 'Tip' || Object.keys(x.o).every(k => k === o.title || s[k] == null || s[k] === x.o[k])));
       return `<button data-opc="${esc(o.title)}" data-v="${esc(v)}" ${ima ? '' : 'disabled '}class="min-w-[48px] px-4 py-2.5 text-sm border transition-all ${z === v ? 'border-accent bg-foreground text-background font-semibold' : 'border-border hover:border-accent/60'}${ima ? '' : ' opacity-30 cursor-not-allowed line-through'}">${esc(natpis(p, o.title, v))}</button>`;
     }).join('')}</div></div>`;

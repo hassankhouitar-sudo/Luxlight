@@ -3,6 +3,8 @@ import { CENE, CFG } from './podaci.js';
 import { baza, sada, dan, t, red, mejl, tel, din, J, gr, nasumicno, dogadjaj, podesavanje, upisi, izmene, proveriKod } from './baza.js';
 import { posalji, e, dugme, tabela, adresa, NAZIV, zaKupca } from './mejl.js';
 import { admin } from './admin.js';
+import { nalog } from './nalog.js';
+import { javi } from './push.js';
 const REZERVNI = { LUXLIGHT10: 10 }, KOD_DOBRODOSLICE = 'Luxlight10'; // koristi se samo ako baza ne radi
 const slug = h => h.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^\w-]+/g, '-').toLowerCase();
 const bazaIli = async env => { try { return await baza(env); } catch (x) { console.error('baza', x.message); return null; } };
@@ -18,7 +20,7 @@ function stavke(ulaz, iz) {
 async function porudzbina(d, env, ctx, osnova) {
   if (d.website) return gr('Porudžbina nije mogla da bude poslata.');
   const k = { email: t(d.email), ime: t(d.ime, 80), prezime: t(d.prezime, 80), adresa: t(d.adresa), stan: t(d.stan, 100), grad: t(d.grad, 80), opstina: t(d.opstina, 80), posta: t(d.posta, 10), telefon: t(d.telefon, 30), partner: t(d.partner, 60) };
-  if (!mejl(k.email) || !k.ime || !k.prezime || !k.adresa || !k.grad || !/^\d{5}$/.test(k.posta)) return gr('Proverite podatke za dostavu.');
+  if (!mejl(k.email) || !k.ime || !k.prezime || !k.adresa || !k.grad || !/^\d{5}$/.test(k.posta)) return gr('Proverite podatke za dostavu.'); if (!tel(k.telefon)) return gr('Upišite telefon, kurir zove pre isporuke.');
   if (!['uplata', 'pouzece'].includes(d.placanje) || !['bex', 'licno'].includes(d.dostava)) return gr('Izaberite način dostave i plaćanja.');
   const db = await bazaIli(env); let iz = null; if (db) try { iz = await izmene(db); } catch { }
   const { s, zbir, greska } = stavke(d.stavke, iz); if (greska) return greska;
@@ -31,11 +33,12 @@ async function porudzbina(d, env, ctx, osnova) {
   const pl = d.placanje === 'uplata' ? 'Uplata na račun (IPS QR)' : 'Pouzeće';
   const uRadnju = async () => posalji(env, { na: await zaRadnju(env, db), odgovor: k.email, naslov: `Nova porudžbina #${p.id} – ${din(ukupno)} – ${pl}`, html: `<h2 style="margin:0 0 10px">Porudžbina #${p.id}</h2>${upisana ? dugme(`${osnova}/admin#porudzbine/${p.id}`, 'Otvori u panelu') : '<p><b>Pažnja:</b> ova porudžbina nije upisana u panel, sačuvaj ovaj email.</p>'}<p><b>Plaćanje:</b> ${pl}<br><b>Dostava:</b> ${NAZIV[d.dostava]}</p><p><b>Kupac</b><br>${adresa(p)}<br>${k.telefon ? `Tel: <a href="tel:${e(k.telefon)}">${e(k.telefon)}</a>` : 'Telefon nije ostavljen'}<br><a href="mailto:${e(k.email)}">${e(k.email)}</a></p>${tabela(p)}${k.partner ? `<p><b>Partner:</b> ${e(k.partner)}</p>` : ''}` });
   if (!upisana) { try { await uRadnju(); } catch (x) { console.error('porudzbina', p.id, x.message); return gr('Došlo je do greške pri slanju.', 503); } } else ctx.waitUntil(uRadnju().catch(x => console.error('obavestenje', p.id, x.message)));
+  if (upisana) ctx.waitUntil(javi(env, db, osnova, { naslov: `Nova porudžbina #${p.id}: ${din(ukupno)}`, tekst: `${k.ime} ${k.prezime}, ${k.grad}. ${d.placanje === 'uplata' ? 'Uplata na račun' : 'Pouzeće'}, ${s.reduce((a, x) => a + x.q, 0)} kom.`, url: `/admin#porudzbine/${p.id}` }).catch(x => console.error('push', x.message)));
   ctx.waitUntil((async () => {
     if (upisana) { const Q = [dogadjaj(db, p.id, 'nova', 'Porudžbina primljena sa sajta')]; if (kod) Q.push(db.prepare('UPDATE kodovi SET iskoriscen = iskoriscen + 1 WHERE kod = ?').bind(kod)); if (d.korpa) Q.push(db.prepare('DELETE FROM napustene WHERE id = ?').bind(t(d.korpa, 40))); await db.batch(Q).catch(x => console.error('dogadjaj', x.message)); }
     if (!upisana) p.token = ''; const m = zaKupca.nova(p); if (!upisana) m.html = m.html.replace(/<p style="margin:22px 0"><a[\s\S]*?<\/p>/, ''); await posalji(env, { na: k.email, odgovor: await zaRadnju(env, db), ...m });
   })().catch(x => console.error('potvrda', p.id, x.message)));
-  return J({ broj: String(p.id), ukupno, popust, racun: d.placanje === 'uplata' ? CFG.racun : undefined, primalac: CFG.primalac });
+  return J({ broj: String(p.id), kljuc: upisana ? p.token : undefined, email: !!env.RESEND_API_KEY, ukupno, popust, racun: d.placanje === 'uplata' ? CFG.racun : undefined, primalac: CFG.primalac });
 }
 /* ---------- posete: bez kolacica, bez cuvanja IP adrese ---------- */
 const BOT = /bot|crawl|spider|slurp|preview|facebookexternal|headless|lighthouse|monitor|curl|wget/i, VR = new Set(['poseta', 'proizvod', 'korpa', 'kasa']);
@@ -51,29 +54,32 @@ async function poseta(req, env, d) {
   if (Math.random() < .01) { const p = dan(new Date(Date.now() - 2 * 864e5)); Q.push(db.prepare('DELETE FROM posetioci WHERE dan < ?').bind(p), db.prepare('DELETE FROM napustene WHERE vreme < ?').bind(new Date(Date.now() - 30 * 864e5).toISOString()), db.prepare('DELETE FROM pokusaji WHERE do < ?').bind(Math.floor(Date.now() / 1000))); }
   if (Q.length) await db.batch(Q);
 }
-async function potvrda(req, env, u, d) {
+async function potvrda(req, env, u, d, ctx) {
   const id = parseInt(req.method === 'GET' ? u.searchParams.get('b') : d.b) || 0, k = t(req.method === 'GET' ? u.searchParams.get('k') : d.k, 64), db = await bazaIli(env); if (!db) return gr('Trenutno nije dostupno. Pozovite nas na ' + CFG.telefon + '.', 503);
-  const p = k.length === 32 && await db.prepare('SELECT id, ime, status, ukupno, popust, placanje, stavke FROM porudzbine WHERE id = ? AND token = ?').bind(id, k).first(); if (!p) return gr('Link nije ispravan ili je istekao.', 404);
-  if (req.method === 'POST' && p.status === 'nova') { const n = d.odgovor === 'ne' ? 'otkazana' : 'potvrdjena'; await db.batch([db.prepare(`UPDATE porudzbine SET status = ?, vidjena = 0 WHERE id = ? AND status = 'nova'`).bind(n, id), dogadjaj(db, id, n, n === 'potvrdjena' ? 'Kupac je potvrdio porudžbinu preko linka' : 'Kupac je otkazao porudžbinu preko linka')]); p.status = n; }
-  return J({ broj: p.id, ime: p.ime, status: p.status, ukupno: p.ukupno, popust: p.popust, placanje: p.placanje, stavke: JSON.parse(p.stavke).map(({ n, v, c, q }) => ({ n, v, c, q })) });
+  const p = k.length === 32 && await db.prepare('SELECT id, ime, vreme, status, placeno, ukupno, popust, placanje, dostava, pracenje, stavke FROM porudzbine WHERE id = ? AND token = ?').bind(id, k).first(); if (!p) return gr('Link nije ispravan ili je istekao.', 404);
+  if (req.method === 'POST' && p.status === 'nova') { const n = d.odgovor === 'ne' ? 'otkazana' : 'potvrdjena'; await db.batch([db.prepare(`UPDATE porudzbine SET status = ?, vidjena = 0 WHERE id = ? AND status = 'nova'`).bind(n, id), dogadjaj(db, id, n, n === 'potvrdjena' ? 'Kupac je potvrdio porudžbinu preko linka' : 'Kupac je otkazao porudžbinu preko linka')]); p.status = n; ctx.waitUntil(javi(env, db, u.origin, { naslov: `#${id}: kupac je ${n === 'potvrdjena' ? 'potvrdio' : 'otkazao'} porudžbinu`, tekst: `${p.ime}, ${din(p.ukupno)}`, url: `/admin#porudzbine/${id}` }).catch(x => console.error('push', x.message))); }
+  return J({ broj: p.id, ime: p.ime, vreme: p.vreme, status: p.status, placeno: p.placeno, dostava: p.dostava, pracenje: p.pracenje, ...(p.placanje === 'uplata' && !p.placeno ? { racun: CFG.racun, primalac: CFG.primalac } : {}), ukupno: p.ukupno, popust: p.popust, placanje: p.placanje, stavke: JSON.parse(p.stavke).map(({ n, v, c, q }) => ({ n, v, c, q })) });
 }
 let kes = { v: 0, d: { v: {}, s: [] } };
 async function api(p, req, env, ctx) {
   const u = new URL(req.url); if (p.startsWith('/api/admin/')) return admin(p, req, env, ctx);
   if (p === '/api/izmene' && req.method === 'GET') { try { if (Date.now() - kes.v > 15e3) { const db = await bazaIli(env); if (db) kes = { v: Date.now(), d: await izmene(db) }; } } catch (x) { console.error('izmene', x.message); } return J(kes.d, 200, { 'cache-control': 'public, max-age=15' }); }
-  if (p === '/api/potvrda' && req.method === 'GET') return potvrda(req, env, u);
-  if (req.method !== 'POST') return gr('Nije dozvoljeno', 405);
-  const o = req.headers.get('origin'); if (o && new URL(o).host !== u.host) return gr('Nije dozvoljeno', 403);
-  const lim = p === '/api/p' ? env.POSETE : env.OGRANICENJE; if (lim) { const { success } = await lim.limit({ key: p + (req.headers.get('cf-connecting-ip') || '') }); if (!success) return p === '/api/p' ? new Response(null, { status: 204 }) : gr('Previše pokušaja. Sačekajte minut pa probajte ponovo.', 429); }
-  let d; try { const x = await req.text(); if (x.length > 60000) return gr('Prevelik zahtev', 413); d = JSON.parse(x); } catch { return gr('Neispravan zahtev'); } if (!d || typeof d !== 'object') return gr('Neispravan zahtev');
+  if (p === '/api/potvrda' && req.method === 'GET') return potvrda(req, env, u, null, ctx);
+  const jeNalog = p === '/api/nalog' || p.startsWith('/api/nalog/'); if (jeNalog && req.method === 'GET') return nalog(p, req, env, ctx, {});
+  if (req.method !== 'POST' && !(jeNalog && ['PUT', 'DELETE'].includes(req.method))) return gr('Nije dozvoljeno', 405);
+  const o = req.headers.get('origin'); if ((o || jeNalog) && new URL(o || 'http://x').host !== u.host) return gr('Nije dozvoljeno', 403);
+  const lim = p === '/api/p' || (jeNalog && req.method === 'PUT') ? env.POSETE : env.OGRANICENJE; if (lim) { const { success } = await lim.limit({ key: p + (req.headers.get('cf-connecting-ip') || '') }); if (!success) return p === '/api/p' ? new Response(null, { status: 204 }) : gr('Previše pokušaja. Sačekajte minut pa probajte ponovo.', 429); }
+  let d; try { const x = await req.text(); if (x.length > 60000) return gr('Prevelik zahtev', 413); d = x || !jeNalog ? JSON.parse(x) : {}; } catch { return gr('Neispravan zahtev'); } if (!d || typeof d !== 'object') return gr('Neispravan zahtev');
   if (p === '/api/p') { ctx.waitUntil(poseta(req, env, d).catch(x => console.error('poseta', x.message))); return new Response(null, { status: 204 }); }
+  if (jeNalog) return nalog(p, req, env, ctx, d);
   if (p === '/api/porudzbina') return porudzbina(d, env, ctx, u.origin);
-  if (p === '/api/potvrda') return potvrda(req, env, u, d);
+  if (p === '/api/potvrda') return potvrda(req, env, u, d, ctx);
   if (p === '/api/popust') { const k = t(d.kod, 40).toUpperCase(), db = await bazaIli(env); try { if (db) { const r = await proveriKod(db, k, Math.round(+d.zbir) || 0, mejl(t(d.email)) ? { email: t(d.email), telefon: t(d.telefon, 30) } : null); return r.greska ? gr(r.greska, 404) : J({ kod: k, tip: r.tip, vrednost: r.vrednost }); } } catch { } return Object.hasOwn(REZERVNI, k) ? J({ kod: k, tip: 'procenat', vrednost: REZERVNI[k] }) : gr('Ovaj kod za popust nije ispravan.', 404); }
   if (p === '/api/korpa') { const em = t(d.email), id = t(d.id, 40), db = await bazaIli(env); if (!db || !mejl(em) || !/^[\w-]{8,40}$/.test(id)) return J({ ok: true }); const { s, zbir } = stavke(d.stavke, await izmene(db)); if (s) await db.prepare('INSERT INTO napustene (id, vreme, ime, email, telefon, stavke, ukupno) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7) ON CONFLICT (id) DO UPDATE SET vreme = ?2, ime = ?3, email = ?4, telefon = ?5, stavke = ?6, ukupno = ?7').bind(id, sada(), t(d.ime, 160), em, t(d.telefon, 30), JSON.stringify(s), zbir).run(); return J({ ok: true }); }
   if (!['/api/kontakt', '/api/newsletter'].includes(p)) return gr('Ne postoji', 404);
   const em = t(d.email); if (!mejl(em)) return gr('Unesite ispravnu e-mail adresu.'); const db = await bazaIli(env), za = await zaRadnju(env, db); let upis = false;
   if (p === '/api/kontakt') { if (db) try { await db.prepare('INSERT INTO poruke (vreme, ime, email, tema, tekst) VALUES (?, ?, ?, ?, ?)').bind(sada(), t(`${d.ime || ''} ${d.prezime || ''}`, 160), em, t(d.tema, 60), red(d.poruka)).run(); upis = true; } catch (x) { console.error('poruka', x.message); }
+    if (upis) ctx.waitUntil(javi(env, db, u.origin, { naslov: `Poruka sa sajta: ${t(d.tema, 60) || 'bez teme'}`, tekst: `${t(d.ime, 80)}: ${t(d.poruka, 120)}`, url: '/admin#poruke' }).catch(x => console.error('push', x.message)));
     const sl = posalji(env, { na: za, odgovor: em, naslov: `Poruka sa sajta: ${t(d.tema, 60) || 'bez teme'}`, html: `<p><b>${e(t(d.ime, 80))} ${e(t(d.prezime, 80))}</b> (${e(em)})</p><p style="white-space:pre-line">${e(red(d.poruka))}</p>` });
     if (upis) ctx.waitUntil(sl.catch(x => console.error('kontakt', x.message))); else try { await sl; } catch { return gr(`Trenutno ne možemo da pošaljemo. Pozovite nas na ${CFG.telefon}.`, 503); } return J({ ok: true }); }
   let nova = true; if (db) try { nova = (await db.prepare('INSERT OR IGNORE INTO prijave VALUES (?, ?)').bind(em.toLowerCase(), sada()).run()).meta.changes > 0; } catch { } if (!nova) return J({ ok: true });
@@ -89,7 +95,7 @@ export default {
     let r;
     if (p === '/products') { const k = u.searchParams.get('category'); r = await daj(env, u, k ? '/_kat/' + slug(k) : '/products'); }
     else if (p.startsWith('/products/')) { let h; try { h = decodeURIComponent(p.slice(10)); } catch { h = ''; } r = await daj(env, u, '/products/' + slug(h.replace(/\/$/, ''))); }
-    else if (p.startsWith('/_kat/')) r = null; else if (['/auth/login', '/account', '/cart'].some(x => p.startsWith(x))) return Response.redirect(new URL('/', u), 302);
+    else if (p.startsWith('/_kat/')) r = null; else if (['/auth', '/account'].some(x => p.startsWith(x))) return Response.redirect(new URL('/nalog', u), 302); else if (p.startsWith('/cart')) return Response.redirect(new URL('/', u), 302);
     else r = await env.ASSETS.fetch(req);
     if (r?.ok || (r && r.status >= 300 && r.status < 400 && p !== '/products')) return r;
     const n = await daj(env, u, '/404'); return new Response(n.body, { status: 404, headers: n.headers });
