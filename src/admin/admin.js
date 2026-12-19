@@ -57,7 +57,7 @@ const ucitava = '<div class="ucitava" aria-label="Učitava se"><i></i><i></i><i>
 let tajmer, poslednja = null;
 async function provera(prvi) {
   const n = await api('novo').catch(() => null); if (!n) return; const B = { porudzbine: n.nove, poruke: n.poruke }; $$('[data-b]').forEach(e => { const v = B[e.dataset.b] || 0; e.hidden = !v; e.textContent = v > 99 ? '99+' : v; }); osnova = n.nove ? `(${n.nove}) ` : ''; naslov();
-  if (!prvi && n.poslednja && poslednja !== null && n.poslednja > poslednja) { javi(`Stigla je porudžbina #${n.poslednja}`); if (/^#(pregled|porudzbine)?$/.test(location.hash)) ruta(1); } poslednja = n.poslednja || 0;
+  if (!prvi && n.poslednja && poslednja !== null && n.poslednja > poslednja) { const st = () => $('#obavest').classList.contains('vidi') ? setTimeout(st, 800) : javi(`Stigla je porudžbina #${n.poslednja}`); st(); if (/^#(pregled|porudzbine)?$/.test(location.hash)) ruta(1); } poslednja = n.poslednja || 0;
 }
 let osnova = '', nsl = ''; const naslov = n => { if (n) nsl = n; document.title = `${osnova}${nsl} | LuxLight panel`; };
 async function pokreni() { POD = await api('podesavanja'); okvir(); ruta(); provera(1); clearInterval(tajmer); tajmer = setInterval(() => document.hidden || provera(), 45e3); }
