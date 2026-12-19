@@ -168,8 +168,8 @@ function okvir() {
     if ((b = t('[data-filteri]'))) { const a = $('aside'); a.classList.toggle('hidden'); b.setAttribute('aria-expanded', !a.classList.contains('hidden')); return; }
     if (t('[data-kolacici]')) { kol.hidden = false; kol._z = prozor(kol, () => { kol.hidden = true; }); return; } if ((b = t('[data-kol-izbor]'))) { LS.s('luxlight-kolacici', b.dataset.kolIzbor); return kol._z?.(); } });
   $('[data-kolacici]') && addEventListener('keydown', () => { });
-  // popup za newsletter: posle 60 sekundi na sajtu, jednom
-  const pu = $('#popup'); if (pu && !LS.g('luxlight-newsletter-popup', null)) { const i = setInterval(() => { if (document.visibilityState !== 'visible') return; let n = 0; try { n = (+sessionStorage.getItem('luxlight-newsletter-time') || 0) + 1; sessionStorage.setItem('luxlight-newsletter-time', n); } catch { } if (n >= 60) { clearInterval(i); pu.hidden = false; } }, 1000); const z = () => { pu.hidden = true; if (!LS.g('luxlight-newsletter-popup', null)) LS.s('luxlight-newsletter-popup', 'zatvoren'); }; pu.addEventListener('click', e => e.target.closest('[data-zatvori]') && z()); addEventListener('keydown', e => e.key === 'Escape' && !pu.hidden && z()); }
+  // popup za newsletter: posle 60 sekundi na sajtu, jednom, i nikad preko pocetne animacije
+  const pu = $('#popup'); if (pu && !LS.g('luxlight-newsletter-popup', null)) { const i = setInterval(() => { if (document.visibilityState !== 'visible') return; let n = 0; try { n = (+sessionStorage.getItem('luxlight-newsletter-time') || 0) + 1; sessionStorage.setItem('luxlight-newsletter-time', n); } catch { } if (n >= 60 && !(($('[data-hero]')?.getBoundingClientRect().bottom || 0) > innerHeight * .4)) { clearInterval(i); pu.hidden = false; } }, 1000); const z = () => { pu.hidden = true; if (!LS.g('luxlight-newsletter-popup', null)) LS.s('luxlight-newsletter-popup', 'zatvoren'); }; pu.addEventListener('click', e => e.target.closest('[data-zatvori]') && z()); addEventListener('keydown', e => e.key === 'Escape' && !pu.hidden && z()); }
 }
 
 /* ---------- efekti i pocetna ---------- */
