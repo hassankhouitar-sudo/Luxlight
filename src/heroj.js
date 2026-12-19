@@ -1,5 +1,5 @@
-// Animacija na pocetnoj: reflektor prilazi sini dok se skroluje, zakaci se, upali i osvetli tri dugmeta.
-// Scena stoji na ekranu dok se to ne zavrsi (position: sticky), a snop se racuna prema stvarnom polozaju dugmadi.
+// Animacija na pocetnoj: cim se sajt otvori, reflektor pridje sini, zakaci se, upali i osvetli tri dugmeta.
+// Kad se skroluje unazad, ugasi se i skine sa sine; kad se krene napred, ponovo se zakaci.
 const VS = `attribute vec3 aPos;
 attribute vec3 aNrm;
 attribute float aMat;
@@ -103,24 +103,29 @@ function snop(cv, w, h, r0, rd, yd) {
 export function heroj(sek, el) {
   const $ = s => el.querySelector(s), sk = $('[data-sklop]'), dug = $('[data-dug]'), telo = $('[data-c=telo]'), cs = $('[data-c=snop]'), zag = document.querySelector('header'), cr = telo && crtac(telo), st = (k, v) => el.style.setProperty(k, v);
   if (cr) $('[data-telo]')?.setAttribute('visibility', 'hidden'); else telo?.remove();
-  const mirno = matchMedia('(prefers-reduced-motion: reduce)').matches; let k = 1, r = 40, cilj = 1, zad = '';
+  const mirno = matchMedia('(prefers-reduced-motion: reduce)').matches; let k = 1, r = 40, zad = '', nap = false;
   // e: put do sine 0..1, t: ms od kontakta (-1 = nije zakacen)
   const crtaj = (e, t) => {
     const p = e < 1 ? gl(BT(e, 0, .86)) : 1, dy = e < 1 ? ISPOD + (DY - ISPOD) * (1 - p) - ISPOD * gl(BT(e, .86, 1)) : 0, l = t < 0 ? 0 : paljenje(t), uz = t < 0 ? 0 : Math.max(0, 1 - t / 260);
-    st('--dy', dy.toFixed(2)); st('--l', l.toFixed(3)); st('--k', (t < 0 ? 0 : t < 60 ? t / 60 : Math.max(0, 1 - (t - 60) / 420)).toFixed(3)); st('--trz', (uz * 3 * Math.sin(t / 22)).toFixed(2)); st('--s', (1 - BT(e, .04, .3)).toFixed(3)); el.dataset.ready = t >= 330 ? '1' : '0'; cr?.(p, l, 0);
+    st('--dy', dy.toFixed(2)); st('--l', l.toFixed(3)); st('--k', (t < 0 ? 0 : t < 60 ? t / 60 : Math.max(0, 1 - (t - 60) / 420)).toFixed(3)); st('--trz', (uz * 3 * Math.sin(t / 22)).toFixed(2)); st('--s', (nap ? 1 - BT(e, 0, .25) : 0).toFixed(3)); el.dataset.ready = t >= 330 ? '1' : '0'; cr?.(p, l, 0);
   };
   const mesto = () => { const g = sek.getBoundingClientRect().top, z = zag ? Math.max(0, zag.getBoundingClientRect().bottom) : 0, v = Math.max(0, g); st('--gap', Math.round(v) + 'px'); st('--py', (Math.max(0, z - v) + r - 210 * k).toFixed(1)); st('--sy', (Math.max(0, z - v) - (zag ? zag.offsetHeight : 0)).toFixed(1)); };
   const mere = () => {
-    const W = el.clientWidth, H = el.clientHeight, s = Math.max(Math.min(1.2 * W, 1600, 1.75 * H), Math.min(800, 1.7 * H)); k = s / 1400; r = Math.min(64, Math.max(16, .06 * H)); st('--w', s.toFixed(1) + 'px'); cilj = Math.max(180, .34 * H); mesto();
+    const W = el.clientWidth, H = el.clientHeight, s = Math.max(Math.min(1.2 * W, 1600, 1.75 * H), Math.min(800, 1.7 * H)); k = s / 1400; r = Math.min(64, Math.max(16, .06 * H)); st('--w', s.toFixed(1) + 'px'); mesto();
     const z = zag ? zag.offsetHeight : 0, y0 = z + r + (452 - 210) * k, D = dug.getBoundingClientRect(), o = el.getBoundingClientRect().top, gap = parseFloat(el.style.getPropertyValue('--gap')) || 0, dt = D.top - o + gap, db = D.bottom - o + gap, yd = Math.max(40, (dt + db) / 2 - y0), rd = Math.min(D.width, dug.scrollWidth, W) / 2, sr = [...dug.querySelectorAll('a')].map(a => a.getBoundingClientRect()), pol = sr.length ? Math.max(...sr.map(a => Math.max(Math.abs(a.left - W / 2), Math.abs(a.right - W / 2)))) : rd;
     const R = pol * 1.16 + 24, h = H - y0, w = 2 * (R * h / yd + 20), kl = [w, h, yd, R].map(Math.round).join(); cs.style.cssText = `top:${y0}px;width:${w}px;height:${h}px;margin-left:${-w / 2}px`; if (kl !== zad && h > 20) { zad = kl; snop(cs, w, h, 17 * k, R, yd); }
   };
-  mere(); if (document.fonts?.ready) document.fonts.ready.then(mere);
+  mere(); el.dataset.js = '1'; if (document.fonts?.ready) document.fonts.ready.then(mere);
   if (mirno) { crtaj(1, 2000); addEventListener('scroll', mesto, { passive: true }); addEventListener('resize', mere); return; }
-  // Skrol vodi reflektor do sine; kad pridje dovoljno blizu, magnet ga sam povuce do kraja.
-  const put = () => R1(scrollY / cilj); let m = put(), drzi = m >= .8, t = drzi && m >= .8 ? 2000 : -1, raf = 0, pre = 0; if (drzi) m = 1;
-  const korak = n => { raf = 0; const d = pre ? Math.min(48, n - pre) : 16; pre = n; const s = put(); if (!drzi && s >= .8) drzi = true; else if (drzi && s < .55) drzi = false; const c = drzi ? 1 : Math.min(.86, s); m += (c - m) * (1 - Math.exp(-d / (drzi && m > .8 ? 70 : 110))); if (Math.abs(c - m) < .004) m = c;
-    if (m === 1 && drzi) t = t < 0 ? 0 : Math.min(2000, t + d); else if (t >= 0) t = t > 330 ? 330 : t - d * 2; if (t < 0) t = -1; crtaj(t >= 0 && !drzi ? 1 : m, t); if (m !== c || (drzi && t < 2000) || (!drzi && t >= 0)) raf = requestAnimationFrame(korak); else pre = 0; };
-  const kreni = () => { if (!raf) raf = requestAnimationFrame(korak); }; crtaj(m, t);
-  addEventListener('scroll', () => { mesto(); kreni(); }, { passive: true }); let tr; addEventListener('resize', () => { mesto(); clearTimeout(tr); tr = setTimeout(() => { mere(); kreni(); }, 120); }); new ResizeObserver(() => { mere(); }).observe(dug);
+  const BR = { prilaz: .86 / 1350, skok: .14 / 150, pad: .86 / 900, otkaci: .14 / 130 }; // brzine po milisekundi
+  let smer = 1, e = 0, t = -1, ek = scrollY, raf = 0, pre = 0; if (scrollY > .5 * innerHeight) { e = 1; t = 2000; }
+  const korak = n => { raf = 0; const d = pre ? Math.min(40, n - pre) : 16; pre = n;
+    if (smer > 0) { if (e < 1) e = Math.min(1, e + d * (e < .86 ? BR.prilaz : BR.skok)); else t = t < 0 ? 0 : Math.min(2000, t + d); }
+    else if (t >= 0) { t = t > 330 ? 330 : t - d * 2; if (t < 0) t = -1; } else e = Math.max(0, e - d * (e > .86 ? BR.otkaci : BR.pad));
+    nap = smer < 0; crtaj(e, t); if (smer > 0 ? t < 2000 : t >= 0 || e > 0) raf = requestAnimationFrame(korak); else pre = 0; };
+  const kreni = () => { if (!raf) raf = requestAnimationFrame(korak); };
+  const skrol = () => { mesto(); const y = scrollY; if (smer > 0) { ek = Math.max(ek, y); if (y < ek - 70 && sek.getBoundingClientRect().bottom > .35 * innerHeight) { smer = -1; ek = y; kreni(); } } else { ek = Math.min(ek, y); if (y > ek + 24) { smer = 1; ek = y; kreni(); } } };
+  const pusti = () => { if (t < 2000) setTimeout(kreni, 350); }; crtaj(e, t); if (document.readyState === 'complete') pusti(); else addEventListener('load', pusti, { once: true });
+  addEventListener('pageshow', x => { if (x.persisted && scrollY < .5 * innerHeight) { smer = 1; e = 0; t = -1; ek = scrollY; crtaj(e, t); setTimeout(kreni, 350); } }); // povratak na stranu: ispocetka
+  addEventListener('scroll', skrol, { passive: true }); let tr; addEventListener('resize', () => { mesto(); clearTimeout(tr); tr = setTimeout(mere, 120); }); new ResizeObserver(mere).observe(dug);
 }
