@@ -83,7 +83,7 @@ const OPK = { 'sinska-rasveta': 'Šinska rasveta', };
 const sitemap = ['/', ...Object.values(NAS), '/products'];
 for (const c of [{ handle: '' }, ...K]) {
   const h = c.handle, l = Z.poredjaj(uKat(h), korenSort(h)), n = Math.ceil(l.length / 16);
-  let t = rd(`kategorije/${h || '_svi'}.html`);
+  let t = rd(`kategorije/${h ? slug(h) : '_svi'}.html`);
   t = t.replace('%%GRID%%', `<div id="mreza" data-kat="${esc(h)}" data-sort="${korenSort(h)}">${l.length ? `<div class="${Z.MREZA}">${l.slice(0, 16).map(Z.kartica).join('')}</div>` : Z.PRAZNO}</div>`).replace('%%PAGER%%', `<div id="strane">${Z.strane(1, n)}</div>`).replaceAll('%%PAGER%%', '');
   t = t.replace(/%%SL:([^%]+)%%/g, (_, x) => { const p = Z.poredjaj(uKat(x), 'newest')[0]; return p ? slika(p.s[0], { alt: kat[x].name, cls: 'transition-transform duration-500 group-hover:scale-[1.03]', sizes: '(min-width: 1024px) 320px, 50vw' }) : ''; }).replace(/%%SAVET:(\w+)%%/g, (_, k) => savet(k));
   if (h === 'galanterija-modularna-galanterija') t = t.replace('<form ', '<form data-forma="modularna" ');
