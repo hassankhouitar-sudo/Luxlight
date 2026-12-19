@@ -71,7 +71,7 @@ strana('potvrda.html', { naslov: 'Potvrda porudžbine | Luxlight', telo: '<div c
   if (red.length < 5) throw Error('popularni'); const a = t.indexOf('<a class="fx-tilt fx-spotlight relative flex-none'), poc = t.lastIndexOf('<div', a), kr = t.indexOf('</div><button aria-label="Sledeći"', a) > 0 ? t.indexOf('</div><button aria-label="Sledeći"', a) : t.indexOf('</div><button class="absolute right-0', a);
   if (kr < 0) throw Error('kraj popularnih'); t = t.slice(0, a) + red.map(h => mala(kh[h])).join('') + t.slice(kr);
   t = t.slice(0, poc) + t.slice(poc).replace('<div ', '<div data-traka ');
-  t = t.replace(/<div class="group\/hero[^>]*>/, '<div data-hero class="group/hero relative h-full overflow-hidden" style="--a:.3;--t:0;--dy:106;--l:0;--h:0;--py:0;--gap:0px">').replace('aria-label="Prethodni"', 'aria-label="Prethodni" data-pomeri="-1"').replace('aria-label="Sledeći"', 'aria-label="Sledeći" data-pomeri="1"');
+  t = t.replace('aria-label="Prethodni"', 'aria-label="Prethodni" data-pomeri="-1"').replace('aria-label="Sledeći"', 'aria-label="Sledeći" data-pomeri="1"');
   t = t.replace(/<form(?=[^>]*>(?:(?!<\/form>).)*home-newsletter-email)/s, '<form data-forma="newsletter"').replace('id="home-newsletter-email"', 'id="home-newsletter-email" name="email"');
   strana('index.html', { naslov: 'Luxlight', telo: t, url: '/', slikaUrl: Z.src(kh['sinska-rasveta-kompleti'].s[0], 960), ld: `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Store', name: 'LuxLight', url: cfg.sajt, telephone: '+' + cfg.viber, sameAs: ['https://www.instagram.com/sinskarasveta/'] })}</script>` });
 }

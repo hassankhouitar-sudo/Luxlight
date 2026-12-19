@@ -16,3 +16,29 @@
 .vrti{animation:spin 1s linear infinite}
 :focus-visible{outline:2px solid hsl(42 65% 52%);outline-offset:2px}
 select option{color:#111;background:#fff}
+
+/* pocetna: reflektor na sini. Bez skripte je odmah sve upaljeno. */
+.heroj-sek{height:calc(100vh + 46vh);height:calc(100svh + 46svh)}
+.heroj{--l:1;--dy:0;--k:0;--trz:0;--s:0;--gap:0px;--py:-40;--w:min(120vw,1500px);position:sticky;top:0;height:100vh;height:100svh;min-height:440px;overflow:hidden}
+.heroj-sklop{position:absolute;left:50%;top:0;width:var(--w);margin-left:calc(var(--w) / -2);transform:translateY(calc((var(--py) + var(--trz)) * 1px));pointer-events:none}
+.heroj-sklop svg{display:block;width:100%;height:auto;overflow:visible}
+.heroj-ref{transform:translateY(calc(var(--dy) * 1px))}
+.heroj-telo{position:absolute;left:40.7143%;top:28.0488%;width:18.5714%;height:40.2439%;transform:translateY(calc(var(--dy) * .30303%))}
+.heroj-kontakt{opacity:var(--k)}
+.heroj-snop{position:absolute;left:50%;pointer-events:none;opacity:var(--l);transform:translateY(calc(var(--sy,0) * 1px))}
+.heroj-dno{position:absolute;left:0;right:0;bottom:calc(2.25rem + env(safe-area-inset-bottom,0px) + var(--gap));z-index:20;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.heroj-dug{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.65rem;padding:0 1rem}
+.heroj-skrol{position:absolute;bottom:calc(100% + 1.1rem);display:flex;flex-direction:column;align-items:center;gap:.6rem;opacity:var(--s)}
+.heroj-skrol span{font-size:.68rem;line-height:1;text-transform:uppercase;letter-spacing:.34em;margin-right:-.34em;color:hsl(var(--muted-foreground))}
+.heroj-skrol i{width:1px;height:1.5rem;background:linear-gradient(to bottom,transparent,hsl(var(--muted-foreground)/.7),transparent)}
+.heroj-dug a{transition:color .5s,border-color .5s,background-color .5s,box-shadow .5s,opacity .5s,transform .3s}
+.heroj[data-ready="0"] .heroj-dug a{opacity:.62;border-color:hsl(var(--foreground)/.22)}
+.heroj[data-ready="1"] .heroj-dug a{color:#fff8e8;border-color:hsl(42 85% 72%/.85);background-color:hsl(40 60% 12%/.42);box-shadow:inset 0 1px 0 hsl(46 100% 88%/.55),0 0 26px hsl(42 90% 60%/.16)}
+.heroj[data-ready="1"] .heroj-dug a:hover{background-color:hsl(40 70% 18%/.7);border-color:hsl(45 100% 82%)}
+.heroj-naslov{position:absolute;left:0;right:0;top:50%;padding:0 1.25rem;text-align:center;pointer-events:none}
+.heroj-naslov-u{transition:opacity .7s .12s,transform .7s .12s}
+.heroj[data-ready="0"] .heroj-naslov-u{opacity:0;transform:translateY(14px)}
+@media (min-width:640px){.heroj-dno{bottom:calc(3rem + var(--gap))}.heroj-dug{gap:1rem}}
+@media (min-width:1024px){.heroj-naslov{top:56%;text-align:right;padding:0 4rem}}
+@media (max-height:500px){.heroj{min-height:300px}.heroj-naslov,.heroj-skrol{display:none}.heroj-dno{bottom:calc(1rem + var(--gap))}}
+@media (prefers-reduced-motion:reduce){.heroj-sek{height:100vh;height:100svh}.heroj-naslov-u,.heroj-dug a{transition:none}}
