@@ -9,7 +9,7 @@ const spremnaLozinka = env => typeof env.ADMIN_LOZINKA === 'string' && env.ADMIN
 const tajna = env => 'sesija:' + env.ADMIN_LOZINKA;
 async function sesija(req, env) { const c = (req.headers.get('cookie') || '').match(/(?:^|;\s*)__Host-ll_sesija=(\d+)\.([0-9a-f]{64})/); return !!c && +c[1] > Date.now() / 1000 && isto(c[2], await hmac(tajna(env), c[1])); }
 async function prijava(req, env, db, d) {
-  if (!spremnaLozinka(env)) return gr('Lozinka još nije podešena. U Cloudflare-u dodaj Secret ADMIN_LOZINKA (najmanje 12 znakova).', 503);
+  if (!spremnaLozinka(env)) return gr(env.ADMIN_LOZINKA ? 'Lozinka je sačuvana, ali ima manje od 12 znakova. Upiši dužu u Cloudflare-u.' : 'Lozinka još nije podešena. U Cloudflare-u dodaj Secret ADMIN_LOZINKA (najmanje 12 znakova).', 503);
   const ip = req.headers.get('cf-connecting-ip') || 'lokalno', s = Math.floor(Date.now() / 1000), z = await db.prepare('SELECT broj, do FROM pokusaji WHERE kljuc = ?').bind(ip).first();
   if (z && z.do > s && z.broj >= 5) return gr(`Previše pogrešnih pokušaja. Probaj ponovo za ${Math.ceil((z.do - s) / 60)} min.`, 429);
   const a = await Promise.all([hmac('uporedi', String(d.korisnik ?? '').trim().toLowerCase()), hmac('uporedi', (env.ADMIN_KORISNIK || 'admin').toLowerCase()), hmac('uporedi', String(d.lozinka ?? '')), hmac('uporedi', env.ADMIN_LOZINKA)]);
