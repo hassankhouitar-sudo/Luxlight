@@ -6,7 +6,14 @@ const LS = { g(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } 
 const CFG = { viber: '381677648628', tel: '067 7648628' };
 export const viber = t => `viber://chat?number=%2B${CFG.viber}&text=${encodeURIComponent(t)}`;
 export const prim = (t, g, a) => { const d = document.createElement('div'); if (g) d.className = 'greska'; d.innerHTML = `<span>${esc(t)}</span>${a ? `<a href="${a[1]}">${esc(a[0])}</a>` : ''}`; $('#poruke').append(d); setTimeout(() => d.remove(), 4500); };
-let _k; export const katalog = () => _k ??= fetch('/data/katalog.json').then(r => r.json());
+// cene, dostupnost i skriveni proizvodi promenjeni u admin panelu
+let _i; export const izmene = n => (n || !_i ? (_i = fetch('/api/izmene', n ? { cache: 'reload' } : undefined).then(r => r.ok ? r.json() : 0).catch(() => 0).then(x => x || { v: {}, s: [] })) : _i);
+let _c; export const cene = n => (n || !_c ? (_c = Promise.all([fetch('/data/cene.json', n ? { cache: 'reload' } : undefined).then(r => r.json()), izmene(n)]).then(([c, i]) => { for (const k in i.v) if (c[k]) { c[k][2] = i.v[k].c; c[k][4] = i.v[k].n ? 1 : 0; c[k][5] = i.v[k].s; } for (const k in c) if (i.s.includes(c[k][3])) c[k][4] = 1; return c; })) : _c);
+const prepravi = (k, l) => { if (!l.length) return k; const m = Math.min(...l.map(x => x[2])), n = l.find(x => x[2] === m); return { ...k, p: m, od: Math.max(...l.map(x => x[2])) > m || undefined, st: n[5] > m ? n[5] : undefined, ras: l.every(x => x[4]) || undefined }; };
+let _k; export const katalog = () => _k ??= Promise.all([fetch('/data/katalog.json').then(r => r.json()), izmene()]).then(async ([k, i]) => { if (Object.keys(i.v).length) { const c = await cene(), H = new Set(Object.keys(i.v).map(x => c[x]?.[3])), g = {}; for (const x of Object.values(c)) if (H.has(x[3])) (g[x[3]] ??= []).push(x); k.p = k.p.map(x => H.has(x.h) ? prepravi(x, g[x.h]) : x); k.menjani = H; } k.p = k.p.filter(x => !i.s.includes(x.h)); return k; });
+async function osveziKartice() { const i = await izmene(); if (!Object.keys(i.v).length && !i.s.length) return; const k = await katalog(), M = Object.fromEntries(k.p.map(x => [x.h, x])); $$('[data-kartica],[data-mala]').forEach(e => { const h = e.dataset.kartica || e.dataset.mala; if (i.s.includes(h)) return e.remove(); if (!k.menjani?.has(h)) return; if (e.dataset.kartica) e.outerHTML = Z.kartica(M[h]); else { const c = $('[data-cena]', e); if (c) c.innerHTML = Z.cenaRed(M[h]); } }); srca(); }
+// posete: broji se bez kolacica i bez licnih podataka
+export const mera = (v, x = {}) => { try { if (navigator.webdriver && !window.__mera) return; const q = new URLSearchParams(location.search); let r = ''; try { r = document.referrer ? new URL(document.referrer).hostname : ''; } catch { } navigator.sendBeacon('/api/p', JSON.stringify({ v, r, u: q.get('utm_source') || q.get('ref') || '', ...x })); } catch { } };
 const mir = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- korpa ---------- */
@@ -39,7 +46,6 @@ async function crtajKorpu() {
   $('[data-lista]', p).scrollTop = po;
 }
 const SIJ = () => '<img alt="GU10 sijalica" class="w-11 h-11 object-cover -rotate-90" src="/img/69222e685_01M0WM916SN0CTBT4C1P7RW3XK-240.webp">';
-let _c; export const cene = () => _c ??= fetch('/data/cene.json').then(r => r.json());
 async function dodajSijalice(k, w, q, m) { const [c, kt] = await Promise.all([cene(), katalog()]); const e = Object.entries(c).filter(([, v]) => v[3] === 'gu10-led-sijalica'), x = e.find(([, v]) => v[1] === `${k} / ${w}`) || e[0], p = kt.p.find(y => y.h === 'gu10-led-sijalica'); korpa.dodaj({ id: x[0], h: 'gu10-led-sijalica', t: x[1][0], v: x[1][1], p: x[1][2], q, s: p.s[0], m }); }
 
 /* ---------- omiljeni ---------- */
@@ -86,7 +92,7 @@ async function stranaPretrage() { const e = $('#rezultati'); if (!e) return; con
 /* ---------- strana proizvoda ---------- */
 const KB = { '3000K': '255, 192, 77', '4000K': '245, 233, 200', '6000K': '220, 235, 255' }, KO = { '3000K': 'Toplo žućkasto svetlo – za opuštanje i dnevnu sobu.', '4000K': 'Čisto bela svetlost – za rad i prirodan prikaz boja.', '6000K': 'Hladno plavičasto svetlo – za maksimalnu osvetljenost.' };
 function proizvod() {
-  const el = $('#podaci'); if (!el) return; const p = JSON.parse(el.textContent), G = $('#galerija'), B = $('#kupovina'), kom = p.handle === 'sinska-rasveta-kompleti';
+  const el = $('#podaci'); if (!el) return; const p = JSON.parse(el.textContent); mera('proizvod', { h: p.handle }); const G = $('#galerija'), B = $('#kupovina'), kom = p.handle === 'sinska-rasveta-kompleti';
   let s = Z.pocetni(p), q = 1, i = Z.pocetnaSlika(p), od = Math.min(Math.max(0, p.sl.length - 5), i >= 5 ? i - 4 : 0), dodato = false, ponuda = null, kel = null, snagaS = '7W', boja = null, snaga = null, tipIzabran = false, kel2 = null;
   const N = p.images.length, gal = () => { G.innerHTML = Z.galerija(p, p.sl, i, od); }, idi = (n, klik) => { i = n; od = Math.min(Math.max(0, N - 5), klik || n < od || n >= od + 5 ? Math.max(0, n - 2) : od); gal(); };
   const v = () => Z.varijanta(p, s), jeGu = t => !!t && t.toLowerCase().includes('gu10');
@@ -112,7 +118,7 @@ function proizvod() {
   const saSlike = n => { if (p.imageToKomplet) { const t = p.imageToKomplet[n]; if (t && t !== s.Komplet) { s = { ...s, Komplet: t }; crtaj(); } return; }
     if (p.comboImageMap) { const { optionTitles: T, keyToIndex: M } = p.comboImageMap, l = Object.keys(M).filter(k => M[k] === n); if (!l.length) return; const sc = k => k.split('||').reduce((a, x, j) => a + (s[T[j]] === x ? 1 : 0), 0), b = l.sort((a, c) => sc(c) - sc(a))[0].split('||'); T.forEach((t, j) => { if (b[j]) s = { ...s, [t]: b[j] }; }); crtaj(); return; }
     const l = p.variants.filter(x => x.img && x.img === p.images[n]); if (!l.length || l.includes(v())) return; const sc = x => Object.keys(x.o).filter(k => s[k] === x.o[k]).length; s = { ...s, ...l.sort((a, b) => sc(b) - sc(a))[0].o }; crtaj(); };
-  const uKorpu = m => { const x = v(), b = x.img || x.ci, sl = (b && (p.cis[b] || p.sl[p.images.indexOf(b)])) || p.thumb; korpa.dodaj({ id: x.id, h: p.handle, t: p.title, v: ['Default', 'Default Title'].includes(x.title) ? '' : x.title, p: x.price, q, s: sl, m }); };
+  const uKorpu = m => { const x = v(), b = x.img || x.ci, sl = (b && (p.cis[b] || p.sl[p.images.indexOf(b)])) || p.thumb; mera('korpa'); korpa.dodaj({ id: x.id, h: p.handle, t: p.title, v: ['Default', 'Default Title'].includes(x.title) ? '' : x.title, p: x.price, q, s: sl, m }); };
   B.addEventListener('click', async e => { const b = e.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset;
     if (d.opc) return izaberi(d.opc, d.v); if (d.kol) { q = Math.min(99, Math.max(1, q + +d.kol)); return crtaj(); } if (d.bj) { boja = d.bj; return crtaj(); } if (d.tip) { s = { ...s, 'Tip reflektora': d.tip }; tipIzabran = true; snaga = null; kel = null; return crtaj(); } if (d.snr) { snaga = d.snr; return crtaj(); } if (d.kel) { kel = d.kel; snagaS = '7W'; return crtaj(); } if (d.sna) { snagaS = d.sna; return crtaj(); }
     const md = () => kom ? { komplet: s.Komplet, boja, tip_reflektora: jeGu(s['Tip reflektora']) ? 'GU10 sijalično grlo' : 'Integrisani LED panel', ...(snaga ? { snaga_reflektora: snaga } : {}) } : undefined;
@@ -122,6 +128,7 @@ function proizvod() {
   G.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; if (b.dataset.gi != null) { idi(+b.dataset.gi, true); saSlike(i); } else if (b.dataset.god != null) { od = +b.dataset.god; gal(); } });
   let tx = null; G.addEventListener('touchstart', e => { if (e.target.closest('[data-gl]') && N > 1) tx = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true }); G.addEventListener('touchend', e => { if (!tx) return; const a = e.changedTouches[0].clientX - tx[0], b = e.changedTouches[0].clientY - tx[1]; tx = null; if (Math.abs(a) > 40 && Math.abs(a) > Math.abs(b)) { idi((i + (a < 0 ? 1 : N - 1)) % N, true); saSlike(i); } });
   if (p.variants.length && (kom || p.tipValues)) crtaj();
+  izmene().then(i => { const sk = i.s.includes(p.handle); if (!sk && !p.variants.some(x => i.v[x.id])) return; p.variants.forEach(x => { const y = i.v[x.id]; if (y) { x.price = y.c; x.stara = y.s || undefined; x.out = !!y.n; } if (sk) x.out = true; }); if (p.variants.length) crtaj(); });
   $('[data-ambijent]')?.addEventListener('click', () => ambijent(p));
 }
 function ambijent(p) { let i = 0; const L = p.amb, n = L.length, w = document.createElement('div'); w.className = 'fixed inset-0 z-[100] flex flex-col bg-black/95 backdrop-blur-sm'; w.style.animation = 'lightbox-fade .2s ease-out both'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', 'Vidi u ambijentu'); const st = 'absolute top-1/2 -translate-y-1/2 rounded-full bg-white/10 p-2 text-white/80 backdrop-blur-sm transition-colors hover:bg-white/20 hover:text-white';
@@ -181,5 +188,5 @@ function efekti() {
 { const r = new URLSearchParams(location.search).get('ref'); if (r) document.cookie = `luxlight_ref=${encodeURIComponent(r)}; max-age=2592000; path=/; SameSite=Lax`; }
 export const partner = () => decodeURIComponent(document.cookie.match(/(?:^|; )luxlight_ref=([^;]*)/)?.[1] || '');
 
-brojac(); srca(); okvir(); forme(); efekti(); lista(); stranaPretrage(); crtajOmiljene(); proizvod();
-if ($('#k-forma') || $('#hvala')) import('./kasa.js').then(m => m.default());
+mera('poseta'); brojac(); srca(); osveziKartice(); okvir(); forme(); efekti(); lista(); stranaPretrage(); crtajOmiljene(); proizvod();
+if ($('#k-forma') || $('#hvala') || $('#potvrda')) import('./kasa.js').then(m => m.default());
