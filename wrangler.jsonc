@@ -6,6 +6,7 @@
   "build": { "command": "node build.mjs" },
   "assets": { "directory": "./dist", "binding": "ASSETS", "html_handling": "drop-trailing-slash", "run_worker_first": ["/api/*", "/products", "/_kat/*"] },
   "d1_databases": [{ "binding": "BAZA", "database_name": "luxlight-baza" }],
+  "triggers": { "crons": ["*/10 * * * *"] }, // podsetnici za nedovršene kupovine
   "keep_vars": true, // promenljive upisane u Cloudflare-u ostaju i posle novog puštanja
   "ratelimits": [{ "name": "OGRANICENJE", "namespace_id": "1001", "simple": { "limit": 8, "period": 60 } }, { "name": "POSETE", "namespace_id": "1002", "simple": { "limit": 60, "period": 60 } }],
   "observability": { "enabled": true }

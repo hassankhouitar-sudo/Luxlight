@@ -25,7 +25,7 @@ Porudžbina se ne gubi: ako email ne radi, upisana je u panel. Ako baza ne radi,
 | Promena cene, sniženje, nema na stanju, sakrivanje proizvoda | u panelu, Proizvodi (važi odmah, bez novog puštanja sajta) |
 | Novi proizvod sa slikama | `src/data/products.json` |
 | Tekstovi strana (O nama, FAQ, Dostava...) | `src/strane/` |
-| Email za porudžbine bez menjanja koda | promenljiva `EMAIL_ZA` u Cloudflare-u |
+| Email na koji stižu porudžbine | u panelu, Podešavanja (dok nije upisan, `emailPorudzbine` iz `src/podesavanja.json`) |
 
 Posle svake izmene na GitHub-u sajt se sam ponovo napravi, obično za 1–2 minuta.
 
@@ -35,6 +35,13 @@ Posle svake izmene na GitHub-u sajt se sam ponovo napravi, obično za 1–2 minu
 - U nalogu su omiljeni proizvodi (isti na svakom uređaju), porudžbine sa tog emaila i podaci za dostavu.
 - Kod važi 10 minuta i 5 pokušaja. Najviše 6 kodova dnevno po adresi i 60 za ceo sajt, da u besplatnom Resend paketu (100 emailova dnevno) ostane mesta za potvrde porudžbina.
 - Kod: `worker/nalog.js`, `src/nalog.js`.
+
+## Mejlovi
+
+- Svi izgledi su u `worker/mejl.js`. U panelu, Podešavanja > Izgled mejlova, vidi se svaki i može da se pošalje na probu.
+- Podsetnici za korpu: posle 30 minuta, 24 sata (kod `KORPA10`) i 48 sati. Pokreće ih Cloudflare na svakih 10 minuta (`crons` u `wrangler.jsonc`, kod `worker/podsetnici.js`). Prestaju čim kupac poruči, odjavi se ili u panelu klikneš „Javio sam se”. Najviše 40 dnevno. Isključuju se u Podešavanjima.
+- Link iz mejla vraća korpu i na drugom uređaju i odmah upisuje kod.
+- Male slike proizvoda za mejlove pravi `python3 tools/mejl_slike.py` (posle dodavanja novih proizvoda).
 
 ## Obaveštenja na telefonu
 

@@ -18,13 +18,19 @@ const SEMA = [
   `CREATE TABLE IF NOT EXISTS sesije (hes TEXT PRIMARY KEY, email TEXT NOT NULL, istice INTEGER NOT NULL)`, `CREATE INDEX IF NOT EXISTS i_ses ON sesije(email)`,
   `CREATE TABLE IF NOT EXISTS ulazi (email TEXT PRIMARY KEY, hes TEXT NOT NULL, istice INTEGER NOT NULL, pokusaja INTEGER NOT NULL DEFAULT 0, poslato INTEGER NOT NULL DEFAULT 0, danas INTEGER NOT NULL DEFAULT 0, dan TEXT)`,
   `CREATE TABLE IF NOT EXISTS uredjaji (endpoint TEXT PRIMARY KEY, naziv TEXT, vreme TEXT NOT NULL)`,
-  `INSERT INTO podesavanja VALUES ('verzija', '2') ON CONFLICT (kljuc) DO UPDATE SET vrednost = '2'`
+  `CREATE TABLE IF NOT EXISTS odjave (email TEXT PRIMARY KEY, vreme TEXT NOT NULL)`
 ];
+// Dopune postojecih tabela. Svaka se izvrsi jednom, redom; broj u podesavanjima kaze dokle se stiglo.
+const DOPUNE = { 3: [`ALTER TABLE porudzbine ADD COLUMN kanal TEXT`, `ALTER TABLE napustene ADD COLUMN korak INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE napustene ADD COLUMN poslato TEXT`, `ALTER TABLE napustene ADD COLUMN osnova TEXT`, `CREATE INDEX IF NOT EXISTS i_nap_email ON napustene(lower(email))`, `INSERT OR IGNORE INTO kodovi (kod, tip, vrednost) VALUES ('KORPA10', 'procenat', 10)`] }, VERZIJA = 3;
+const verzija = db => db.prepare(`SELECT vrednost v FROM podesavanja WHERE kljuc = 'verzija'`).first().then(x => +x?.v || 0).catch(() => 0);
+async function napravi(db) {
+  const v = await verzija(db); if (v >= VERZIJA) return; const S = [...SEMA]; for (let i = v + 1; i <= VERZIJA; i++) S.push(...(DOPUNE[i] || [])); S.push(`INSERT INTO podesavanja VALUES ('verzija', '${VERZIJA}') ON CONFLICT (kljuc) DO UPDATE SET vrednost = '${VERZIJA}'`);
+  try { await db.batch(S.map(s => db.prepare(s))); } catch (x) { if (await verzija(db) < VERZIJA) throw x; } // drugi zahtev je mozda stigao prvi
+}
 let spremna;
 export async function baza(env) {
   if (!env.BAZA) return null;
-  // prvo jedan upit: ako je baza vec napravljena, tabele se ne proveravaju ponovo
-  spremna ??= env.BAZA.prepare(`SELECT 1 FROM podesavanja WHERE kljuc = 'verzija' AND vrednost = '2'`).first().catch(() => null).then(x => x || env.BAZA.batch(SEMA.map(s => env.BAZA.prepare(s)))).catch(e => { spremna = null; throw e; });
+  spremna ??= napravi(env.BAZA).catch(e => { spremna = null; throw e; });
   await spremna; return env.BAZA;
 }
 export const sada = () => new Date().toISOString();
@@ -46,9 +52,9 @@ export const podesavanje = async (db, k, d = '') => (await db.prepare('SELECT vr
 
 // Upis porudzbine: redni broj krece od 1001. Vraca broj.
 export async function upisi(db, p, pocetak = 1001) {
-  const r = await db.prepare(`INSERT INTO porudzbine (id, vreme, dan, status, placeno, izvor, kljuc, email, telefon, ime, prezime, adresa, stan, grad, opstina, posta, dostava, placanje, stavke, medjuzbir, popust, kod, ukupno, partner, napomena, token)
-    SELECT COALESCE(MAX(id) + 1, ?), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? FROM porudzbine RETURNING id`)
-    .bind(pocetak, sada(), dan(), p.status || 'nova', p.placeno ? 1 : 0, p.izvor || 'sajt', kljucKupca(p.email, p.telefon), p.email || '', p.telefon || '', p.ime || '', p.prezime || '', p.adresa || '', p.stan || '', p.grad || '', p.opstina || '', p.posta || '', p.dostava || 'bex', p.placanje || 'pouzece', JSON.stringify(p.stavke), p.medjuzbir, p.popust || 0, p.kod || '', p.ukupno, p.partner || '', p.napomena || '', p.token).first();
+  const r = await db.prepare(`INSERT INTO porudzbine (id, vreme, dan, status, placeno, izvor, kljuc, email, telefon, ime, prezime, adresa, stan, grad, opstina, posta, dostava, placanje, stavke, medjuzbir, popust, kod, ukupno, partner, napomena, kanal, token)
+    SELECT COALESCE(MAX(id) + 1, ?), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? FROM porudzbine RETURNING id`)
+    .bind(pocetak, sada(), dan(), p.status || 'nova', p.placeno ? 1 : 0, p.izvor || 'sajt', kljucKupca(p.email, p.telefon), p.email || '', p.telefon || '', p.ime || '', p.prezime || '', p.adresa || '', p.stan || '', p.grad || '', p.opstina || '', p.posta || '', p.dostava || 'bex', p.placanje || 'pouzece', JSON.stringify(p.stavke), p.medjuzbir, p.popust || 0, p.kod || '', p.ukupno, p.partner || '', p.napomena || '', p.kanal || '', p.token).first();
   return r.id;
 }
 // Cene i dostupnost koje su promenjene u panelu

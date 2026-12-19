@@ -13,7 +13,10 @@ const prepravi = (k, l) => { if (!l.length) return k; const m = Math.min(...l.ma
 let _k; export const katalog = () => _k ??= Promise.all([fetch('/data/katalog.json').then(r => r.json()), izmene()]).then(async ([k, i]) => { if (Object.keys(i.v).length) { const c = await cene(), H = new Set(Object.keys(i.v).map(x => c[x]?.[3])), g = {}; for (const x of Object.values(c)) if (H.has(x[3])) (g[x[3]] ??= []).push(x); k.p = k.p.map(x => H.has(x.h) ? prepravi(x, g[x.h]) : x); k.menjani = H; } k.p = k.p.filter(x => !i.s.includes(x.h)); return k; });
 async function osveziKartice() { const i = await izmene(); if (!Object.keys(i.v).length && !i.s.length) return; const k = await katalog(), M = Object.fromEntries(k.p.map(x => [x.h, x])); $$('[data-kartica],[data-mala]').forEach(e => { const h = e.dataset.kartica || e.dataset.mala; if (i.s.includes(h)) return e.remove(); if (!k.menjani?.has(h)) return; if (e.dataset.kartica) e.outerHTML = Z.kartica(M[h]); else { const c = $('[data-cena]', e); if (c) c.innerHTML = Z.cenaRed(M[h]); } }); srca(); }
 // posete: broji se bez kolacica i bez licnih podataka
-export const mera = (v, x = {}) => { try { if (navigator.webdriver && !window.__mera) return; const q = new URLSearchParams(location.search); let r = ''; try { r = document.referrer ? new URL(document.referrer).hostname : ''; } catch { } navigator.sendBeacon('/api/p', JSON.stringify({ v, r, u: q.get('utm_source') || q.get('ref') || '', ...x })); } catch { } };
+export const mera = (v, x = {}) => { try { if (navigator.webdriver && !window.__mera) return; const q = new URLSearchParams(location.search); let r = ''; try { r = document.referrer ? new URL(document.referrer).hostname : ''; } catch { } navigator.sendBeacon('/api/p', JSON.stringify({ v, r, u: q.get('utm_source') || (q.get('ref') ? 'partner' : ''), p: location.pathname + (q.get('category') ? '?category=' + q.get('category') : ''), ...x })); } catch { } };
+// odakle je kupac dosao (poslednji izvor koji nije direktan ulazak, 30 dana); salje se tek uz porudzbinu
+const IZVOR = 'luxlight_izvor'; { const q = new URLSearchParams(location.search); let h = ''; try { h = document.referrer ? new URL(document.referrer).hostname : ''; } catch { } const i = q.get('utm_source') || (q.get('ref') ? 'partner' : h === location.hostname ? '' : h); if (i && LS.g('luxlight-kolacici', '') !== 'ne') LS.s(IZVOR, [i.slice(0, 60), Date.now()]); }
+export const kanal = () => { const x = LS.g(IZVOR, null); return Array.isArray(x) && Date.now() - x[1] < 2592e6 ? x[0] : ''; };
 const mir = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- korpa ---------- */
@@ -51,6 +54,13 @@ async function crtajKorpu() {
 }
 const SIJ = () => '<img alt="GU10 sijalica" class="w-11 h-11 object-cover -rotate-90" src="/img/69222e685_01M0WM916SN0CTBT4C1P7RW3XK-240.webp">';
 async function dodajSijalice(k, w, q, m) { const [c, kt] = await Promise.all([cene(), katalog()]); const e = Object.entries(c).filter(([, v]) => v[3] === 'gu10-led-sijalica'), x = e.find(([, v]) => v[1] === `${k} / ${w}`) || e[0], p = kt.p.find(y => y.h === 'gu10-led-sijalica'); korpa.dodaj({ id: x[0], h: 'gu10-led-sijalica', t: x[1][0], v: x[1][1], p: x[1][2], q, s: p.s[0], m }); }
+
+// sacuvane stavke (iz naloga ili iz mejla) -> korpa, po trenutnim cenama. Vraca koliko ih je dodato.
+export async function uKorpuIz(stavke) {
+  const [c, k] = await Promise.all([cene(), katalog()]), K = Object.fromEntries(META.map(([a, b]) => [b, a])); let n = 0;
+  for (const x of stavke) { const v = c[x.id], p = k.p.find(y => y.h === v?.[3]); if (!v || v[4] || !p) continue; const m = Object.fromEntries((x.m || []).map(y => { const i = y.indexOf(': '); return [K[y.slice(0, i)], y.slice(i + 2)]; }).filter(([a]) => a)); korpa.dodaj({ id: x.id, h: v[3], t: v[0], v: ['Default', 'Default Title'].includes(v[1]) ? '' : v[1], p: v[2], q: x.q, s: p.s[0], m: Object.keys(m).length ? m : undefined }); n++; }
+  return n;
+}
 
 /* ---------- omiljeni ---------- */
 const OM = 'luxlight_omiljeni'; let om = LS.g(OM, []);
@@ -177,7 +187,7 @@ function okvir() {
     if ((b = t('[data-harm]'))) { const p = b.nextElementSibling, d = p.classList.contains('max-h-0'); p.classList.toggle('max-h-0', !d); p.classList.toggle('max-h-[2000px]', d); p.classList.toggle('pb-4', d); b.setAttribute('aria-expanded', d); $('svg', b)?.classList.toggle('rotate-180', d); return; }
     if ((b = t('[data-savet]'))) { const p = document.getElementById(b.dataset.savet), d = p.hidden; p.hidden = !d; b.setAttribute('aria-expanded', d); b.firstChild.textContent = d ? 'Sakrij savete' : 'Prikaži savete'; $('svg', b)?.classList.toggle('rotate-180', d); return; }
     if ((b = t('[data-filteri]'))) { const a = $('aside'); a.classList.toggle('hidden'); b.setAttribute('aria-expanded', !a.classList.contains('hidden')); return; }
-    if (t('[data-kolacici]')) { kol.hidden = false; kol._z = prozor(kol, () => { kol.hidden = true; }); return; } if ((b = t('[data-kol-izbor]'))) { LS.s('luxlight-kolacici', b.dataset.kolIzbor); if (b.dataset.kolIzbor === 'ne') { document.cookie = 'luxlight_ref=; max-age=0; path=/'; prim('Partnerski link je isključen.'); } return kol._z?.(); } });
+    if (t('[data-kolacici]')) { kol.hidden = false; kol._z = prozor(kol, () => { kol.hidden = true; }); return; } if ((b = t('[data-kol-izbor]'))) { LS.s('luxlight-kolacici', b.dataset.kolIzbor); if (b.dataset.kolIzbor === 'ne') { document.cookie = 'luxlight_ref=; max-age=0; path=/'; try { localStorage.removeItem(IZVOR); } catch { } prim('Isključeno. Više ne pamtimo kako ste došli.'); } return kol._z?.(); } });
   // popup za newsletter: posle 60 sekundi na sajtu, jednom, i nikad preko pocetne animacije
   const pu = $('#popup'); if (pu && !LS.g('luxlight-newsletter-popup', null)) { const i = setInterval(() => { if (document.visibilityState !== 'visible') return; let n = 0; try { n = (+sessionStorage.getItem('luxlight-newsletter-time') || 0) + 1; sessionStorage.setItem('luxlight-newsletter-time', n); } catch { } if (n >= 60 && !(($('[data-hero]')?.getBoundingClientRect().bottom || 0) > innerHeight * .4)) { clearInterval(i); pu.hidden = false; } }, 1000); const z = () => { pu.hidden = true; if (!LS.g('luxlight-newsletter-popup', null)) LS.s('luxlight-newsletter-popup', 'zatvoren'); }; pu.addEventListener('click', e => e.target.closest('[data-zatvori]') && z()); addEventListener('keydown', e => e.key === 'Escape' && !pu.hidden && z()); }
 }
@@ -204,3 +214,5 @@ export const partner = () => decodeURIComponent(document.cookie.match(/(?:^|; )l
 
 mera('poseta'); brojac(); srca(); osveziKartice(); okvir(); forme(); efekti(); lista(); stranaPretrage(); crtajOmiljene(); proizvod(); uskladi();
 if ($('#k-forma') || $('#hvala') || $('#potvrda')) import('./kasa.js').then(m => m.default()); if ($('#nalog')) import('./nalog.js').then(m => m.default());
+// odjava od podsetnika: otvaranje strane ne menja nista, tek dugme
+{ const o = $('#odjava'); if (o) $('button', o).onclick = async e => { const b = e.currentTarget; b.disabled = true; try { const r = await fetch('/api/odjava' + location.search, { method: 'POST' }), j = await r.json().catch(() => ({})); if (!r.ok) throw Error(j.greska); o.innerHTML = '<h1>Gotovo</h1><p>Više vam nećemo slati podsetnike o korpi. Potvrde o porudžbinama i dalje stižu.</p><a class="nl-dugme" href="/">Početna strana</a>'; } catch (x) { b.disabled = false; prim(x.message || 'Trenutno ne radi. Pokušajte ponovo.', 1); } }; }

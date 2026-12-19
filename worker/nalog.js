@@ -1,20 +1,20 @@
 // Nalozi kupaca: prijava kodom koji stigne na email, bez lozinke.
 import { baza, sada, dan, t, mejl, tel, J, gr, nasumicno } from './baza.js';
 import { hmac, sha, isto } from './kripto.js';
-import { posalji } from './mejl.js';
+import { posalji, zaPrijavu } from './mejl.js';
+import { tajna } from './podsetnici.js';
 import { CFG } from './podaci.js';
 const KOL = '__Host-ll_nalog', TRAJE = 90 * 864e2, DNEVNO = 60; // najvise kodova dnevno za ceo sajt, da ostane mesta za potvrde porudzbina
 const POLJA = { ime: 80, prezime: 80, telefon: 30, adresa: 200, stan: 100, grad: 80, opstina: 80, posta: 10 }, S = () => Math.floor(Date.now() / 1000);
 const token = req => (req.headers.get('cookie') || '').match(/(?:^|;\s*)__Host-ll_nalog=([0-9a-f]{64})(?:;|$)/)?.[1];
 const kolac = (v, traje) => ({ 'set-cookie': `${KOL}=${v}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${traje}` });
-async function tajna(db) { const c = () => db.prepare(`SELECT vrednost v FROM podesavanja WHERE kljuc = 'tajna'`).first(); let r = await c(); if (!r) { await db.prepare(`INSERT OR IGNORE INTO podesavanja VALUES ('tajna', ?)`).bind(nasumicno(32)).run(); r = await c(); } return r.v; }
 const omiljeni = x => Array.isArray(x) ? [...new Set(x.filter(i => typeof i === 'string' && /^[\w-]{3,60}$/.test(i)))].slice(0, 300) : null;
 export async function prijavljen(req, db) { const k = token(req); return k ? (await db.prepare('SELECT email FROM sesije WHERE hes = ? AND istice > ?').bind(await sha(k), S()).first())?.email || null : null; }
 async function podaci(db, email) {
   const [a, b] = await db.batch([db.prepare('SELECT * FROM nalozi WHERE email = ?').bind(email), db.prepare('SELECT id, vreme, status, placeno, placanje, dostava, stavke, medjuzbir, popust, ukupno, pracenje, token FROM porudzbine WHERE lower(email) = ? ORDER BY id DESC LIMIT 50').bind(email)]), n = a.results[0]; if (!n) return null;
   return { email, podaci: Object.fromEntries(Object.keys(POLJA).map(k => [k, n[k] || ''])), omiljeni: JSON.parse(n.omiljeni || '[]'), racun: CFG.racun, primalac: CFG.primalac, porudzbine: b.results.map(p => ({ ...p, stavke: JSON.parse(p.stavke) })) };
 }
-const poruka = k => ({ naslov: `${k} je vaš kod za prijavu | LuxLight`, html: `<h2 style="margin:0 0 10px">Kod za prijavu</h2><p>Upišite ovaj kod na sajtu. Važi 10 minuta.</p><p style="font-size:32px;letter-spacing:8px;margin:20px 0"><b>${k}</b></p><p style="color:#6b7280;font-size:13px">Ako niste tražili prijavu, samo zanemarite ovu poruku. Kod nikome ne šaljite, mi vas nikada nećemo tražiti da ga kažete.</p>` });
+const poruka = k => ({ naslov: `${k} je vaš kod za prijavu | LuxLight`, html: zaPrijavu(k) });
 export async function nalog(p, req, env, ctx, d) {
   let db; try { db = await baza(env); } catch (x) { console.error('baza', x.message); } if (!db) return gr('Nalozi trenutno nisu dostupni. Pokušajte malo kasnije.', 503);
   const m = req.method, sta = p.slice('/api/nalog'.length).replace(/^\//, ''), q = (s, ...b) => db.prepare(s).bind(...b);

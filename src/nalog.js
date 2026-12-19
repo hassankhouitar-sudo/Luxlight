@@ -1,6 +1,6 @@
 // Strana "Moj nalog": prijava kodom sa e-maila, porudzbine, omiljeni i podaci za dostavu.
 import * as Z from './zajednicko.js';
-import { korpa, salji, cene, katalog, prim, apiNalog, oznaciPrijavu, postaviOmiljene, omiljeniLista, otvoriKorpu } from './app.js';
+import { uKorpuIz, salji, katalog, prim, apiNalog, oznaciPrijavu, postaviOmiljene, omiljeniLista, otvoriKorpu } from './app.js';
 const { ic, esc, rsd } = Z, $ = (s, r = document) => r.querySelector(s);
 const VRATI = { kasa: '/checkout' }, nazad = VRATI[new URLSearchParams(location.search).get('nazad')];
 const STANJE = { nova: 'Primljena', potvrdjena: 'U pripremi', poslata: 'Na putu', isporucena: 'Isporučena', otkazana: 'Otkazana', vracena: 'Vraćena' };
@@ -58,8 +58,7 @@ function podaci(p) {
   $('form', p).onsubmit = e => { e.preventDefault(); const d = Object.fromEntries(POLJA.map(([k]) => [k, e.target.elements[k].value.trim()])); radi(async () => { await apiNalog('PUT', '', { podaci: d }); N.podaci = d; prim('Podaci su sačuvani.'); }, $('button', e.target), 'Čuvamo…'); };
 }
 async function opet(o, b) {
-  b.disabled = true; try { const [c, k] = await Promise.all([cene(), katalog()]), KLJ = { Komplet: 'komplet', Boja: 'boja', 'Tip reflektora': 'tip_reflektora', Snaga: 'snaga_reflektora', Sijalice: 'sijalice' }; let ima = 0;
-    for (const x of o.stavke) { const v = c[x.id], p = k.p.find(y => y.h === v?.[3]); if (!v || v[4] || !p) continue; const m = Object.fromEntries((x.m || []).map(y => { const i = y.indexOf(': '); return [KLJ[y.slice(0, i)], y.slice(i + 2)]; }).filter(([a]) => a)); korpa.dodaj({ id: x.id, h: v[3], t: v[0], v: v[1], p: v[2], q: x.q, s: p.s[0], m: Object.keys(m).length ? m : undefined }); ima++; }
+  b.disabled = true; try { const ima = await uKorpuIz(o.stavke);
     if (!ima) return prim('Ovi proizvodi trenutno nisu dostupni. Javite nam se i naći ćemo zamenu.', 1); await otvoriKorpu(); if (ima < o.stavke.length) prim('Neki proizvodi iz te porudžbine trenutno nisu dostupni.', 1);
   } catch { prim('Trenutno ne možemo da učitamo proizvode. Pokušajte ponovo.', 1); } finally { b.disabled = false; }
 }
