@@ -1,0 +1,326 @@
+[
+ {
+  "handle": "sinska-rasveta",
+  "name": "Šinska rasveta",
+  "parent": null,
+  "rank": 0
+ },
+ {
+  "handle": "zidna-rasveta",
+  "name": "Zidna rasveta",
+  "parent": null,
+  "rank": 1
+ },
+ {
+  "handle": "dekorativna-rasveta",
+  "name": "Dekorativna rasveta",
+  "parent": null,
+  "rank": 2
+ },
+ {
+  "handle": "bastenska-rasveta",
+  "name": "Baštenska rasveta",
+  "parent": null,
+  "rank": 3
+ },
+ {
+  "handle": "industrijska-rasveta",
+  "name": "Industrijska rasveta",
+  "parent": null,
+  "rank": 6
+ },
+ {
+  "handle": "lusteri-i-visilice",
+  "name": "Lusteri i Visilice",
+  "parent": "dekorativna-rasveta",
+  "rank": 5
+ },
+ {
+  "handle": "elektro-oprema",
+  "name": "Elektro oprema",
+  "parent": null,
+  "rank": 5
+ },
+ {
+  "handle": "led-trake-i-napajanja-oprema",
+  "name": "LED trake i napajanja",
+  "parent": "dekorativna-rasveta",
+  "rank": 2
+ },
+ {
+  "handle": "galanterija",
+  "name": "Galanterija",
+  "parent": null,
+  "rank": 4
+ },
+ {
+  "handle": "monofazna-sinska-rasveta",
+  "name": "Monofazna šinska rasveta",
+  "parent": "sinska-rasveta",
+  "rank": 0
+ },
+ {
+  "handle": "magnetna-sinska-rasveta",
+  "name": "Magnetna šinska rasveta",
+  "parent": "sinska-rasveta",
+  "rank": 1
+ },
+ {
+  "handle": "galanterija-arctic-matte",
+  "name": "Arctic Matte",
+  "parent": "galanterija",
+  "rank": 0
+ },
+ {
+  "handle": "galanterija-mocha",
+  "name": "Mocha",
+  "parent": "galanterija",
+  "rank": 1
+ },
+ {
+  "handle": "galanterija-obsidian-black",
+  "name": "Obsidian Black",
+  "parent": "galanterija",
+  "rank": 2
+ },
+ {
+  "handle": "galanterija-titanium",
+  "name": "Titanium",
+  "parent": "galanterija",
+  "rank": 2
+ },
+ {
+  "handle": "galanterija-prekidac-za-bojler",
+  "name": "Prekidač za bojler",
+  "parent": "galanterija",
+  "rank": 3
+ },
+ {
+  "handle": "galanterija-ventilatori-sa-maskama",
+  "name": "Ventilatori sa maskama",
+  "parent": "galanterija",
+  "rank": 4
+ },
+ {
+  "handle": "galanterija-modularna-galanterija",
+  "name": "Modularna galanterija",
+  "parent": "galanterija",
+  "rank": 4
+ },
+ {
+  "handle": "led-trake-12v",
+  "name": "LED trake 12V",
+  "parent": "led-trake-i-napajanja-oprema",
+  "rank": 0
+ },
+ {
+  "handle": "led-trake-24v",
+  "name": "LED trake 24V",
+  "parent": "led-trake-i-napajanja-oprema",
+  "rank": 1
+ },
+ {
+  "handle": "led-trake-220v",
+  "name": "LED trake 220V",
+  "parent": "led-trake-i-napajanja-oprema",
+  "rank": 2
+ },
+ {
+  "handle": "led-trake-napajanja-i-oprema",
+  "name": "Napajanja i dodatna oprema",
+  "parent": "led-trake-i-napajanja-oprema",
+  "rank": 2
+ },
+ {
+  "handle": "led-trake-12v-jednobojne",
+  "name": "Jednobojne 12V",
+  "parent": "led-trake-12v",
+  "rank": 0
+ },
+ {
+  "handle": "led-trake-12v-rgb",
+  "name": "RGB 12V",
+  "parent": "led-trake-12v",
+  "rank": 1
+ },
+ {
+  "handle": "led-trake-12v-smart",
+  "name": "Smart 12V",
+  "parent": "led-trake-12v",
+  "rank": 2
+ },
+ {
+  "handle": "led-trake-12v-cob",
+  "name": "COB 12V",
+  "parent": "led-trake-12v",
+  "rank": 2
+ },
+ {
+  "handle": "led-trake-24v-jednobojne",
+  "name": "Jednobojne 24V",
+  "parent": "led-trake-24v",
+  "rank": 0
+ },
+ {
+  "handle": "led-trake-24v-rgb",
+  "name": "RGB 24V",
+  "parent": "led-trake-24v",
+  "rank": 1
+ },
+ {
+  "handle": "led-trake-24v-smart",
+  "name": "Smart 24V",
+  "parent": "led-trake-24v",
+  "rank": 2
+ },
+ {
+  "handle": "led-trake-24v-cob",
+  "name": "COB 24V",
+  "parent": "led-trake-24v",
+  "rank": 2
+ },
+ {
+  "handle": "led-trake-220v-jednobojne",
+  "name": "Jednobojne 220V",
+  "parent": "led-trake-220v",
+  "rank": 0
+ },
+ {
+  "handle": "led-trake-220v-rgb",
+  "name": "RGB 220V",
+  "parent": "led-trake-220v",
+  "rank": 1
+ },
+ {
+  "handle": "led-trake-220v-smart",
+  "name": "Smart 220V",
+  "parent": "led-trake-220v",
+  "rank": 2
+ },
+ {
+  "handle": "led-trake-220v-cob",
+  "name": "COB 220V",
+  "parent": "led-trake-220v",
+  "rank": 2
+ },
+ {
+  "handle": "dekorativna-zidna-rasveta",
+  "name": "Zidna rasveta",
+  "parent": "dekorativna-rasveta",
+  "rank": 0
+ },
+ {
+  "handle": "dekorativna-spotovi",
+  "name": "Spotovi",
+  "parent": "dekorativna-rasveta",
+  "rank": 1
+ },
+ {
+  "handle": "led-trake-kanalice",
+  "name": "Kanalice za LED trake",
+  "parent": "led-trake-i-napajanja-oprema",
+  "rank": 3
+ },
+ {
+  "handle": "led-profili",
+  "name": "LED profili",
+  "parent": null,
+  "rank": 7
+ },
+ {
+  "handle": "ugradni-led-profili",
+  "name": "Ugradni LED profili",
+  "parent": "led-profili",
+  "rank": 0
+ },
+ {
+  "handle": "nagradni-led-profili",
+  "name": "Nagradni LED profili",
+  "parent": "led-profili",
+  "rank": 1
+ },
+ {
+  "handle": "ugaoni-led-profili",
+  "name": "Ugaoni LED profili",
+  "parent": "led-profili",
+  "rank": 2
+ },
+ {
+  "handle": "profili-za-gipsane-ploce-i-plocice-trimless",
+  "name": "Profili za gipsane ploče i pločice (trimless)",
+  "parent": "ugradni-led-profili",
+  "rank": 0
+ },
+ {
+  "handle": "standardni-ugradni-profili-za-namestaj-drvo-i-medijapan",
+  "name": "Standardni ugradni profili za nameštaj, drvo i medijapan",
+  "parent": "ugradni-led-profili",
+  "rank": 1
+ },
+ {
+  "handle": "uski-mikro-ugradni-profili",
+  "name": "Uski/mikro ugradni profili",
+  "parent": "ugradni-led-profili",
+  "rank": 2
+ },
+ {
+  "handle": "led-trake-kanalice-ugradne",
+  "name": "Ugradne",
+  "parent": "led-trake-kanalice",
+  "rank": 0
+ },
+ {
+  "handle": "led-trake-kanalice-nadgradne",
+  "name": "Nadgradne",
+  "parent": "led-trake-kanalice",
+  "rank": 1
+ },
+ {
+  "handle": "led-trake-kanalice-ugaone",
+  "name": "Ugaone",
+  "parent": "led-trake-kanalice",
+  "rank": 2
+ },
+ {
+  "handle": "sve-kategorije",
+  "name": "Sve kategorije",
+  "parent": "led-trake-kanalice",
+  "rank": 2
+ },
+ {
+  "handle": "napajanja-12v",
+  "name": "Napajanja 12V",
+  "parent": "led-trake-napajanja-i-oprema",
+  "rank": 0
+ },
+ {
+  "handle": "napajanja-24v",
+  "name": "Napajanja 24V",
+  "parent": "led-trake-napajanja-i-oprema",
+  "rank": 0
+ },
+ {
+  "handle": "napajanja-sve",
+  "name": "Sve kategorije",
+  "parent": "led-trake-napajanja-i-oprema",
+  "rank": 2
+ },
+ {
+  "handle": "podne-lampe",
+  "name": "Podne lampe",
+  "parent": "dekorativna-rasveta",
+  "rank": 2
+ },
+ {
+  "handle": "stone-lampe",
+  "name": "Stone lampe",
+  "parent": "dekorativna-rasveta",
+  "rank": 3
+ },
+ {
+  "handle": "oprema-za-monofaznu-šinu",
+  "name": "Oprema za monofaznu šinu",
+  "parent": "sinska-rasveta",
+  "rank": 2
+ }
+]

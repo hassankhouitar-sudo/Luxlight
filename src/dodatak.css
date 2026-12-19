@@ -1,0 +1,18 @@
+/* Dopune uz osnovni stil */
+[hidden]{display:none!important}
+.js [data-rv]{opacity:0;transform:translateY(calc(var(--ry,20)*1px));transition:opacity 900ms cubic-bezier(.22,1,.36,1) var(--rd,0ms),transform 900ms cubic-bezier(.22,1,.36,1) var(--rd,0ms),translate 400ms cubic-bezier(.22,1,.36,1),box-shadow 400ms ease,scale 150ms ease}
+.js [data-rv].vidi{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js [data-rv]{opacity:1;transform:none;transition:none}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#poruke{position:fixed;right:1rem;bottom:1rem;left:1rem;z-index:100;display:flex;flex-direction:column;align-items:flex-end;gap:.5rem;pointer-events:none}
+#poruke>div{pointer-events:auto;max-width:22rem;width:100%;background:hsl(216 60% 9.8%);color:hsl(40 15% 92%);border:1px solid rgb(255 255 255/.12);border-left:2px solid hsl(42 65% 52%);padding:.85rem 1rem;font-size:.875rem;box-shadow:0 18px 50px rgb(0 0 0/.45);animation:fadeInUp .3s ease-out both;display:flex;gap:1rem;justify-content:space-between;align-items:center}
+#poruke>div.greska{border-left-color:hsl(0 72% 51%)}
+#poruke a{color:hsl(42 65% 60%);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.obav-zatvoreno #obavestenje{display:none}
+[data-srce][data-state=on]{color:hsl(42 65% 52%)!important}
+[data-srce][data-state=on] svg{fill:currentColor}
+.korpa-broj{position:absolute;right:0;top:0;display:flex;height:16px;min-width:16px;padding:0 3px;align-items:center;justify-content:center;border-radius:99px;background:hsl(40 15% 92%);color:hsl(0 0% 5%);font-size:10px;font-weight:600;line-height:1}
+.polje-greska{margin-top:.35rem;font-size:.75rem;color:hsl(0 72% 51%)}
+.vrti{animation:spin 1s linear infinite}
+:focus-visible{outline:2px solid hsl(42 65% 52%);outline-offset:2px}
+select option{color:#111;background:#fff}

@@ -1,0 +1,5065 @@
+{
+"015602f6-dd2b-41cc-b474-b13c25a4c778": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+488,
+390
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"04baf0a4-70ae-41b0-8b9e-690732613d48": {
+"w": [
+96,
+240,
+480,
+737
+],
+"r": [
+737,
+271
+],
+"bg": "linear-gradient(to bottom,rgb(237,46,51) 0 50%,rgb(237,46,51) 50% 100%)",
+"light": false
+},
+"26e27879-039a-4006-9d12-9cefd4daa73a": {
+"w": [
+96,
+240,
+396
+],
+"r": [
+396,
+225
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"2dbd253b-ccb0-4223-80ce-3810437a96c8": {
+"w": [
+96,
+240,
+480,
+573
+],
+"r": [
+573,
+672
+],
+"bg": "linear-gradient(rgb(115,117,118),rgb(115,117,118))",
+"light": false
+},
+"75fa66ee-82e6-41b6-80ab-86f752ac7bed": {
+"w": [
+96,
+240,
+480,
+960,
+1500
+],
+"r": [
+1500,
+1500
+],
+"bg": "linear-gradient(rgb(146,143,139),rgb(146,143,139))",
+"light": false
+},
+"79e2b23f-a375-4d89-b1f4-d7f970cae6aa": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+488,
+390
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"985f721f-803c-4b4b-b495-2c1fef20d119": {
+"w": [
+96,
+240,
+480,
+960
+],
+"r": [
+1024,
+272
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"9ccbcc88-34f7-4a69-9947-694349e851ee": {
+"w": [
+96,
+240,
+480,
+916
+],
+"r": [
+916,
+227
+]
+},
+"ff0e44966-01M7NXJP2CX0CHRKVF5SFVT3JJ": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+312
+],
+"light": true
+},
+"38d465809-01M7QMDVBQK06ES8WMXBAKDMYT": {
+"w": [
+96,
+240,
+438
+],
+"r": [
+438,
+377
+],
+"bg": "linear-gradient(to bottom,rgb(254,254,254) 0 50%,rgb(254,253,252) 50% 100%)",
+"light": true
+},
+"69222e685_01M0D27ZKC71W6E1S3DTHZ9BHQ": {
+"w": [
+96,
+240,
+480,
+960
+],
+"r": [
+1080,
+1080
+],
+"bg": "linear-gradient(to bottom,rgb(179,177,163) 0 50%,rgb(183,179,168) 50% 100%)",
+"light": false
+},
+"69222e685_01M0D27ZKG9JSD480K4CDY596Z": {
+"w": [
+96,
+240,
+480,
+960
+],
+"r": [
+1080,
+1080
+],
+"light": false
+},
+"69222e685_01M0D27ZM7PN55PT0QQ3MSAJE3": {
+"w": [
+96,
+240,
+480,
+960
+],
+"r": [
+1080,
+1080
+],
+"bg": "linear-gradient(to bottom,rgb(231,223,218) 0 50%,rgb(225,207,195) 50% 100%)",
+"light": false
+},
+"69222e685_01M0W9AVM3CT4Y42B3QSTYS1EB": {
+"w": [
+96,
+240,
+480,
+770
+],
+"r": [
+770,
+954
+],
+"bg": "linear-gradient(rgb(187,182,176),rgb(187,182,176))",
+"light": false
+},
+"69222e685_01M0W9AWPTNW8TCJPH89PVDKNS": {
+"w": [
+96,
+240,
+480,
+754
+],
+"r": [
+754,
+958
+]
+},
+"69222e685_01M0W9AX7YY9DP7M42KMKBHM58": {
+"w": [
+96,
+240,
+480,
+774
+],
+"r": [
+774,
+966
+],
+"bg": "linear-gradient(rgb(203,206,195),rgb(203,206,195))",
+"light": false
+},
+"69222e685_01M0W9RDGFNEPSBGY8MSGWC89R": {
+"w": [
+96,
+240,
+480,
+938
+],
+"r": [
+938,
+1114
+],
+"bg": "linear-gradient(to bottom,rgb(253,253,253) 0 50%,rgb(244,244,244) 50% 100%)",
+"light": true
+},
+"69222e685_01M0WABFDX05T45BH5GKGBR510": {
+"w": [
+96,
+240,
+480,
+960,
+1342
+],
+"r": [
+1342,
+1378
+],
+"bg": "linear-gradient(rgb(77,74,66),rgb(77,74,66))",
+"light": false
+},
+"69222e685_01M0WAJWR2RKG1WJHMEYPDR9Q1": {
+"w": [
+96,
+240,
+480,
+960,
+1269
+],
+"r": [
+1269,
+1600
+],
+"bg": "linear-gradient(rgb(148,146,142),rgb(148,146,142))",
+"light": false
+},
+"69222e685_01M0WFFE9SQ75PJHQWK2VW57Y5": {
+"w": [
+96,
+240,
+480,
+960,
+1248
+],
+"r": [
+1248,
+1312
+],
+"bg": "linear-gradient(to bottom,rgb(249,249,249) 0 50%,rgb(247,247,247) 50% 100%)",
+"light": true
+},
+"69222e685_01M0WFFRXVWSZBPKFMXNS41M2P": {
+"w": [
+96,
+240,
+480,
+736
+],
+"r": [
+736,
+892
+]
+},
+"69222e685_01M0WGWZ4B7XPE5S39MT8TAWFY": {
+"w": [
+96,
+240,
+480,
+960,
+1200
+],
+"r": [
+1200,
+1600
+],
+"bg": "linear-gradient(rgb(116,103,88),rgb(116,103,88))",
+"light": false
+},
+"69222e685_01M0WGWZ9APSZVA68E7DDW0DZR": {
+"w": [
+96,
+240,
+480,
+736
+],
+"r": [
+736,
+1104
+],
+"light": false
+},
+"69222e685_01M0WM916SN0CTBT4C1P7RW3XK": {
+"w": [
+96,
+240,
+480,
+960
+],
+"r": [
+1024,
+1024
+],
+"bg": "linear-gradient(to bottom,rgb(0,0,0) 0 50%,rgb(0,0,0) 50% 100%)",
+"light": false
+},
+"69222e685_01M14A2F4GJH9QHYDCBKXTKEYF": {
+"w": [
+96,
+240,
+480,
+721
+],
+"r": [
+721,
+533
+],
+"bg": "linear-gradient(to bottom,rgb(163,162,160) 0 50%,rgb(162,162,160) 50% 100%)",
+"light": false
+},
+"69222e685_01M1F1GG811BXGXCZWBT0JTRXF": {
+"w": [
+96,
+240,
+480,
+960,
+1248
+],
+"r": [
+1248,
+848
+],
+"bg": "linear-gradient(to bottom,rgb(229,226,216) 0 50%,rgb(226,226,226) 50% 100%)",
+"light": true
+},
+"69222e685_01M1F1HEW4CW5C0CR86SH6YE7K": {
+"w": [
+96,
+240,
+480,
+960,
+1248
+],
+"r": [
+1248,
+848
+],
+"bg": "linear-gradient(to bottom,rgb(233,228,215) 0 50%,rgb(226,226,226) 50% 100%)",
+"light": true
+},
+"69222e685_01M1F1JESA8XDKJY414Y0FE9HB": {
+"w": [
+96,
+240,
+480,
+960,
+1248
+],
+"r": [
+1248,
+848
+],
+"bg": "linear-gradient(to bottom,rgb(218,218,218) 0 50%,rgb(228,228,228) 50% 100%)",
+"light": true
+},
+"69222e685_01M1F1JW0THK5H7VW52DW9JSKC": {
+"w": [
+96,
+240,
+480,
+960,
+1248
+],
+"r": [
+1248,
+848
+],
+"bg": "linear-gradient(to bottom,rgb(228,226,217) 0 50%,rgb(226,226,226) 50% 100%)",
+"light": true
+},
+"69222e685_01M1F1MR8TR7204ZTZX30KMFMD": {
+"w": [
+96,
+240,
+480,
+960,
+1248
+],
+"r": [
+1248,
+848
+],
+"bg": "linear-gradient(to bottom,rgb(233,230,220) 0 50%,rgb(225,225,225) 50% 100%)",
+"light": true
+},
+"69222e685_01M1F1PDF85SW1K2JAMNB1FV7D": {
+"w": [
+96,
+240,
+480,
+960,
+1248
+],
+"r": [
+1248,
+848
+],
+"bg": "linear-gradient(to bottom,rgb(127,113,105) 0 50%,rgb(115,106,95) 50% 100%)",
+"light": false
+},
+"69222e685_01M1GMEPG5ZT3W11J9KP3ZW6Z7": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M1GMEPS722RG5NSRZ58YZTV1": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M1GS6PWWV1KJK8ATEZB249G2": {
+"w": [
+96,
+240,
+480,
+960,
+1408
+],
+"r": [
+1408,
+768
+],
+"bg": "linear-gradient(to bottom,rgb(163,161,160) 0 50%,rgb(155,154,150) 50% 100%)",
+"light": false
+},
+"69222e685_01M1GT4CVTBVP8K8RKH731AGJZ": {
+"w": [
+96,
+240,
+480,
+928
+],
+"r": [
+928,
+1152
+],
+"bg": "linear-gradient(to bottom,rgb(129,130,125) 0 50%,rgb(112,106,97) 50% 100%)",
+"light": false
+},
+"69222e685_01M1GT4CZYBKGHZGDWBZVWR4H8": {
+"w": [
+96,
+240,
+480,
+928
+],
+"r": [
+928,
+1152
+],
+"bg": "linear-gradient(to bottom,rgb(137,134,122) 0 50%,rgb(112,105,95) 50% 100%)",
+"light": false
+},
+"69222e685_01M1KR2AATTMR60TZMEQ9QFT8X": {
+"w": [
+96,
+240,
+480,
+960,
+1322
+],
+"r": [
+1322,
+790
+],
+"bg": "linear-gradient(to bottom,rgb(181,175,174) 0 50%,rgb(228,222,213) 50% 100%)",
+"light": false
+},
+"69222e685_01M1KR69VFM7DYPM0T7YGB1A3N": {
+"w": [
+96,
+240,
+480,
+960,
+1500
+],
+"r": [
+1500,
+1500
+],
+"bg": "linear-gradient(rgb(146,143,139),rgb(146,143,139))",
+"light": false
+},
+"69222e685_01M1KRD4PYYS41PD3AJ3S1M418": {
+"w": [
+96,
+240,
+480,
+960,
+1500
+],
+"r": [
+1500,
+1500
+],
+"bg": "linear-gradient(rgb(241,233,223),rgb(241,233,223))",
+"light": false
+},
+"69222e685_01M1KRHAQ3DV17X6XMVTYX1BGD": {
+"w": [
+96,
+240,
+480,
+960,
+1500
+],
+"r": [
+1500,
+1500
+],
+"bg": "linear-gradient(to bottom,rgb(246,246,244) 0 50%,rgb(246,246,244) 50% 100%)",
+"light": true
+},
+"69222e685_01M1KRWV71JVTGH3S1H5SH5667": {
+"w": [
+96,
+240,
+480,
+960
+],
+"r": [
+1080,
+1350
+],
+"bg": "linear-gradient(to bottom,rgb(232,230,233) 0 50%,rgb(188,188,188) 50% 100%)",
+"light": false
+},
+"69222e685_01M1KRX8PDJRS42FJRZS84BJEG": {
+"w": [
+96,
+240,
+480,
+960
+],
+"r": [
+1080,
+1080
+],
+"bg": "linear-gradient(rgb(97,93,89),rgb(97,93,89))",
+"light": false
+},
+"69222e685_01M1KRYMSQ5Q7978354GM9QP1T": {
+"w": [
+96,
+240,
+480,
+960
+],
+"r": [
+1080,
+1350
+],
+"bg": "linear-gradient(to bottom,rgb(233,233,233) 0 50%,rgb(234,234,234) 50% 100%)",
+"light": true
+},
+"69222e685_01M1KWJ85AA37D1FQJFTFRVKWY": {
+"w": [
+96,
+240,
+480,
+960
+],
+"r": [
+1080,
+1350
+],
+"bg": "linear-gradient(rgb(246,246,244),rgb(246,246,244))",
+"light": false
+},
+"69222e685_01M1KXCZQM53V8B8NW50FD7QP5": {
+"w": [
+96,
+240,
+480,
+960
+],
+"r": [
+1001,
+1500
+]
+},
+"69222e685_01M1KXD0XZQ1MSHEH2W39D7HGP": {
+"w": [
+96,
+240,
+480,
+960
+],
+"r": [
+1001,
+1500
+],
+"bg": "linear-gradient(to right,rgb(191,195,196) 0 50%,rgb(234,236,235) 50% 100%)",
+"light": false
+},
+"69222e685_01M1KXD1XTGDBSDVHFG9FSWVSY": {
+"w": [
+96,
+240,
+480,
+960
+],
+"r": [
+1068,
+1600
+]
+},
+"69222e685_01M1KXD2FX45MQH7PE3ABQ85YX": {
+"w": [
+96,
+240,
+480,
+960,
+1228
+],
+"r": [
+1228,
+1840
+],
+"bg": "linear-gradient(to right,rgb(197,194,192) 0 50%,rgb(231,234,231) 50% 100%)",
+"light": false
+},
+"69222e685_01M1XT6M19ZRH4NTZACSA32M66": {
+"w": [
+96,
+240,
+480,
+960
+],
+"r": [
+1024,
+1024
+],
+"bg": "linear-gradient(to bottom,rgb(0,0,0) 0 50%,rgb(13,13,12) 50% 100%)",
+"light": false
+},
+"69222e685_01M1XX4P5JE5ZBAQGKZX19V8XB": {
+"w": [
+96,
+240,
+480,
+960,
+1600
+],
+"r": [
+2000,
+2000
+],
+"bg": "linear-gradient(to bottom,rgb(199,198,198) 0 50%,rgb(232,232,232) 50% 100%)",
+"light": false
+},
+"69222e685_01M20NY6HB6NRAS9GFVV236EG5": {
+"w": [
+96,
+240,
+480,
+960
+],
+"r": [
+1024,
+1030
+],
+"bg": "linear-gradient(to bottom,rgb(213,205,198) 0 50%,rgb(213,207,201) 50% 100%)",
+"light": false
+},
+"69222e685_01M21AHGW85CJYVG2PKE96Q48R": {
+"w": [
+96,
+240,
+480,
+960
+],
+"r": [
+1024,
+1029
+],
+"bg": "linear-gradient(to bottom,rgb(215,208,203) 0 50%,rgb(211,209,202) 50% 100%)",
+"light": false
+},
+"69222e685_01M28883K7F4ZQ0JCV14J1N483": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+488,
+390
+],
+"bg": "linear-gradient(to bottom,rgb(254,254,254) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M28886W8BB2A6XVKJQGXHC4A": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"69222e685_01M2888APT9AHR071E764CS7J5": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M289C0P5G5FBYZXWBJYC7JF6": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"69222e685_01M289C0SVSDP57BCSB9XYJFGG": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(254,254,254) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M28AAXQ073E14BYNDA6WMK88": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(254,254,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M28AAXSPXAZGTA1FE3T2ECTJ": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+521
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M28AAY0DNMQHT6MRQMV0P8F2": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M2G4FBDK5886F0VW32H1S4HR": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(253,253,253) 0 50%,rgb(254,254,254) 50% 100%)",
+"light": true
+},
+"69222e685_01M2G4FBE6CRHX8MNH84M67M5V": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"69222e685_01M2G4FBEAXRZT6D7H4ZCM08MK": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(254,254,254) 50% 100%)",
+"light": true
+},
+"69222e685_01M2G4FBH3YVKMMNM8DWFDWKYE": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"light": false
+},
+"69222e685_01M2G4Z72YWVMY3CQA1GD8FBBZ": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M2G4Z738HXVHBDKJZZSJS59P": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M2G4Z74F7PQQ1MAN3CG9PNHK": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(254,254,255) 50% 100%)",
+"light": false
+},
+"69222e685_01M2G4Z76F98ZVY7MSG148QWRB": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M2G5V86CGXYTPYW63XT0DM3P": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+]
+},
+"69222e685_01M2G5V86GKR7KX6T55QR5EMQE": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(240,240,240) 0 50%,rgb(243,243,243) 50% 100%)",
+"light": true
+},
+"69222e685_01M2J65B4Q282G4SX8P40NJXNZ": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"69222e685_01M2J65B4T7ZAV2NPVXDKVW9X9": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(254,254,254) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M2J66WX8A11BKNNYXJ739S9H": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M2J66WXBQJQP75P9N1P678JB": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M2NEBQB1E3VTP5JDDDGW7V9V": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+488,
+390
+],
+"bg": "linear-gradient(to bottom,rgb(254,254,253) 0 50%,rgb(254,254,254) 50% 100%)",
+"light": true
+},
+"69222e685_01M2NEBQBBMZG1H7V9B2C2R2EP": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+488,
+390
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"69222e685_01M2NEBQBFXEPFXYHPPKGPNAKH": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+488,
+390
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": false
+},
+"69222e685_01M2NEBQE31BCBZHDB0GCD1HEG": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,254) 0 50%,rgb(254,253,252) 50% 100%)",
+"light": true
+},
+"69222e685_01M2NFKFB8Z61EAPS88XGXPAE3": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+488,
+390
+],
+"bg": "linear-gradient(rgb(238,238,238),rgb(238,238,238))",
+"light": false
+},
+"69222e685_01M2NFKN70DB207E0YHT6CR7TF": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"69222e685_01M2NGAHKC86VDBQ01N86V043W": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+312
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": false
+},
+"69222e685_01M2NGAHPXX777DP0JDRAS3QYT": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+488,
+390
+],
+"bg": "linear-gradient(rgb(252,253,253),rgb(252,253,253))",
+"light": false
+},
+"69222e685_01M2NHDC2ZJNPEDGCJZHKX37VY": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+488,
+390
+],
+"bg": "linear-gradient(to bottom,rgb(254,254,255) 0 50%,rgb(254,254,254) 50% 100%)",
+"light": true
+},
+"69222e685_01M2NHDC38JH9XNRF6PNP1F2HS": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+488,
+390
+],
+"light": false
+},
+"69222e685_01M2NHDC3QXGKZH2TZD93G4DDD": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+488,
+390
+],
+"bg": "linear-gradient(rgb(254,255,255),rgb(254,255,255))",
+"light": false
+},
+"69222e685_01M2NHDC45B7DQCX4AM2XQEHSD": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+488,
+390
+],
+"light": false
+},
+"69222e685_01M34DRXVYHJTFH65AVWAAKEQE": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+488,
+390
+],
+"bg": "linear-gradient(rgb(254,254,254),rgb(254,254,254))",
+"light": true
+},
+"69222e685_01M34DRY3FSACFMDHYT0MDD5FK": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+488,
+390
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": false
+},
+"69222e685_01M34DRY3KSPK6XJWTQ4KY8YRH": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+488,
+390
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": false
+},
+"69222e685_01M34E7SGGSDXNK65W7TE99J7A": {
+"w": [
+96,
+240,
+480,
+960
+],
+"r": [
+976,
+1095
+],
+"bg": "linear-gradient(to bottom,rgb(203,203,203) 0 50%,rgb(196,196,196) 50% 100%)",
+"light": false
+},
+"69222e685_01M34HBKAXFNTDP0KYY2M994PZ": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"69222e685_01M34HBKB9MEG7F8RNJX0TNTQC": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(254,254,254),rgb(254,254,254))",
+"light": false
+},
+"69222e685_01M34HBKBGN9ET08Q7GE84KKHN": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M34HBKF8P2FEA0Z9Z3F87QJG": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(254,254,254) 50% 100%)",
+"light": true
+},
+"69222e685_01M34J2XBCYS1M82VKV0PCVST6": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(254,254,252),rgb(254,254,252))",
+"light": false
+},
+"69222e685_01M34J2XF98113AWWTAV03NSR7": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(254,254,254),rgb(254,254,254))",
+"light": false
+},
+"69222e685_01M34J2Z1D62M5P9M1QTAPATA6": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(254,254,254),rgb(254,254,254))",
+"light": true
+},
+"69222e685_01M34J2Z1JMQNAETRSCN2K7DCC": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,254,252),rgb(255,254,252))",
+"light": true
+},
+"69222e685_01M34KF1B23XYMZQPBBX1KHTEK": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"69222e685_01M34KFH39VVJ5D7HXN18F2179": {
+"w": [
+96,
+240,
+429
+],
+"r": [
+429,
+334
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"69222e685_01M34KXXJ3ET0QH12V5XQA44PR": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"69222e685_01M34KXXSE4WZJHSWCMYG8164J": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(254,255,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M34KZF4BHFR5S7FTX1QH8YNX": {
+"w": [
+96,
+240,
+413
+],
+"r": [
+413,
+365
+],
+"bg": "linear-gradient(to bottom,rgb(252,252,252) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M4G3FFAWHA6BE3XZS02CYVDM": {
+"w": [
+96,
+240,
+480,
+768
+],
+"r": [
+768,
+1380
+]
+},
+"69222e685_01M4G3FFB7AG43KXZF2CC97NRX": {
+"w": [
+96,
+240,
+480,
+880
+],
+"r": [
+880,
+1198
+],
+"bg": "linear-gradient(rgb(212,212,203),rgb(212,212,203))",
+"light": false
+},
+"69222e685_01M4G3FFBBZ7BXCFXBKABTWDPC": {
+"w": [
+96,
+240,
+480,
+768
+],
+"r": [
+768,
+1380
+]
+},
+"69222e685_01M4G8ZW5TDQNMK1EM31E4EAVV": {
+"w": [
+96,
+240,
+480,
+960,
+1195
+],
+"r": [
+1195,
+1600
+],
+"bg": "linear-gradient(rgb(163,157,148),rgb(163,157,148))",
+"light": false
+},
+"69222e685_01M4G90J60RAH3MTK8F8EZKW5J": {
+"w": [
+96,
+240,
+480,
+960,
+1194
+],
+"r": [
+1194,
+1600
+],
+"bg": "linear-gradient(rgb(8,8,8),rgb(8,8,8))",
+"light": false
+},
+"69222e685_01M4G9143EA1YRHT6CBYS6K5AZ": {
+"w": [
+96,
+240,
+480,
+960,
+1193
+],
+"r": [
+1193,
+1600
+],
+"bg": "linear-gradient(rgb(68,52,45),rgb(68,52,45))",
+"light": false
+},
+"69222e685_01M4GB687ETYMYQXMNGE9N1DJM": {
+"w": [
+96,
+240,
+480,
+960,
+1600
+],
+"r": [
+1600,
+1200
+],
+"bg": "linear-gradient(rgb(122,112,99),rgb(122,112,99))",
+"light": false
+},
+"69222e685_01M4GB6JK5MPDBD7A54FC4E4GF": {
+"w": [
+96,
+240,
+480,
+960,
+1600
+],
+"r": [
+1600,
+1200
+],
+"bg": "linear-gradient(rgb(160,147,133),rgb(160,147,133))",
+"light": false
+},
+"69222e685_01M4GB6ZF61PX8DV7SE2HQZ0E7": {
+"w": [
+96,
+240,
+480,
+960,
+1600
+],
+"r": [
+1600,
+1200
+],
+"bg": "linear-gradient(rgb(139,129,121),rgb(139,129,121))",
+"light": false
+},
+"69222e685_01M5EP966H1NY3D1XHKF3GT8TD": {
+"w": [
+96,
+240,
+480,
+800
+],
+"r": [
+800,
+800
+],
+"bg": "linear-gradient(to bottom,rgb(98,79,64) 0 50%,rgb(50,34,22) 50% 100%)",
+"light": false
+},
+"69222e685_01M5EP966MG7NZPGP4622YX7DX": {
+"w": [
+96,
+240,
+480,
+800
+],
+"r": [
+800,
+800
+],
+"bg": "linear-gradient(to bottom,rgb(123,121,122) 0 50%,rgb(125,124,124) 50% 100%)",
+"light": false
+},
+"69222e685_01M5EP966PCAJM6DR309YJ7BGG": {
+"w": [
+96,
+240,
+480,
+800
+],
+"r": [
+800,
+800
+],
+"bg": "linear-gradient(rgb(33,27,22),rgb(33,27,22))",
+"light": false
+},
+"69222e685_01M5EP966RMJT77DWB6DAXPEP5": {
+"w": [
+96,
+240,
+480,
+800
+],
+"r": [
+800,
+800
+],
+"bg": "linear-gradient(to bottom,rgb(193,185,189) 0 50%,rgb(201,194,199) 50% 100%)",
+"light": false
+},
+"69222e685_01M5EP966T6776NV01S1TAMV74": {
+"w": [
+96,
+240,
+480,
+800
+],
+"r": [
+800,
+800
+],
+"bg": "linear-gradient(to bottom,rgb(190,182,185) 0 50%,rgb(193,186,192) 50% 100%)",
+"light": false
+},
+"69222e685_01M5ER7BF98JPBTBFPH54XGT56": {
+"w": [
+96,
+240,
+480,
+960
+],
+"r": [
+1047,
+1008
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(241,241,242) 50% 100%)",
+"light": true
+},
+"69222e685_01M5ES4894MCWBQQKBH9PNWEKD": {
+"w": [
+96,
+240,
+480,
+800
+],
+"r": [
+800,
+640
+],
+"bg": "linear-gradient(rgb(93,73,57),rgb(93,73,57))",
+"light": false
+},
+"69222e685_01M5ETSFY3YCJAYJGN5XN5FAF5": {
+"w": [
+96,
+240,
+480,
+800
+],
+"r": [
+800,
+800
+],
+"bg": "linear-gradient(to bottom,rgb(140,138,139) 0 50%,rgb(137,135,138) 50% 100%)",
+"light": false
+},
+"69222e685_01M5ETSFY540669KEN6V51KT4C": {
+"w": [
+96,
+240,
+480,
+800
+],
+"r": [
+800,
+800
+],
+"bg": "linear-gradient(rgb(108,99,92),rgb(108,99,92))",
+"light": false
+},
+"69222e685_01M5ETSFY783MH28EPBA2VG2HR": {
+"w": [
+96,
+240,
+480,
+800
+],
+"r": [
+800,
+800
+],
+"bg": "linear-gradient(to bottom,rgb(116,116,116) 0 50%,rgb(117,116,116) 50% 100%)",
+"light": false
+},
+"69222e685_01M5ETTK8V9R01P2MEMMA9BRC9": {
+"w": [
+96,
+240,
+480,
+960
+],
+"r": [
+1047,
+1008
+],
+"bg": "linear-gradient(to bottom,rgb(252,252,252) 0 50%,rgb(242,242,242) 50% 100%)",
+"light": true
+},
+"69222e685_01M5EY8M9YGBSEKE1M6MFK2E8Z": {
+"w": [
+96,
+240,
+480,
+800
+],
+"r": [
+800,
+800
+],
+"bg": "linear-gradient(to bottom,rgb(129,128,128) 0 50%,rgb(130,128,129) 50% 100%)",
+"light": false
+},
+"69222e685_01M5EY8MA1D4E8G40WNTWDFTQG": {
+"w": [
+96,
+240,
+480,
+640
+],
+"r": [
+640,
+800
+],
+"bg": "linear-gradient(rgb(29,25,20),rgb(29,25,20))",
+"light": false
+},
+"69222e685_01M5F0WBRQFDVC14VMAK2FTE1W": {
+"w": [
+96,
+240,
+480,
+960
+],
+"r": [
+1047,
+1008
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(240,240,240) 50% 100%)",
+"light": true
+},
+"69222e685_01M5F137RQB58RB6CMG83T0MJW": {
+"w": [
+96,
+240,
+480,
+800
+],
+"r": [
+800,
+800
+],
+"bg": "linear-gradient(to bottom,rgb(130,130,130) 0 50%,rgb(128,128,128) 50% 100%)",
+"light": false
+},
+"69222e685_01M5F137RTRZQYAQY54Y78AYYR": {
+"w": [
+96,
+240,
+480,
+640
+],
+"r": [
+640,
+800
+],
+"light": false
+},
+"69222e685_01M5F1JFDA59PWX0KMDT09PZ5F": {
+"w": [
+96,
+240,
+480,
+800
+],
+"r": [
+800,
+800
+],
+"bg": "linear-gradient(to bottom,rgb(218,210,209) 0 50%,rgb(215,205,204) 50% 100%)",
+"light": false
+},
+"69222e685_01M5F1JFDDMCFVAK2CYJM8V9F1": {
+"w": [
+96,
+240,
+480,
+600
+],
+"r": [
+600,
+800
+],
+"bg": "linear-gradient(to right,rgb(110,95,82) 0 50%,rgb(101,88,78) 50% 100%)",
+"light": false
+},
+"69222e685_01M5F2G20E0CKTM99RZAQQYX06": {
+"w": [
+96,
+240,
+480,
+960
+],
+"r": [
+1024,
+1024
+],
+"bg": "linear-gradient(to bottom,rgb(252,252,252) 0 50%,rgb(236,236,236) 50% 100%)",
+"light": true
+},
+"69222e685_01M5F6NNYM4JCBYQT88XZCEXM4": {
+"w": [
+96,
+240,
+480,
+800
+],
+"r": [
+800,
+640
+],
+"bg": "linear-gradient(rgb(143,122,112),rgb(143,122,112))",
+"light": false
+},
+"69222e685_01M5F6NNYQ2A9J0NJ225Q2NCW1": {
+"w": [
+96,
+240,
+480,
+800
+],
+"r": [
+800,
+640
+],
+"light": false
+},
+"69222e685_01M5F6NNYSC26EVDDZY2KD44FV": {
+"w": [
+96,
+240,
+480,
+800
+],
+"r": [
+800,
+800
+],
+"bg": "linear-gradient(to bottom,rgb(228,218,226) 0 50%,rgb(235,226,234) 50% 100%)",
+"light": false
+},
+"69222e685_01M5F6NNYWFRY5HGKZ4EN64NTE": {
+"w": [
+96,
+240,
+480,
+800
+],
+"r": [
+800,
+800
+],
+"bg": "linear-gradient(to bottom,rgb(232,222,228) 0 50%,rgb(239,229,238) 50% 100%)",
+"light": true
+},
+"69222e685_01M5F6VNQ1BAXRD0VGKKBWC6A5": {
+"w": [
+96,
+240,
+480,
+960
+],
+"r": [
+1024,
+1024
+],
+"bg": "linear-gradient(to bottom,rgb(252,252,252) 0 50%,rgb(238,238,238) 50% 100%)",
+"light": true
+},
+"69222e685_01M5F7J7HMND5MR9WZR6ZB7XG4": {
+"w": [
+96,
+240,
+480,
+800
+],
+"r": [
+800,
+800
+],
+"bg": "linear-gradient(to bottom,rgb(159,159,159) 0 50%,rgb(144,142,143) 50% 100%)",
+"light": false
+},
+"69222e685_01M5F7J7HPVCX65VJCTY8WMAK5": {
+"w": [
+96,
+240,
+480,
+800
+],
+"r": [
+800,
+800
+],
+"bg": "linear-gradient(rgb(119,108,101),rgb(119,108,101))",
+"light": false
+},
+"69222e685_01M5F7J7HRW2JDCTT8DEHWFK37": {
+"w": [
+96,
+240,
+480,
+800
+],
+"r": [
+800,
+800
+],
+"bg": "linear-gradient(rgb(111,103,96),rgb(111,103,96))",
+"light": false
+},
+"69222e685_01M5F7NZN144YKJHD3G2AVX7WC": {
+"w": [
+96,
+240,
+480,
+960
+],
+"r": [
+1024,
+1024
+],
+"bg": "linear-gradient(to bottom,rgb(252,252,252) 0 50%,rgb(234,234,234) 50% 100%)",
+"light": true
+},
+"69222e685_01M5FVVYXD2GQR2QJF5YZSVTTW": {
+"w": [
+96,
+240,
+480,
+800
+],
+"r": [
+800,
+800
+],
+"bg": "linear-gradient(rgb(144,124,107),rgb(144,124,107))",
+"light": false
+},
+"69222e685_01M5FVVYXG0ER4Q8M9B1S4KQCN": {
+"w": [
+96,
+240,
+480,
+800
+],
+"r": [
+800,
+800
+],
+"bg": "linear-gradient(to bottom,rgb(181,180,179) 0 50%,rgb(210,210,211) 50% 100%)",
+"light": false
+},
+"69222e685_01M5FX0470SSCJW56F70A9RQ44": {
+"w": [
+96,
+240,
+480,
+960
+],
+"r": [
+1024,
+1024
+],
+"bg": "linear-gradient(to bottom,rgb(252,252,252) 0 50%,rgb(240,240,240) 50% 100%)",
+"light": true
+},
+"69222e685_01M5FXE4TKYS04NDSDCG7H11QM": {
+"w": [
+96,
+240,
+480,
+800
+],
+"r": [
+800,
+800
+],
+"bg": "linear-gradient(rgb(82,74,68),rgb(82,74,68))",
+"light": false
+},
+"69222e685_01M5FXE4TPKFREMDRW75N24V5V": {
+"w": [
+96,
+240,
+480,
+800
+],
+"r": [
+800,
+800
+],
+"bg": "linear-gradient(rgb(105,92,81),rgb(105,92,81))",
+"light": false
+},
+"69222e685_01M5FXE4TTN7RNZJPADPTZQAGZ": {
+"w": [
+96,
+240,
+480,
+800
+],
+"r": [
+800,
+800
+],
+"bg": "linear-gradient(to bottom,rgb(174,170,171) 0 50%,rgb(172,168,169) 50% 100%)",
+"light": false
+},
+"69222e685_01M5FXE4TWZBBC5JC4CE65A4MM": {
+"w": [
+96,
+240,
+480,
+800
+],
+"r": [
+800,
+800
+],
+"bg": "linear-gradient(to bottom,rgb(180,173,176) 0 50%,rgb(184,176,180) 50% 100%)",
+"light": false
+},
+"69222e685_01M5FXFPT1C4GVP2N4CG4WDQPF": {
+"w": [
+96,
+240,
+480,
+960
+],
+"r": [
+1024,
+1024
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(234,234,234) 50% 100%)",
+"light": true
+},
+"69222e685_01M5FZKZ321H63BV24FZVXWG0A": {
+"w": [
+96,
+240,
+480,
+800
+],
+"r": [
+800,
+640
+],
+"bg": "linear-gradient(rgb(28,17,8),rgb(28,17,8))",
+"light": false
+},
+"69222e685_01M5FZKZ36Z8Z6E1PF5EBESGAA": {
+"w": [
+96,
+240,
+480,
+800
+],
+"r": [
+800,
+800
+],
+"bg": "linear-gradient(to bottom,rgb(223,213,213) 0 50%,rgb(223,213,208) 50% 100%)",
+"light": false
+},
+"69222e685_01M5FZKZ39FP66X1KS9EFREFXT": {
+"w": [
+96,
+240,
+480,
+800
+],
+"r": [
+800,
+800
+],
+"bg": "linear-gradient(to bottom,rgb(209,205,208) 0 50%,rgb(209,204,210) 50% 100%)",
+"light": false
+},
+"69222e685_01M5FZRBPDMA2T6BZCZ43V6EMK": {
+"w": [
+96,
+240,
+480,
+960
+],
+"r": [
+1047,
+1008
+],
+"bg": "linear-gradient(to bottom,rgb(251,251,251) 0 50%,rgb(238,238,238) 50% 100%)",
+"light": true
+},
+"69222e685_01M5G07T5VJN90QNA693EP0SPN": {
+"w": [
+96,
+240,
+480,
+800
+],
+"r": [
+800,
+800
+],
+"bg": "linear-gradient(to bottom,rgb(183,170,166) 0 50%,rgb(163,152,150) 50% 100%)",
+"light": false
+},
+"69222e685_01M5G07T5YQTX5BMQZ5K0ZG609": {
+"w": [
+96,
+240,
+480,
+800
+],
+"r": [
+800,
+800
+],
+"bg": "linear-gradient(rgb(108,91,76),rgb(108,91,76))",
+"light": false
+},
+"69222e685_01M5G0S3WTGZYS7PCV5MCX33PP": {
+"w": [
+96,
+240,
+480,
+800
+],
+"r": [
+800,
+800
+],
+"bg": "linear-gradient(rgb(130,117,107),rgb(130,117,107))",
+"light": false
+},
+"69222e685_01M5G0S3WY7HKMK3777TCX3HHS": {
+"w": [
+96,
+240,
+480,
+800
+],
+"r": [
+800,
+800
+],
+"bg": "linear-gradient(to bottom,rgb(226,226,226) 0 50%,rgb(231,230,231) 50% 100%)",
+"light": true
+},
+"69222e685_01M5G0T4S0HPA9S6RH7NY6CDJ2": {
+"w": [
+96,
+240,
+480,
+800
+],
+"r": [
+800,
+800
+],
+"bg": "linear-gradient(rgb(114,98,84),rgb(114,98,84))",
+"light": false
+},
+"69222e685_01M5G0T4S3H2XTRFW2D625N3EV": {
+"w": [
+96,
+240,
+480,
+800
+],
+"r": [
+800,
+800
+],
+"bg": "linear-gradient(to bottom,rgb(202,194,202) 0 50%,rgb(243,236,244) 50% 100%)",
+"light": false
+},
+"69222e685_01M5TDYH0SF1E6M570X01CT9C5": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M5TDYNSVYMFMNGM7VZFVCCYN": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M5TDYTG94CG65CVNVEFKCC47": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M5TDYZQA0YVWE0W4KCAZ8QZK": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M6260455M1EZEC7C44TCKKJF": {
+"w": [
+96,
+240,
+480,
+960
+],
+"r": [
+1008,
+1062
+],
+"bg": "linear-gradient(to bottom,rgb(116,116,116) 0 50%,rgb(154,154,154) 50% 100%)",
+"light": false
+},
+"69222e685_01M6269PK6D00SA0DHDXNN2XKF": {
+"w": [
+96,
+240,
+480,
+960
+],
+"r": [
+1024,
+1024
+],
+"bg": "linear-gradient(rgb(173,173,173),rgb(173,173,173))",
+"light": false
+},
+"69222e685_01M626G21A62N77DMGCNCJYAHR": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,254,255) 0 50%,rgb(254,255,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M626G24HAP1SDB5JS0AGTEFD": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(254,254,253) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M626G29FQ64DGW1E32FH2K5N": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(254,254,253) 0 50%,rgb(255,255,254) 50% 100%)",
+"light": true
+},
+"69222e685_01M626GN2DATX7Z5KGGYAS9KWQ": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,254,255) 0 50%,rgb(254,255,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M626PWE16DG0YXH7YX0JJHGM": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,253) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M626PWE1E3AS2QS3CT0ZYDPW": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(254,254,253) 0 50%,rgb(255,255,254) 50% 100%)",
+"light": true
+},
+"69222e685_01M626PWEYGGETVBCBJWPA6JBG": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(254,254,253) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M626PWJ440FTBDVS8A3AYSCW": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(254,254,253) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M626ZH65WBGH6GCCC06KB63C": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(254,254,252) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M626ZH66A9ED2G4GTKB3VNC4": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,254,255) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M626ZHDYANH1977M8BQS7JCJ": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"69222e685_01M626ZHE8WM1APCXFR16068B9": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,254,255) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M62745ZNDKQSBVAFSY9J9PTY": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(255,255,253) 50% 100%)",
+"light": true
+},
+"69222e685_01M627463WHE8NZ8GQZSZ4GJGQ": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,254,255) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M627764TVA5DBBPS5SBX8H0T": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,253) 0 50%,rgb(254,254,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M62776BPANX6KF52PK41PHHZ": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"69222e685_01M62776CFHB4WABX3GEYFB4WS": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"69222e685_01M627A6VQMFZN842H8N1B3WC3": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"69222e685_01M627YWH2XCRKSM20MT89NMX8": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"light": false
+},
+"69222e685_01M627YWH31SJ0MG2SAZTVJE72": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,254,255) 0 50%,rgb(254,255,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M627YWRYX9NB7ZKE5JBDFZTG": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(255,254,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M627Z8F8W0P3HB003AA234ZN": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"69222e685_01M627Z8FAFH77MX6QJDNXAFNV": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"69222e685_01M627Z8FFMD1D2S1YKF5J6HJY": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,254,255) 0 50%,rgb(254,255,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M627Z8PNK84A2RYJQR05HRGC": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,254,255) 0 50%,rgb(254,255,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M627Z8TP6PA7WBG7BB1PTZ86": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,252,253) 0 50%,rgb(255,254,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M62803XKR12BK129KKFT7X0B": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(254,255,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M62803XP2RFRFJNDG7A1DPRR": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,254,255) 0 50%,rgb(254,253,254) 50% 100%)",
+"light": true
+},
+"69222e685_01M62803XVKD8FYNGBCYZBRNFS": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,254,255),rgb(255,254,255))",
+"light": true
+},
+"69222e685_01M62803Y1SX0YCMMA6MZQ6D7Q": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(255,254,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M62806NJC7JBHRM3HQCK5V6G": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,254,255),rgb(255,254,255))",
+"light": true
+},
+"69222e685_01M6282MMHVH6B3RYHM38DZYZD": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,254,255),rgb(255,254,255))",
+"light": true
+},
+"69222e685_01M6282MMV6MV99VKGAA57F8E7": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,254,255),rgb(255,254,255))",
+"light": true
+},
+"69222e685_01M6282MRQCBG0ZKPRQRYWACST": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,254,255),rgb(255,254,255))",
+"light": true
+},
+"69222e685_01M648YJH75P38TNEV9G91XJ54": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"69222e685_01M648YP8PP39S2ZVVE7G1X18D": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,254,255),rgb(255,254,255))",
+"light": true
+},
+"69222e685_01M648YSPYE1QANKFQRFXMVGJC": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"69222e685_01M648YX6K89TNP7RRZ53BK9JM": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,254,255),rgb(255,254,255))",
+"light": true
+},
+"69222e685_01M6497VFXHQ76C1D5R9FJ8Y6W": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(253,253,253),rgb(253,253,253))",
+"light": true
+},
+"69222e685_01M6497VY67RBK8R3JX24FFK8R": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(253,253,253) 50% 100%)",
+"light": true
+},
+"69222e685_01M6497W5QDYQ5SDJEHEXRMFD0": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"light": false
+},
+"69222e685_01M649B1T3Q0RV737DVRJXY1F2": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(253,253,253) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M649B1T7CEJDJ79BW1VAP0K3": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"69222e685_01M649B1TCN8ST68QAZ49FXE28": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"69222e685_01M649B20D98RAGQ20SGY34RWA": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(253,253,253),rgb(253,253,253))",
+"light": true
+},
+"69222e685_01M649B20NDM2R5J2K4Z1S774F": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(253,253,253) 0 50%,rgb(252,252,252) 50% 100%)",
+"light": true
+},
+"69222e685_01M649EGSV1YJ6PBCNQHTVZ9KF": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"69222e685_01M649EPKKAT3SJ6EWNSYC77K5": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(253,253,253) 0 50%,rgb(254,254,254) 50% 100%)",
+"light": true
+},
+"69222e685_01M649EPMN6AHZ013K5SJEDM9C": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"69222e685_01M649EPQMJJ0QDQATNRC46HCG": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(253,253,253),rgb(253,253,253))",
+"light": true
+},
+"69222e685_01M649EPRX0PZ7ZPZF4TZG8WBZ": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"69222e685_01M649HPFP6DQ8EG21QQTQQWEW": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(254,254,254) 0 50%,rgb(253,253,253) 50% 100%)",
+"light": true
+},
+"69222e685_01M649HPFXMKDTD709MSQ5SRW4": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(253,253,253),rgb(253,253,253))",
+"light": true
+},
+"69222e685_01M649HPG45ENQPN7KZFKMEPGB": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(253,253,253),rgb(253,253,253))",
+"light": true
+},
+"69222e685_01M649HPGM60RHRFN255WN0051": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(253,253,253) 0 50%,rgb(254,254,254) 50% 100%)",
+"light": true
+},
+"69222e685_01M649HPKGTC53GTEGHX6442YQ": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(253,253,253),rgb(253,253,253))",
+"light": true
+},
+"69222e685_01M64A2HMQEA3XG77M3BDN4VBD": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(255,255,254) 50% 100%)",
+"light": true
+},
+"69222e685_01M64A2HR7EVEQ9Y5FDKQWJ206": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,250,255) 0 50%,rgb(255,253,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M64A2HV686RBAQH9RPM8ZMT5": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"69222e685_01M64A2HV9VXV3VF57Q111247A": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,253,255),rgb(255,253,255))",
+"light": true
+},
+"69222e685_01M64A3TYK7Q2EW5BMN6T6RXDA": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,251,255) 0 50%,rgb(255,254,252) 50% 100%)",
+"light": true
+},
+"69222e685_01M64A3TYQGS5RDXKT1P0ZNRY1": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,250,255) 0 50%,rgb(255,253,250) 50% 100%)",
+"light": true
+},
+"69222e685_01M64A3V00AW3W74JZZHFWKA65": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,250,255) 0 50%,rgb(255,252,254) 50% 100%)",
+"light": true
+},
+"69222e685_01M64A3V51CPETZCET3PSZ84AZ": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"69222e685_01M64A4RHKY5VBC5ASSJAP3JYA": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,250,255) 0 50%,rgb(255,253,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M64A4RHNVH1FWH0WMWQ9DTF9": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(254,254,248) 0 50%,rgb(255,253,250) 50% 100%)",
+"light": true
+},
+"69222e685_01M64A4RJE6DB0STNSK0E9A687": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,250,255) 0 50%,rgb(255,253,251) 50% 100%)",
+"light": true
+},
+"69222e685_01M64A4RJHJ6MFASQ6RM2HSN2S": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(254,254,248) 0 50%,rgb(255,252,250) 50% 100%)",
+"light": true
+},
+"69222e685_01M64A4RWPDT9XDKTJJB23DQJW": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(254,254,248) 0 50%,rgb(255,253,250) 50% 100%)",
+"light": true
+},
+"69222e685_01M64A8V1V78BNF1XHPPQCPDC0": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,250,255) 0 50%,rgb(255,253,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M64A8V25DSZKH1JC5Z9YYABP": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,253,255),rgb(255,253,255))",
+"light": true
+},
+"69222e685_01M64AEJR3M103H9G7BQ9VQV28": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,254,255) 0 50%,rgb(255,254,251) 50% 100%)",
+"light": true
+},
+"69222e685_01M64BE3B0G2QMDA9RFT61FDT3": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(254,254,254) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M64BE3H3Y6YTJY5XTNNKBSM2": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"69222e685_01M64BE3H5MQ183GSMZVDTZQTF": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(252,252,252) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M64BE3H63B4EARSEE2PC5AB4": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"69222e685_01M64BE3KYVQBAVV4HM9TK0D3K": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"light": false
+},
+"69222e685_01M64BZQ9TNTCFJDMTDS764GMM": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(254,255,253) 50% 100%)",
+"light": false
+},
+"69222e685_01M64BZQCRQB15TB35QEBYHER5": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": false
+},
+"69222e685_01M64CGEYXJCYZDQG3FQCDBCH3": {
+"w": [
+96,
+240,
+480,
+960
+],
+"r": [
+1024,
+1024
+],
+"bg": "linear-gradient(to bottom,rgb(254,254,252) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M64CH0TXT9FTN3N4BSGS2XYR": {
+"w": [
+96,
+240,
+480,
+960
+],
+"r": [
+1024,
+1024
+],
+"bg": "linear-gradient(to bottom,rgb(255,252,253) 0 50%,rgb(255,253,252) 50% 100%)",
+"light": true
+},
+"69222e685_01M64CH55SSR03E0KS8ARRJ9GT": {
+"w": [
+96,
+240,
+480,
+960
+],
+"r": [
+1024,
+1024
+],
+"bg": "linear-gradient(to bottom,rgb(254,254,254) 0 50%,rgb(254,254,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M64D7RDBXTZCX6VC3HDX0Z0V": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(254,254,254) 0 50%,rgb(254,254,254) 50% 100%)",
+"light": true
+},
+"69222e685_01M64DD62FZHQYMA533DGYVSC6": {
+"w": [
+96,
+240,
+480,
+960
+],
+"r": [
+1100,
+846
+],
+"bg": "linear-gradient(to bottom,rgb(145,138,125) 0 50%,rgb(141,133,123) 50% 100%)",
+"light": false
+},
+"69222e685_01M64EPMSN7K6GMYC9ET2CKGXT": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(254,254,254) 0 50%,rgb(253,253,253) 50% 100%)",
+"light": true
+},
+"69222e685_01M64EPMSXCY7NP8X1630QN262": {
+"w": [
+96,
+240,
+414
+],
+"r": [
+414,
+435
+],
+"bg": "linear-gradient(to bottom,rgb(255,254,252) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M64EPMT253APN44JESYWNPBC": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"69222e685_01M64EPMX75MEFXMC47B7TETYW": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(254,254,254) 0 50%,rgb(249,249,249) 50% 100%)",
+"light": true
+},
+"69222e685_01M68VAP4E76GD39AW4Y5D1ES3": {
+"w": [
+96,
+240,
+432
+],
+"r": [
+432,
+270
+],
+"light": false
+},
+"69222e685_01M68VAP4EB811VMVXRM3KDQ8C": {
+"w": [
+96,
+240
+],
+"r": [
+270,
+270
+],
+"bg": "linear-gradient(to bottom,rgb(254,254,254) 0 50%,rgb(254,254,254) 50% 100%)",
+"light": true
+},
+"69222e685_01M68VAP4JB1FVYVCK6ARKSQB2": {
+"w": [
+96,
+240
+],
+"r": [
+270,
+270
+],
+"bg": "linear-gradient(to bottom,rgb(254,254,254) 0 50%,rgb(254,254,254) 50% 100%)",
+"light": true
+},
+"69222e685_01M68VDD0PKAR544HAYRXM5A7R": {
+"w": [
+96,
+240
+],
+"r": [
+270,
+270
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"69222e685_01M6BBE1BYGE1G5DRGXRHHKPVP": {
+"w": [
+96,
+240
+],
+"r": [
+270,
+270
+],
+"bg": "linear-gradient(to bottom,rgb(254,254,254) 0 50%,rgb(254,254,254) 50% 100%)",
+"light": true
+},
+"69222e685_01M6HG9VM27AG9KBFJK13WBZ3R": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(253,253,253),rgb(253,253,253))",
+"light": true
+},
+"6b3b42680-01M7Q65VC5RF9WRG9GNCK2EV04": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+488,
+390
+],
+"bg": "linear-gradient(to bottom,rgb(253,253,253) 0 50%,rgb(253,254,254) 50% 100%)",
+"light": false
+},
+"584ed6296-01M7Q9CHV3JYD02HA550BN4RMW": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+488,
+390
+],
+"bg": "linear-gradient(to bottom,rgb(254,254,254) 0 50%,rgb(254,253,254) 50% 100%)",
+"light": false
+},
+"9995bea08-01M7QME4H5JQPAZPKDMRQHCX97": {
+"w": [
+96,
+240,
+377
+],
+"r": [
+377,
+305
+],
+"bg": "linear-gradient(rgb(254,254,254),rgb(254,254,254))",
+"light": true
+},
+"6ea6f1d62-01M7QJ5APV5MNWJN9QWWQZ6MV2": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(254,254,254) 0 50%,rgb(254,254,252) 50% 100%)",
+"light": true
+},
+"103fd7bed-01M7SYE3QHSYTDHMB950VMRAP3": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(254,254,254) 0 50%,rgb(253,253,253) 50% 100%)",
+"light": true
+},
+"61bcab9b7-01M7QAVJB1MQ7ZPQA1CMDJEAT5": {
+"w": [
+96,
+240,
+440
+],
+"r": [
+440,
+295
+],
+"bg": "linear-gradient(rgb(254,254,254),rgb(254,254,254))",
+"light": true
+},
+"2ee863d6b-01M7Q65MVCNSNXRYJKZCFDZ54C": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(175,175,177) 0 50%,rgb(172,172,174) 50% 100%)",
+"light": false
+},
+"b7f5ea287-01M7QJBXY7MDWNRJYSR0J7VHBW": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+312
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"17473b1b8-01M7QJBZ4PM0EKGZV7A86DQPM3": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(254,254,254),rgb(254,254,254))",
+"light": false
+},
+"514b46f62-01M7W9AJE2MYFWN7KHRBY08R22": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"87d0c621b-01M7NXJX6X1G3DYA73TX6ZZBTZ": {
+"w": [
+96,
+240,
+480,
+613
+],
+"r": [
+613,
+388
+],
+"bg": "linear-gradient(rgb(16,14,17),rgb(16,14,17))",
+"light": false
+},
+"67a6b7188-01M7QKKWBPKZBKWPY89EWXS4B8": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+488,
+390
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"af62b77c3-01M7QJ24TA21YKY811T6H8XWZ2": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(254,254,254) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"7f614f921-01M7WA9RD61YJ8WJ8M537W4EGB": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"48c1b1b39-01M7QJHNQ1J7ADAH4BPFFFJH1Y": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(237,237,237) 0 50%,rgb(255,254,254) 50% 100%)",
+"light": true
+},
+"9be7dd844-01M7QMQJBH85MCW736VMMVJSRK": {
+"w": [
+96,
+240,
+307
+],
+"r": [
+307,
+396
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"79f4a5a2b-01M7N9YC2AHWTY1EHBE59W482W": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": false
+},
+"b11129cb8-01M7W9AXD3FNRSG9SPZ1MDDTS8": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"1df2dfa8a-01M7QG4D4MDDM7X2JJT0Z0EKM1": {
+"w": [
+96,
+138
+],
+"r": [
+138,
+500
+],
+"bg": "linear-gradient(to right,rgb(255,255,255) 0 50%,rgb(254,254,254) 50% 100%)",
+"light": true
+},
+"e0f5ab437-01M7SYBJCFR3PZ851NG220PP0W": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(254,254,254) 50% 100%)",
+"light": true
+},
+"016ae6b55-01M7SXNTHCTRQ3T3W2GWF3Y0MM": {
+"w": [
+96,
+240,
+399
+],
+"r": [
+399,
+365
+],
+"bg": "linear-gradient(to bottom,rgb(235,235,235) 0 50%,rgb(235,235,235) 50% 100%)",
+"light": true
+},
+"e80624d51-01M7SYE428ABAPASV8GE3R2FN3": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"6b25c4f72-01M7QGCKPAFWQT3JR4YVQFJQKM": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+488,
+390
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"5b120d55c-01M7QAVJT2RPPJ3TCKV62ZGRNH": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(254,254,254),rgb(254,254,254))",
+"light": true
+},
+"80d80e92a-01M8BVCJ3NC2KMM56TAS05VPWD": {
+"w": [
+96,
+240,
+480,
+960,
+1600
+],
+"r": [
+1920,
+1037
+],
+"bg": "linear-gradient(to bottom,rgb(222,222,222) 0 50%,rgb(234,234,234) 50% 100%)",
+"light": true
+},
+"86bd1714c-01M7QJ1ZTJA8QA4FC1WBQJMV1E": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(254,254,254),rgb(254,254,254))",
+"light": true
+},
+"d7b8b2e83-01M7SW8XAKH78HGETRREZ0G6Z8": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"226663277-01M7QMP8SSFBEH38Z56N8GHZWD": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+312
+],
+"bg": "linear-gradient(to bottom,rgb(254,254,254) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"cc01db86d-01M7W9AJSM9PZYYGXN5GRKCHAG": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"1d2b0b4ae-01M7QJE5F38XC03R131FPBKB8N": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+312
+],
+"bg": "linear-gradient(rgb(254,254,254),rgb(254,254,254))",
+"light": true
+},
+"dac9b4c1e-01M7QGCWF9SGR8F6MTPCBT91TX": {
+"w": [
+96,
+240,
+480,
+680
+],
+"r": [
+680,
+550
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"ee47115b1-01M7QMA8HXJ60KQR4WP0Z24ADH": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"1f334e33c-01M7QME0097S2FCBZAXAX0X6PB": {
+"w": [
+96,
+183
+],
+"r": [
+183,
+402
+],
+"bg": "linear-gradient(rgb(254,254,254),rgb(254,254,254))",
+"light": true
+},
+"3b734303c-01M7W7FCXE5FYABN6XE4H7YV35": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": false
+},
+"76de9369f-01M7SYBPXP4G0N0YQ6TBNF0HHN": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(255,254,255) 50% 100%)",
+"light": true
+},
+"2443bdd6e-01M7NVD39KTT0P2X2XDPCMPPDG": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(1,1,3) 0 50%,rgb(5,3,4) 50% 100%)",
+"light": false
+},
+"70bd4f8a2-01M7QKKXE0DT7B7GMNTJY56WNZ": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+488,
+390
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"4381b1d3f-01M7QKAMBQJHG0RYJW26531TBJ": {
+"w": [
+96,
+240,
+321
+],
+"r": [
+321,
+404
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"7f921621f-01M7SWTY6JPSDQB0KXE42JDQ2T": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"50f9a4f5b-01M7QJBYN6QNV6CY4QZ6WTEF9E": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": false
+},
+"66ae25343-01M7NDCJENGTF9FJ5RXE6VTV2A": {
+"w": [
+96,
+240,
+480,
+960
+],
+"r": [
+1024,
+1024
+]
+},
+"a3903cb9a-01M7Q8S73W23FXQE56EX7D455N": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+488,
+390
+],
+"bg": "linear-gradient(to bottom,rgb(254,254,254) 0 50%,rgb(254,254,255) 50% 100%)",
+"light": true
+},
+"75255a0d5-01M7Q65XS4W73TSKKHR3X6GFMZ": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+312
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"8c8d5f04c-01M7QM2Q59ARKF6HT0SAP0H082": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+488,
+390
+],
+"bg": "linear-gradient(rgb(254,254,254),rgb(254,254,254))",
+"light": true
+},
+"ff0831dc1-01M7SXNSAARFF7TVSKHE216FBP": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"aeb533d9e-01M7SXNT4KYGJ0YNN5C8BA37X2": {
+"w": [
+96,
+240,
+402
+],
+"r": [
+402,
+337
+],
+"bg": "linear-gradient(rgb(235,235,235),rgb(235,235,235))",
+"light": true
+},
+"f93bd356d-01M7SYBHZ6NKZGZBJ2QCD4Q6ZJ": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(254,254,254) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"ce1169a65-01M7W9AXS0JPGQWVF2NC5W6GFM": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"8202efc43-01M7SWTYW6GRAW8K8AHKGEMVZA": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"0b336cb48-01M7W9AWJ8GDB9R19J2BA5DK8C": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"83ce22086-01M7QMNZECT78SREZPQ2X1R2NW": {
+"w": [
+96,
+240,
+335
+],
+"r": [
+335,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"c80872751-01M7SWTYHSERNNBPGQDDP234FK": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"7f1f3ba0a-01M7W9AY38NR3PX224Y4EXMY7V": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"6bf2e76f9-01M7WAN4PEW992DBJNPZS9J078": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+312
+],
+"bg": "linear-gradient(to bottom,rgb(254,254,254) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"75af79f1d-01M7N9YKR1XMM1QV3AN6RPMCAW": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(254,254,252) 50% 100%)",
+"light": true
+},
+"66a82fc17-01M7QJ2M76GXX2RP9JD092HJB6": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(254,254,254) 0 50%,rgb(253,253,253) 50% 100%)",
+"light": true
+},
+"91f4244a7-01M7NDCJ1C21HCWVHQ67647HVV": {
+"w": [
+96,
+240,
+480,
+960
+],
+"r": [
+1024,
+1024
+],
+"light": false
+},
+"08fc98dbd-01M7QG48KS6ZHQYT79SDZV93WM": {
+"w": [
+96,
+167
+],
+"r": [
+167,
+500
+],
+"light": false
+},
+"d1f006e9e-01M7QMA81R504PJJFH6TT0JWC6": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"b6f3ee565-01M7QAVAN5R3F9JA8Q7CF7H6K3": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+310
+],
+"bg": "linear-gradient(rgb(254,254,254),rgb(254,254,254))",
+"light": true
+},
+"b6f3ee565-01M7QAVHZPWX4NVCGBQFKWBR9E": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+310
+],
+"bg": "linear-gradient(rgb(254,254,254),rgb(254,254,254))",
+"light": true
+},
+"2c501a41b-01M7QMPCK80C0X5H8W2WN0QF7X": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+371
+],
+"bg": "linear-gradient(rgb(254,254,254),rgb(254,254,254))",
+"light": true
+},
+"cea3cd769-01M7SWTXSTJB0HTDNK367K3FTS": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"dd7b09c30-01M7QJ2F0K58931ZEG2X58Q3XR": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+550,
+310
+],
+"bg": "linear-gradient(rgb(209,205,204),rgb(209,205,204))",
+"light": false
+},
+"fe72e62c6-01M7QJ59MW6X0SCFAFEFR2D6MC": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(254,254,254) 0 50%,rgb(253,254,254) 50% 100%)",
+"light": true
+},
+"a5278c153-01M7QGC9HJ19JF5R2AW3PXATFR": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"e16e36859-01M7QJ5A8NHDK36B8DJG8P60S3": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(254,254,254),rgb(254,254,254))",
+"light": true
+},
+"c827969d3-01M7WA9S32GHNGYVFSYMKS0YH6": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"40f9412aa-01M7SXNR862QM70RFV37VQ8202": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"0774c99e1-01M7NFG7GZBAWV4ZXMQR3QAFFP": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+312
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"c6584f281-01M7QJGB7S5VMKVEPCTQWX6VFV": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+488,
+390
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"b74e81cf8-01M7WAN8VSAH4D5CFFB5K88STQ": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+312
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"1328bfb3f-01M7WA9RQXHWK6RGTYE1SB3WB7": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"e700f4938-01M7NVD44Q4TGEJERVK83Z64JG": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(2,2,4) 0 50%,rgb(4,4,7) 50% 100%)",
+"light": false
+},
+"d4e6c9796-01M7QAVA7ZYHY0MRZTK8R9GK2Q": {
+"w": [
+96,
+240,
+470
+],
+"r": [
+470,
+338
+],
+"bg": "linear-gradient(rgb(254,254,254),rgb(254,254,254))",
+"light": true
+},
+"d4e6c9796-01M7QAVGW2WYJ2KE5DHJ0VZMVD": {
+"w": [
+96,
+240,
+470
+],
+"r": [
+470,
+338
+],
+"bg": "linear-gradient(rgb(254,254,254),rgb(254,254,254))",
+"light": true
+},
+"da87c3284-01M7QMQPW308KQ2JJ1NQGS6D0G": {
+"w": [
+96,
+240
+],
+"r": [
+250,
+374
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"59545116d-01M7QJE6CSVPX2GSFTF6PV8TXR": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(253,253,253),rgb(253,253,253))",
+"light": true
+},
+"b702c4b48-01M7QGCGNNNN4G5H135NW8NMR9": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+607
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"49bad2faf-01M7QMA5T99VX0E493CRBF8XP8": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"c99747dab-01M7Q65VVZHCF2XJJW3S7KDASM": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+488,
+390
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"6d1b8384b-01M7QMA7NPGNX1GNCG6VNFG2WQ": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"324beea21-01M7QM2VCXHQ63PRMKWX45EYQT": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"0d529d2f4-01M7QMA76HQ3G7FAP4SF5S8EJP": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"c25724546-01M7NVD3PM5YPP6GM7Z4DG9A45": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(2,2,2) 0 50%,rgb(4,3,4) 50% 100%)",
+"light": false
+},
+"02a095638-01M7NVDCY0RAF6WK07RTHJ389Z": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+312
+],
+"bg": "linear-gradient(to bottom,rgb(252,252,252) 0 50%,rgb(253,252,253) 50% 100%)",
+"light": true
+},
+"614abcefb-01M7W8AT2W7VDT8MMTRHWKR9BZ": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"db935c1df-01M7SXNSSV4EM4VRVWFA58SYN5": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+489,
+380
+],
+"bg": "linear-gradient(rgb(235,235,235),rgb(235,235,235))",
+"light": true
+},
+"beafbc5ee-01M7Q8S1Y7MVPVRZ5W4EBV1T4F": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+488,
+390
+],
+"bg": "linear-gradient(to bottom,rgb(253,253,253) 0 50%,rgb(252,253,253) 50% 100%)",
+"light": false
+},
+"6087bdeed-01M7QG4CG9NA6QTBFZAK13EBKQ": {
+"w": [
+96,
+171
+],
+"r": [
+171,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"0df01f2fb-01M7QJGABD5KMBYAH5DKTTHRZT": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+488,
+390
+],
+"bg": "linear-gradient(to bottom,rgb(255,254,254) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"80a3feb1c-01M7QKYGXK1FH439TFW81PEZ1Y": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+488,
+390
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"7606602d9-01M7Q65JNF0431A032FBE2AAAZ": {
+"w": [
+96,
+203
+],
+"r": [
+203,
+140
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"32d23c0f9-01M7Q65QWM495V1BJ12M7NCTG1": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(158,159,167),rgb(158,159,167))",
+"light": false
+},
+"df84c6da9-01M7QKKVGRZWWH0HY6FW89D2RW": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+488,
+390
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"d0c48698f-01M7SXNRMVMWE4W3QWX6MXWS15": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"745e3d64d-01M7Q65J66B7453Z5DYAFA0BKV": {
+"w": [
+96,
+240,
+407
+],
+"r": [
+407,
+390
+],
+"bg": "linear-gradient(to bottom,rgb(189,190,192) 0 50%,rgb(163,164,166) 50% 100%)",
+"light": false
+},
+"275303c6c-01M7QMP3VTV50RBHPX4MSHZA13": {
+"w": [
+96,
+240,
+327
+],
+"r": [
+327,
+369
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"480320f50-01M7W7FHMW5NTAT7K56GBY5YTX": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": false
+},
+"9499feecb-01M7QG49F825GR5HHFMTRK5KNX": {
+"w": [
+96,
+146
+],
+"r": [
+146,
+500
+],
+"bg": "linear-gradient(rgb(250,250,250),rgb(250,250,250))",
+"light": false
+},
+"b4ce5fd4b-01M7QM30V46MYGTVSHM6HQ9AYC": {
+"w": [
+96,
+240
+],
+"r": [
+258,
+423
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": false
+},
+"a938e6bd8-01M7W8GSZXEHMA669G3S8XMQ6H": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"b5c0d34c7-01M7QMPHA05Y1QW8ZZA2EZFMFY": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+313
+],
+"bg": "linear-gradient(to bottom,rgb(254,254,252) 0 50%,rgb(254,254,254) 50% 100%)",
+"light": true
+},
+"76f1cc698-01M7WAMZXWN50CX9C7FKWBRQK8": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+312
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"5c8435d0e-01M7QGCFN7Z17ZHHG4779ZSVDA": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"7ae7bd68b-01M7Q8SBK2RRBMRMRXPJNH9452": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(177,178,180) 0 50%,rgb(171,172,174) 50% 100%)",
+"light": false
+},
+"16563d683-01M7SYBPJ519GH3FGY5N5A1D1K": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"296eb4eae-01M7NDCK38ZE8WYW2R1TZ3MAWK": {
+"w": [
+96,
+240,
+480,
+960
+],
+"r": [
+1024,
+1024
+]
+},
+"253a81e3c-01M7QGCG2NDXENQTWM1RRM4GA1": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"daef631a2-01M7QJ29S7DBWJCZCGSWYGGH5X": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+550,
+310
+],
+"bg": "linear-gradient(rgb(219,213,213),rgb(219,213,213))",
+"light": false
+},
+"32ff08afa-01M7SYFKEKG59X0WRB0HJEYW8F": {
+"w": [
+96,
+132
+],
+"r": [
+132,
+195
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"ba0d55940-01M7NK8DFJ4FW5G5N0ZW8H8CTB": {
+"w": [
+96,
+240,
+450
+],
+"r": [
+450,
+450
+],
+"bg": "linear-gradient(rgb(36,42,65),rgb(36,42,65))",
+"light": false
+},
+"831121866-01M7NK8DEPWEZNQ0CWXDNMT1RJ": {
+"w": [
+96,
+240,
+480,
+960
+],
+"r": [
+1000,
+1000
+],
+"bg": "linear-gradient(rgb(194,193,193),rgb(194,193,193))",
+"light": false
+},
+"46a6c72db-01M7NK8DFEB82HJHNJHCHRQ6MC": {
+"w": [
+96,
+240,
+400
+],
+"r": [
+400,
+400
+],
+"bg": "linear-gradient(to bottom,rgb(14,1,0) 0 50%,rgb(2,2,0) 50% 100%)",
+"light": false
+},
+"82d12ced9-01M7NK8DEZVSAF82N0KF413VZM": {
+"w": [
+96,
+240,
+480,
+554
+],
+"r": [
+554,
+554
+],
+"bg": "linear-gradient(to bottom,rgb(0,0,0) 0 50%,rgb(11,23,37) 50% 100%)",
+"light": false
+},
+"273c55d68-01M7NK8E4AB1MZQ2SNNBDGMM18": {
+"w": [
+96,
+240,
+480,
+800
+],
+"r": [
+800,
+800
+],
+"bg": "linear-gradient(to bottom,rgb(76,73,77) 0 50%,rgb(85,83,84) 50% 100%)",
+"light": false
+},
+"252408522-01M7Q9WSQE4S4PPRB15G64DZF2": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(181,181,183) 0 50%,rgb(174,174,176) 50% 100%)",
+"light": false
+},
+"e5f5ab9a6-01M7QNKVVT23J6DZTBZFXSZXD6": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"7ca9bb73e-01M7QNKVT97FP59E25YFNXK6K8": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(to bottom,rgb(255,255,255) 0 50%,rgb(255,255,255) 50% 100%)",
+"light": true
+},
+"3760ddd56-01M7QNKVVGAX0BGTMCCT65KNHS": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+500,
+500
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"c25a4c778-01M7QMR9E1RF8W2NHPV56BQJC5": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+488,
+390
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"970cae6aa-01M7QMR9C6HSG5CXDS31KZ4WNB": {
+"w": [
+96,
+240,
+480
+],
+"r": [
+488,
+390
+],
+"bg": "linear-gradient(rgb(255,255,255),rgb(255,255,255))",
+"light": true
+},
+"d6fe9f48-f525-4a93-be18-9227457b90a2": {
+"w": [
+96,
+240,
+480,
+686
+],
+"r": [
+686,
+386
+],
+"bg": "linear-gradient(to bottom,rgb(29,29,27) 0 50%,rgb(29,29,27) 50% 100%)",
+"light": false
+},
+"ef0bbda3-27b4-4aa8-96aa-f156508a7058": {
+"w": [
+96,
+240,
+480,
+960,
+1500
+],
+"r": [
+1500,
+1500
+],
+"bg": "linear-gradient(to bottom,rgb(225,225,225) 0 50%,rgb(234,234,234) 50% 100%)",
+"light": true
+}
+}
