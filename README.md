@@ -43,6 +43,12 @@ Posle svake izmene na GitHub-u sajt se sam ponovo napravi, obično za 1–2 minu
 - Link iz mejla vraća korpu i na drugom uređaju i odmah upisuje kod.
 - Male slike proizvoda za mejlove pravi `python3 tools/mejl_slike.py` (posle dodavanja novih proizvoda).
 
+## Predračun i otpremnica
+
+- Dugmad na strani porudžbine. U prozoru za štampu može i „Sačuvaj kao PDF”, ime fajla se samo upiše.
+- Naziv firme, adresa, PIB i matični broj: Podešavanja > Podaci firme. Izgled: funkcija `dokument` u `src/admin/admin.js` i deo `@media print` u `src/admin/admin.css`.
+- Ovo nisu fiskalni računi.
+
 ## Uživo na sajtu
 
 - Na vrhu Pregleda. Otvorena strana se javlja serveru na 25 sekundi, dok je kupac aktivan (u poslednja 3 minuta). Broje se oni koji su se javili u poslednjih 60 sekundi.

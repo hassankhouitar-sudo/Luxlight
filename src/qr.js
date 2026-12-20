@@ -28,3 +28,6 @@ export function qr(txt) {
   return M;
 }
 export const qrSvg = (txt, opis) => { const M = qr(txt), s = M.length + 8; let d = ''; M.forEach((r, y) => r.forEach((c, x) => { if (c) d += `M${x + 4} ${y + 4}h1v1h-1z`; })); return `<svg viewBox="0 0 ${s} ${s}" role="img" aria-label="${opis}" shape-rendering="crispEdges" class="block h-auto w-full"><rect width="${s}" height="${s}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`; };
+// IPS QR kod za placanje (NBS): isti na kasi, na strani porudzbine i na predracunu
+export const ipsKod = ({ racun, primalac, ukupno, broj }) => `K:PR|V:01|C:1|R:${racun}|N:${primalac}|I:RSD${ukupno.toFixed(2).replace('.', ',')}|SF:221|S:${`Porudzbina #${broj}`.slice(0, 35)}|RO:00${broj}`;
+export const racunLepo = r => `${r.slice(0, 3)}-${r.slice(3, 16)}-${r.slice(16)}`;
