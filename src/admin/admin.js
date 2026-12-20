@@ -148,7 +148,7 @@ const opcije = x => { const m = x.m || [], v = x.v && !['Default', 'Default Titl
 function dokument(p, vrsta) {
   const F = firma(), ot = vrsta === 'otpremnica', ceka = !p.placeno, up = p.placanje === 'uplata', qr = !ot && up && ceka, ime = ot ? 'Otpremnica' : p.placeno ? 'Potvrda o kupovini' : 'Predračun', med = p.stavke.reduce((a, x) => a + x.c * x.q, 0), licno = p.dostava === 'licno';
   const red = (a, b) => b ? `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>` : '', linije = l => l.filter(Boolean).map(x => `<p>${esc(x)}</p>`).join('');
-  return `<article><table class="okvir"><thead><tr><td></td></tr></thead><tfoot><tr><td><footer><p><b>Hvala na kupovini!</b> Povrat u roku od 14 dana. Garancija 2 godine.</p><p>Ovaj dokument nije fiskalni račun.</p></footer></td></tr></tfoot><tbody><tr><td>
+  return `<article><table class="okvir"><thead><tr><td></td></tr></thead><tfoot><tr><td><footer><p><b>Hvala na kupovini!</b> Garancija 2 godine.</p><p>Ovaj dokument nije fiskalni račun.</p></footer></td></tr></tfoot><tbody><tr><td>
   <header><div><p class="znak"><span>Lux</span>Light</p><p class="pod">Šinska i dekorativna rasveta</p></div><div class="nas"><h1>${ime}</h1><p>Broj <b>${p.id}</b></p></div></header>
   <section class="str"><div><h2>${ot ? 'Pošiljalac' : 'Prodavac'}</h2><p class="jako">${esc(F.naziv || POD._primalac || 'LuxLight')}</p>${linije([F.adresa, F.mesto, F.pib && 'PIB: ' + F.pib, F.mb && 'Matični broj: ' + F.mb, POD._telefon, POD._kontakt, POD._domen])}</div>
   <div><h2>${ot ? 'Primalac' : 'Kupac'}</h2><p class="jako">${esc(p.ime)} ${esc(p.prezime)}</p>${linije([p.adresa + (p.stan ? ', ' + p.stan : ''), `${p.posta || ''} ${p.grad || ''}`.trim(), p.telefon, ot ? '' : p.email])}</div>
