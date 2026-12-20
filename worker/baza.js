@@ -21,7 +21,8 @@ const SEMA = [
   `CREATE TABLE IF NOT EXISTS odjave (email TEXT PRIMARY KEY, vreme TEXT NOT NULL)`
 ];
 // Dopune postojecih tabela. Svaka se izvrsi jednom, redom; broj u podesavanjima kaze dokle se stiglo.
-const DOPUNE = { 3: [`ALTER TABLE porudzbine ADD COLUMN kanal TEXT`, `ALTER TABLE napustene ADD COLUMN korak INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE napustene ADD COLUMN poslato TEXT`, `ALTER TABLE napustene ADD COLUMN osnova TEXT`, `CREATE INDEX IF NOT EXISTS i_nap_email ON napustene(lower(email))`, `INSERT OR IGNORE INTO kodovi (kod, tip, vrednost) VALUES ('KORPA10', 'procenat', 10)`] }, VERZIJA = 3;
+const DOPUNE = { 3: [`ALTER TABLE porudzbine ADD COLUMN kanal TEXT`, `ALTER TABLE napustene ADD COLUMN korak INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE napustene ADD COLUMN poslato TEXT`, `ALTER TABLE napustene ADD COLUMN osnova TEXT`, `CREATE INDEX IF NOT EXISTS i_nap_email ON napustene(lower(email))`, `INSERT OR IGNORE INTO kodovi (kod, tip, vrednost) VALUES ('KORPA10', 'procenat', 10)`],
+  4: [`CREATE TABLE IF NOT EXISTS prisutni (hes TEXT PRIMARY KEY, od INTEGER NOT NULL, vreme INTEGER NOT NULL, strana TEXT, mesto TEXT, uredjaj TEXT, izvor TEXT, korpa INTEGER NOT NULL DEFAULT 0) WITHOUT ROWID`] }, VERZIJA = 4;
 const verzija = db => db.prepare(`SELECT vrednost v FROM podesavanja WHERE kljuc = 'verzija'`).first().then(x => +x?.v || 0).catch(() => 0);
 async function napravi(db) {
   const v = await verzija(db); if (v >= VERZIJA) return; const S = [...SEMA]; for (let i = v + 1; i <= VERZIJA; i++) S.push(...(DOPUNE[i] || [])); S.push(`INSERT INTO podesavanja VALUES ('verzija', '${VERZIJA}') ON CONFLICT (kljuc) DO UPDATE SET vrednost = '${VERZIJA}'`);

@@ -8,7 +8,7 @@ import { kljucevi, uredjaji, ispravan, javi } from './push.js';
 const KOL = '__Host-ll_sesija', TRAJE = 30 * 864e2;
 const spremnaLozinka = env => typeof env.ADMIN_LOZINKA === 'string' && env.ADMIN_LOZINKA.length >= 12;
 const tajna = env => 'sesija:' + env.ADMIN_LOZINKA;
-async function sesija(req, env) { const c = (req.headers.get('cookie') || '').match(/(?:^|;\s*)__Host-ll_sesija=(\d+)\.([0-9a-f]{64})/); return !!c && +c[1] > Date.now() / 1000 && isto(c[2], await hmac(tajna(env), c[1])); }
+export async function sesija(req, env) { const c = (req.headers.get('cookie') || '').match(/(?:^|;\s*)__Host-ll_sesija=(\d+)\.([0-9a-f]{64})/); return !!c && +c[1] > Date.now() / 1000 && isto(c[2], await hmac(tajna(env), c[1])); }
 async function prijava(req, env, db, d) {
   if (!spremnaLozinka(env)) return gr(env.ADMIN_LOZINKA ? 'Lozinka je sačuvana, ali ima manje od 12 znakova. Upiši dužu u Cloudflare-u.' : 'Lozinka još nije podešena. U Cloudflare-u dodaj Secret ADMIN_LOZINKA (najmanje 12 znakova).', 503);
   const ip = req.headers.get('cf-connecting-ip') || 'lokalno', s = Math.floor(Date.now() / 1000), z = await db.prepare('SELECT broj, do FROM pokusaji WHERE kljuc = ?').bind(ip).first();
@@ -93,6 +93,8 @@ export async function admin(p, req, env, ctx) {
   const q = (s, ...b) => db.prepare(s).bind(...b);
   if (sta === 'novo') return J(await q(`SELECT (SELECT COUNT(*) FROM porudzbine WHERE status = 'nova') nove, (SELECT COUNT(*) FROM porudzbine WHERE vidjena = 0) nevidjene, (SELECT MAX(id) FROM porudzbine) poslednja, (SELECT COUNT(*) FROM poruke WHERE resena = 0) poruke`).first());
   if (sta === 'pregled') return pregled(db, u);
+  // ko je sada na sajtu: javio se u poslednjih 60 sekundi (otvorena strana se javlja na 25)
+  if (sta === 'uzivo') { const s = Math.floor(Date.now() / 1000), [a, b] = await db.batch([q('SELECT COUNT(*) broj, COALESCE(SUM(korpa), 0) korpa, COALESCE(SUM(strana = \'/checkout\'), 0) kasa FROM prisutni WHERE vreme > ?', s - 60), q('SELECT strana, mesto, uredjaj, izvor, korpa, vreme - od sek FROM prisutni WHERE vreme > ? ORDER BY strana = \'/checkout\' DESC, korpa DESC, od LIMIT 12', s - 60)]); return J({ ...a.results[0], ljudi: b.results }); }
   if (sta === 'vest') { const v = await podesavanje(db, 'vest', ''); return J({ ...(v ? JSON.parse(v) : {}), nove: (await q(`SELECT COUNT(*) n FROM porudzbine WHERE status = 'nova'`).first()).n }); }
   if (sta === 'push') {
     if (m === 'GET') return J({ kljuc: (await kljucevi(db)).j, uredjaji: await uredjaji(db) });

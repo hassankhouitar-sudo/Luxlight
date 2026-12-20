@@ -43,6 +43,11 @@ Posle svake izmene na GitHub-u sajt se sam ponovo napravi, obično za 1–2 minu
 - Link iz mejla vraća korpu i na drugom uređaju i odmah upisuje kod.
 - Male slike proizvoda za mejlove pravi `python3 tools/mejl_slike.py` (posle dodavanja novih proizvoda).
 
+## Uživo na sajtu
+
+- Na vrhu Pregleda. Otvorena strana se javlja serveru na 25 sekundi, dok je kupac aktivan (u poslednja 3 minuta). Broje se oni koji su se javili u poslednjih 60 sekundi.
+- Uređaj na kom si prijavljen u panel se ne broji. Podaci se brišu posle sat vremena (tabela `prisutni`).
+
 ## Obaveštenja na telefonu
 
 - Panel > Podešavanja > Uključi na ovom uređaju. Javlja za novu porudžbinu, potvrdu ili otkazivanje kupca i poruku sa sajta. Ne zavisi od Resend-a.

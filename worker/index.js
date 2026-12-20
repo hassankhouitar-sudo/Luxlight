@@ -3,7 +3,7 @@ import { CENE, CFG } from './podaci.js';
 import { baza, sada, dan, t, red, mejl, tel, din, J, gr, nasumicno, dogadjaj, podesavanje, upisi, izmene, proveriKod } from './baza.js';
 import { posalji, poruka, dobrodoslica, zaVlasnika, zaKupca } from './mejl.js';
 import { podsetnici, odjava } from './podsetnici.js';
-import { admin } from './admin.js';
+import { admin, sesija } from './admin.js';
 import { nalog } from './nalog.js';
 import { javi } from './push.js';
 const REZERVNI = { LUXLIGHT10: 10 }, KOD_DOBRODOSLICE = 'Luxlight10'; // koristi se samo ako baza ne radi
@@ -42,7 +42,7 @@ async function porudzbina(d, env, ctx, osnova) {
   return J({ broj: String(p.id), kljuc: upisana ? p.token : undefined, email: !!env.RESEND_API_KEY, ukupno, popust, racun: d.placanje === 'uplata' ? CFG.racun : undefined, primalac: CFG.primalac });
 }
 /* ---------- posete: bez kolacica, bez cuvanja IP adrese ---------- */
-const BOT = /bot|crawl|spider|slurp|preview|facebookexternal|headless|lighthouse|monitor|curl|wget/i, VR = new Set(['poseta', 'proizvod', 'korpa', 'kasa']);
+const BOT = /bot|crawl|spider|slurp|preview|facebookexternal|headless|lighthouse|monitor|curl|wget/i, VR = new Set(['poseta', 'proizvod', 'korpa', 'kasa', 'tu']);
 const IZV = [[/^mejl$/, 'Mejl podsetnik'], [/^partner$/, 'Partneri'], [/instagram|ig\b/, 'Instagram'], [/tiktok/, 'TikTok'], [/facebook|fb\b|messenger/, 'Facebook'], [/google/, 'Google'], [/kupujemprodajem|^kp$/, 'KupujemProdajem'], [/youtube|youtu\.be/, 'YouTube'], [/viber/, 'Viber'], [/whatsapp|wa\.me/, 'WhatsApp'], [/bing|yahoo|duckduckgo/, 'Druge pretrage'], [/chatgpt|openai|claude|perplexity|gemini/, 'AI asistenti']];
 const izvor = (s, host) => { s = t(s, 100).toLowerCase(); if (!s || s === host || s.endsWith('.' + host)) return 'Direktno'; return IZV.find(([r]) => r.test(s))?.[1] || s.replace(/^www\./, '').slice(0, 40); };
 // ulazna strana: samo adrese koje na sajtu stvarno postoje
@@ -52,7 +52,11 @@ async function poseta(req, env, d) {
   const D = dan(), h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${D}|${req.headers.get('cf-connecting-ip')}|${ua}|${env.ADMIN_LOZINKA || ''}`)))].slice(0, 10).map(x => x.toString(16).padStart(2, '0')).join('');
   const plus = (v, k = '') => db.prepare('INSERT INTO statistika VALUES (?, ?, ?, 1) ON CONFLICT (dan, vrsta, kljuc) DO UPDATE SET broj = broj + 1').bind(D, v, k);
   const prvi = async v => (await db.prepare('INSERT OR IGNORE INTO posetioci VALUES (?, ?, ?)').bind(D, h, v).run()).meta.changes > 0, Q = [];
-  if (d.v === 'poseta') { Q.push(plus('strana')); if (await prvi('posetilac')) Q.push(plus('posetilac'), plus('izvor', izvor(d.u || d.r, new URL(req.url).hostname)), plus('drzava', /^[A-Z]{2}$/.test(req.cf?.country) ? req.cf.country : ''), ...(req.cf?.city ? [plus('mesto', `${t(req.cf.city, 60)}|${t(req.cf.country, 2)}`)] : []), plus('ulaz', ulaz(d.p)), plus('uredjaj', /ipad|tablet/i.test(ua) ? 'Tablet' : /mobi|android|iphone/i.test(ua) ? 'Telefon' : 'Računar')); }
+  const uredjaj = /ipad|tablet/i.test(ua) ? 'Tablet' : /mobi|android|iphone/i.test(ua) ? 'Telefon' : 'Računar', mesto = req.cf?.city ? `${t(req.cf.city, 60)}|${t(req.cf.country, 2)}` : '', s = Math.floor(Date.now() / 1000);
+  // ko je sada na sajtu; vlasnik prijavljen u panel na istom uredjaju se ne racuna. Posle 5 minuta pauze pocinje nova poseta.
+  if (['poseta', 'tu'].includes(d.v) && !(env.ADMIN_LOZINKA && await sesija(req, env))) Q.push(db.prepare(`INSERT INTO prisutni VALUES (?1, ?2, ?2, ?3, ?4, ?5, ?6, ?7) ON CONFLICT (hes) DO UPDATE SET od = CASE WHEN ?2 - vreme > 300 THEN ?2 ELSE od END, izvor = CASE WHEN ?2 - vreme > 300 THEN ?6 ELSE izvor END, vreme = ?2, strana = ?3, mesto = ?4, korpa = ?7`).bind(h, s, ulaz(d.p), mesto, uredjaj, izvor(d.u || d.r, new URL(req.url).hostname), d.k ? 1 : 0));
+  if (d.v === 'tu') { if (Q.length) await db.batch(Q); return; }
+  if (d.v === 'poseta') { Q.push(plus('strana')); if (await prvi('posetilac')) Q.push(plus('posetilac'), plus('izvor', izvor(d.u || d.r, new URL(req.url).hostname)), plus('drzava', /^[A-Z]{2}$/.test(req.cf?.country) ? req.cf.country : ''), ...(mesto ? [plus('mesto', mesto)] : []), plus('ulaz', ulaz(d.p)), plus('uredjaj', uredjaj)); }
   else { if (await prvi(d.v)) Q.push(plus(d.v)); if (d.v === 'proizvod' && d.h) Q.push(plus('gledan', t(d.h, 120))); }
   if (Math.random() < .01) { const p = dan(new Date(Date.now() - 2 * 864e5)); Q.push(db.prepare('DELETE FROM posetioci WHERE dan < ?').bind(p), db.prepare('DELETE FROM napustene WHERE vreme < ?').bind(new Date(Date.now() - 30 * 864e5).toISOString()), db.prepare('DELETE FROM pokusaji WHERE do < ?').bind(Math.floor(Date.now() / 1000))); }
   if (Q.length) await db.batch(Q);
@@ -114,5 +118,8 @@ export default {
     if (r?.ok || (r && r.status >= 300 && r.status < 400 && p !== '/products')) return r;
     const n = await daj(env, u, '/404'); return new Response(n.body, { status: 404, headers: n.headers });
   },
-  async scheduled(ev, env, ctx) { ctx.waitUntil(podsetnici(env).then(n => n && console.log('podsetnika poslato', n)).catch(x => console.error('podsetnici', x.stack || x.message))); }
+  async scheduled(ev, env, ctx) {
+    ctx.waitUntil(bazaIli(env).then(db => db && db.prepare('DELETE FROM prisutni WHERE vreme < ?').bind(Math.floor(Date.now() / 1000) - 3600).run()).catch(x => console.error('prisutni', x.message)));
+    ctx.waitUntil(podsetnici(env).then(n => n && console.log('podsetnika poslato', n)).catch(x => console.error('podsetnici', x.stack || x.message)));
+  }
 };
