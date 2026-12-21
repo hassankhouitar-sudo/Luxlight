@@ -234,7 +234,7 @@ STR.napustene = async (el, _, pokazi) => {
 /* ---------- poruke i prijave ---------- */
 /* ---------- razgovori sa AI asistentom ---------- */
 const mesto = x => { const [g, d] = (x || '').split('|'); return g ? (MESTA[g] || g) + (d && d !== 'RS' ? `, ${drzava(d)}` : '') : ''; };
-const asTekst = (s, K) => esc(s).replace(/\[\[([\w-]+)\]\]/g, (_, h) => ` <a href="/products/${h}" target="_blank" rel="noopener">${esc(K?.m[h]?.t || h)}</a>`).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+const asTekst = (s, K) => esc(s).replace(/\[\[([\p{L}\p{N}_-]+)\]\]/gu, (_, h) => ` <a href="/products/${h}" target="_blank" rel="noopener">${esc(K?.m[h]?.t || h)}</a>`).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
 const potrosnja = s => `${broj(s.poruke)} ${mn(s.poruke, 'odgovor', 'odgovora', 'odgovora')}, potrošeno ${proc(s.neuroni, 10000)} besplatne dnevne količine`;
 STR.razgovori = async (el, a, pokazi) => {
   naslov('Razgovori'); const K = await katalog();

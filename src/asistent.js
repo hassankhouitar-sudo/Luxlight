@@ -10,7 +10,7 @@ const POCETNA = ['Koji šinski komplet za dnevnu sobu?', 'Razlika između GU10 i
 let K = null, salje = false;
 // tekst asistenta: **podebljano**, liste, [[proizvod]] -> naziv + kartica ispod
 function tekst(t, P) {
-  const h = esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[\[([\w-]+)\]\]/g, (_, x) => P?.[x] ? '' : '').replace(/[ \t]+([.,:;!?])/g, '$1');
+  const h = esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[\[([\p{L}\p{N}_-]+)\]\]/gu, (_, x) => P?.[x] ? '' : '').replace(/[ \t]+([.,:;!?])/g, '$1');
   const L = h.split('\n'), o = []; let lis = null;
   for (const l of L) { const m = l.match(/^\s*(?:[-*•]|\d+[.)])\s+(.*)/); if (m) { (lis ??= []).push(`<li>${m[1]}</li>`); continue; } if (lis) { o.push(`<ul>${lis.join('')}</ul>`); lis = null; } if (l.trim()) o.push(`<p>${l}</p>`); }
   if (lis) o.push(`<ul>${lis.join('')}</ul>`); return o.join('');
