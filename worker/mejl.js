@@ -4,7 +4,7 @@ import { din } from './baza.js';
 export const e = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export async function posalji(env, { na, naslov, html, odgovor, uvod, odjava }) {
   if (!env.RESEND_API_KEY) throw Error('email nije podesen');
-  const r = await fetch(env.RESEND_URL || 'https://api.resend.com/emails', { method: 'POST', headers: { authorization: 'Bearer ' + env.RESEND_API_KEY, 'content-type': 'application/json' }, body: JSON.stringify({ from: env.EMAIL_SA || 'LuxLight <info@podrska.luxlight.rs>', to: [na], subject: naslov, html: html.startsWith('<!doctype') ? html : omot(html, { uvod }), ...(odgovor ? { reply_to: odgovor } : {}), ...(odjava ? { headers: { 'List-Unsubscribe': `<${odjava}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } } : {}) }) });
+  const r = await fetch(env.RESEND_URL || 'https://api.resend.com/emails', { method: 'POST', headers: { authorization: 'Bearer ' + env.RESEND_API_KEY, 'content-type': 'application/json' }, body: JSON.stringify({ from: env.EMAIL_SA || 'LuxLight <info@luxlight.rs>', to: [na], subject: naslov, html: html.startsWith('<!doctype') ? html : omot(html, { uvod }), ...(odgovor ? { reply_to: odgovor } : {}), ...(odjava ? { headers: { 'List-Unsubscribe': `<${odjava}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } } : {}) }) });
   if (!r.ok) throw Object.assign(Error('email ' + r.status), { status: r.status });
 }
 /* ---------- delovi ---------- */
