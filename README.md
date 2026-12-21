@@ -76,3 +76,14 @@ Posle svake izmene na GitHub-u sajt se sam ponovo napravi, obično za 1–2 minu
 ## Rad na računaru
 
 `npm install`, pa `npm run dev` otvara sajt na adresi http://localhost:8787.
+
+## AI asistent
+
+Dugme „Pitajte nas" dole desno otvara razgovor sa AI asistentom (nema ga na kasi i potvrdi porudžbine).
+
+- Radi preko Cloudflare Workers AI (`"ai": { "binding": "AI" }` u `wrangler.jsonc`), bez posebnog ključa. Besplatno je 10.000 „neurona" dnevno (resetuje se u 01:00 po našem vremenu); asistent staje na 8.500 i kupcu nudi Viber i telefon do sutra.
+- Zna katalog (pravi ga `build.mjs` u `worker/asistent-podaci.js`), trenutne cene i zalihe iz panela, pravila prodavnice (dostava, plaćanje, garancija, projektovanje). Uputstva su u `worker/asistent.js` (`UPUTSTVO`).
+- Za svako pitanje bira do 7 najbližih proizvoda (reči iz pitanja, strana koju kupac gleda, korpa) i samo njih sme da preporuči. Proizvodi koje pomene pojavljuju se kao kartice sa slikom i cenom.
+- Razgovori se čuvaju 30 dana (tabela `razgovori`) i vide u panelu pod **Razgovori**. Kad kupac ostavi telefon ili e-mail, stiže obaveštenje na telefon.
+- U **Podešavanjima** se asistent uključuje i isključuje i bira model. Do 40 pitanja po razgovoru i 8 u minuti po kupcu.
+- Lokalne probe: `AI_PROBA` pokazuje na lažni AI server (vidi `as.mjs`).

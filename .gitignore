@@ -5,3 +5,4 @@ dist/
 .DS_Store
 .test.wrangler.jsonc
 worker/podaci.js
+worker/asistent-podaci.js

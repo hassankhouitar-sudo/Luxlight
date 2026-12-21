@@ -4,6 +4,7 @@ import { baza, sada, dan, t, red, mejl, tel, din, J, gr, nasumicno, dogadjaj, po
 import { posalji, poruka, dobrodoslica, zaVlasnika, zaKupca } from './mejl.js';
 import { podsetnici, odjava } from './podsetnici.js';
 import { admin, sesija } from './admin.js';
+import { asistent } from './asistent.js';
 import { nalog } from './nalog.js';
 import { javi } from './push.js';
 const REZERVNI = { LUXLIGHT10: 10 }, KOD_DOBRODOSLICE = 'Luxlight10'; // koristi se samo ako baza ne radi
@@ -78,17 +79,18 @@ async function povrat(env, u, d, ctx) {
 let kes = { v: 0, d: { v: {}, s: [] } };
 async function api(p, req, env, ctx) {
   const u = new URL(req.url); if (p.startsWith('/api/admin/')) return admin(p, req, env, ctx);
-  if (p === '/api/izmene' && req.method === 'GET') { try { if (Date.now() - kes.v > 15e3) { const db = await bazaIli(env); if (db) kes = { v: Date.now(), d: await izmene(db) }; } } catch (x) { console.error('izmene', x.message); } return J(kes.d, 200, { 'cache-control': 'public, max-age=15' }); }
+  if (p === '/api/izmene' && req.method === 'GET') { try { if (Date.now() - kes.v > 15e3) { const db = await bazaIli(env); if (db) kes = { v: Date.now(), d: { ...await izmene(db), a: (await db.prepare(`SELECT vrednost v FROM podesavanja WHERE kljuc = 'asistent'`).first())?.v === '0' ? 0 : 1 } }; } } catch (x) { console.error('izmene', x.message); } return J(kes.d, 200, { 'cache-control': 'public, max-age=15' }); }
   if (p === '/api/potvrda' && req.method === 'GET') return potvrda(req, env, u, null, ctx);
   if (p === '/api/korpa' && req.method === 'GET') { const id = t(u.searchParams.get('i'), 40), db = await bazaIli(env), r = db && /^[0-9a-f-]{36}$/.test(id) && await db.prepare('SELECT stavke FROM napustene WHERE id = ?').bind(id).first(); return r ? J({ stavke: JSON.parse(r.stavke).map(({ id, q, m }) => ({ id, q, m })) }) : gr('Ova korpa više nije sačuvana.', 404); }
   if (p === '/api/odjava' && req.method === 'POST') return odjava(u, env);
   const jeNalog = p === '/api/nalog' || p.startsWith('/api/nalog/'); if (jeNalog && req.method === 'GET') return nalog(p, req, env, ctx, {});
   if (req.method !== 'POST' && !(jeNalog && ['PUT', 'DELETE'].includes(req.method))) return gr('Nije dozvoljeno', 405);
-  const o = req.headers.get('origin'); if ((o || jeNalog) && new URL(o || 'http://x').host !== u.host) return gr('Nije dozvoljeno', 403);
+  const o = req.headers.get('origin'); if ((o || jeNalog || p === '/api/asistent') && new URL(o || 'http://x').host !== u.host) return gr('Nije dozvoljeno', 403);
   const lim = p === '/api/p' || (jeNalog && req.method === 'PUT') ? env.POSETE : env.OGRANICENJE; if (lim) { const { success } = await lim.limit({ key: p + (req.headers.get('cf-connecting-ip') || '') }); if (!success) return p === '/api/p' ? new Response(null, { status: 204 }) : gr('Previše pokušaja. Sačekajte minut pa probajte ponovo.', 429); }
   let d; try { const x = await req.text(); if (x.length > 60000) return gr('Prevelik zahtev', 413); d = x || !jeNalog ? JSON.parse(x) : {}; } catch { return gr('Neispravan zahtev'); } if (!d || typeof d !== 'object') return gr('Neispravan zahtev');
   if (p === '/api/p') { ctx.waitUntil(poseta(req, env, d).catch(x => console.error('poseta', x.message))); return new Response(null, { status: 204 }); }
   if (jeNalog) return nalog(p, req, env, ctx, d);
+  if (p === '/api/asistent') return asistent(req, env, ctx, d);
   if (p === '/api/porudzbina') return porudzbina(d, env, ctx, u.origin);
   if (p === '/api/potvrda') return potvrda(req, env, u, d, ctx);
   if (p === '/api/povrat') return povrat(env, u, d, ctx);
@@ -119,7 +121,7 @@ export default {
     const n = await daj(env, u, '/404'); return new Response(n.body, { status: 404, headers: n.headers });
   },
   async scheduled(ev, env, ctx) {
-    ctx.waitUntil(bazaIli(env).then(db => db && db.prepare('DELETE FROM prisutni WHERE vreme < ?').bind(Math.floor(Date.now() / 1000) - 3600).run()).catch(x => console.error('prisutni', x.message)));
+    ctx.waitUntil(bazaIli(env).then(db => db && db.batch([db.prepare('DELETE FROM prisutni WHERE vreme < ?').bind(Math.floor(Date.now() / 1000) - 3600), db.prepare('DELETE FROM razgovori WHERE izmenjeno < ?').bind(new Date(Date.now() - 30 * 864e5).toISOString())])).catch(x => console.error('prisutni', x.message)));
     ctx.waitUntil(podsetnici(env).then(n => n && console.log('podsetnika poslato', n)).catch(x => console.error('podsetnici', x.stack || x.message)));
   }
 };

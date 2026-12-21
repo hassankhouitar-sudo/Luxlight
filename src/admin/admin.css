@@ -141,3 +141,7 @@ html,body{background:#fff!important}#app,#obavest,#demo{display:none!important}#
 #stampa .potp{display:grid;grid-template-columns:1fr 1fr;gap:30mm;padding-top:24mm;break-inside:avoid;font-size:9pt;color:#6b7280;text-align:center}#stampa .potp div{border-top:.6pt solid #6b7280;padding-top:1.5mm}
 #stampa footer{display:flex;justify-content:space-between;gap:8mm;padding-top:3mm;border-top:.6pt solid #ddd6c8;font-size:8pt;color:#6b7280;break-inside:avoid}#stampa footer b{color:#0a1628}
 }
+
+/* razgovori sa AI asistentom */
+.rzg li>a{grid-template-columns:minmax(0,1fr) auto}.rzg li>a>span{display:grid;gap:4px;min-width:0}.rzg b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rzg small{color:var(--t2);font-size:13px}.rzg li.novo b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--zl);margin-right:8px;vertical-align:middle}.rzg .ic{color:var(--t2);width:18px;height:18px}
+.raz{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:12px;max-width:760px}.raz li{max-width:85%;padding:10px 14px;border-radius:12px;background:var(--kar);border:1px solid var(--lin)}.raz li.kup{align-self:flex-end;background:var(--zl-p,rgba(201,162,39,.12));border-color:transparent}.raz small{display:block;color:var(--t2);font-size:12px;margin-bottom:4px}.raz p{margin:0;line-height:1.5;overflow-wrap:anywhere}.raz a{color:var(--zl);text-decoration:underline;text-underline-offset:2px}
