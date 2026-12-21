@@ -13,9 +13,11 @@ const STOP = new Set('koji koja koje kakv kako kolik sta sto imam imate imas tre
 // reci koje kupac koristi, a u katalogu ih nema: soba -> sta obicno ide u nju
 const SIN = { dnevn: 'sinsk kompl refle', spava: 'sinsk kompl visil', kuhin: 'traka profi sinsk', hodni: 'spot sinsk refle', kupat: 'spot', ormar: 'traka profi', stepe: 'traka profi', plafo: 'spot plafo', luste: 'luste visil', lamp: 'lampa visil', sijal: 'gu10 sijal', sina: 'sinsk', sine: 'sinsk', sinu: 'sinsk', magne: 'magne', prekid: 'prekl sklop', utic: 'utic prikl', trake: 'traka', ledic: 'traka', kanc: 'sinsk panel', lokal: 'sinsk refle' };
 const PO = Object.fromEntries(KAT.map(x => [x.h, x])), SKUP = Object.fromEntries(KAT.map(x => [x.h, [new Set(x.rt.split(' ')), new Set(x.rk.split(' ')), new Set(x.ro.split(' '))]])), GLAVNI = ['sinska-rasveta-kompleti', 'sinski-reflektor-gu10', 'gu10-led-sijalica'];
-const upit = s => { const r = []; for (const w of norm(s).split(' ')) { if ((w.length < 3 && !/\d/.test(w)) || STOP.has(w.slice(0, 5)) || STOP.has(w)) continue; const k = w.slice(0, 5); r.push(k); for (const [a, b] of Object.entries(SIN)) if (k.startsWith(a.slice(0, 4))) r.push(...b.split(' ')); } return [...new Set(r)]; };
+// isti "koren" reci kao u build.mjs: kratke reci bez zavrsnog samoglasnika (sina/sinu/sine -> sin), ostale prvih 5 slova
+const koren = w => (w.length <= 5 && w.length >= 4 && /[aeiou]$/.test(w) ? w.slice(0, -1) : w).slice(0, 5);
+const upit = s => { const r = []; for (const w of norm(s).split(' ')) { if ((w.length < 3 && !/\d/.test(w)) || STOP.has(w.slice(0, 5)) || STOP.has(w)) continue; const k = koren(w); r.push(k); for (const [a, b] of Object.entries(SIN)) if (a.startsWith(k) || k.startsWith(a.slice(0, 4))) r.push(...b.split(' ')); } return [...new Set(r)]; };
 // najbolji proizvodi za pitanje (+ strana koju gleda i korpa)
-function trazi(tekst, pre, strana, korpa, skriveni) {
+export function trazi(tekst, pre, strana, korpa, skriveni = new Set()) {
   const s = {}, dodaj = (h, n) => { if (PO[h] && !skriveni.has(h)) s[h] = (s[h] || 0) + n; };
   for (const [l, tez] of [[upit(tekst), 1], [upit(pre), .4]]) for (const w of l) for (const [h, [a, b, c]] of Object.entries(SKUP)) { const n = a.has(w) ? 3 : b.has(w) ? 2 : c.has(w) ? 1 : 0; if (n) dodaj(h, n * tez); }
   if (strana) dodaj(strana, 6); for (const h of korpa) dodaj(h, 3);
@@ -35,7 +37,7 @@ KAKO PIŠEŠ
 - Kratko: 2 do 5 rečenica, bez uvoda i bez ponavljanja pitanja. Možeš kratku listu.
 - Kad ti za preporuku fali podatak (koja prostorija, koliko kvadrata ili dužina, visina plafona, toplo ili hladno svetlo), postavi JEDNO konkretno pitanje.
 - Kad pominješ proizvod, odmah posle naziva napiši njegov kod u dvostrukim uglastim zagradama, na primer: Šinski reflektor GU10 [[sinski-reflektor-gu10]]. Sajt od toga sam napravi karticu sa slikom. Najviše 3 proizvoda u jednom odgovoru.
-- Preporučuješ SAMO proizvode iz spiska PROIZVODI. Ako nešto nemamo, reci to iskreno i ponudi najbližu zamenu ili da nas kupac pozove.
+- Preporučuješ SAMO proizvode iz spiska PROIZVODI. Taj spisak je samo izbor proizvoda najbližih pitanju, ne ceo katalog: ako traženog proizvoda nema u spisku, NE tvrdi da ga nemamo, nego predloži najbliže iz spiska ili reci da kupac pogleda pretragu na sajtu ili nam piše na Viber da proverimo.
 - Cene pišeš tačno kao u spisku. Ne izmišljaš cene, popuste, kodove za popust, rokove, zalihe ni tehničke podatke kojih nema u spisku. Kad ne znaš, kažeš da ćemo proveriti i uputiš na Viber ili telefon.
 - O povratu robe pričaš samo ako kupac pita.
 - Ti si AI asistent, ne čovek, i to ne kriješ. Za razgovor sa čovekom, poručivanje telefonom, montažu, veće projekte ili dostavu u inostranstvo uputi kupca na Viber ili telefon ${CFG.telefon}, ili neka ostavi broj ovde u razgovoru pa ćemo ga pozvati.

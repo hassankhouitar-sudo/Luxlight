@@ -129,7 +129,7 @@ fs.writeFileSync(path.join(R, 'worker/podaci.js'), `// Pravi ga build.mjs, ne me
 // Podaci za AI asistenta: kratak opis svakog proizvoda i reci za pretragu (worker/asistent.js)
 {
   const txt = h => String(h || '').replace(/<br\s*\/?>/gi, ' ').replace(/<\/(p|li|h\d|div|tr)>/gi, '. ').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').replace(/(\s*\.\s*){2,}/g, '. ').replace(/^\.\s*/, '').trim();
-  const norm = s => String(s).toLowerCase().replace(/đ/g, 'dj').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(), reci = s => [...new Set(norm(s).split(' ').filter(w => w.length >= 3 || /\d/.test(w)).map(w => w.slice(0, 5)))].join(' ');
+  const norm = s => String(s).toLowerCase().replace(/đ/g, 'dj').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(), koren = w => (w.length <= 5 && w.length >= 4 && /[aeiou]$/.test(w) ? w.slice(0, -1) : w).slice(0, 5), reci = s => [...new Set(norm(s).split(' ').filter(w => w.length >= 3 || /\d/.test(w)).map(koren))].join(' ');
   const AIK = P.map(p => { const k = (p.cats || []).map(c => PRIK[c] || kat[c]?.name).filter(Boolean), o = p.options.map(x => `${x.title}: ${x.values.join(', ')}`).join('; '), prvi = p.options[0]?.title; return { h: p.handle, t: p.title, k, o: txt(p.intro).slice(0, 280), s: txt(p.specs).slice(0, 460), op: o.slice(0, 420), v: p.variants.map(v => [v.id, prvi ? v.o?.[prvi] || '' : '']), rt: reci(p.title), rk: reci(k.join(' ')), ro: reci(`${o} ${txt(p.intro)} ${txt(p.specs)}`) }; });
   fs.writeFileSync(path.join(R, 'worker/asistent-podaci.js'), `// Pravi ga build.mjs, ne menjati rucno\nexport const KAT = ${JSON.stringify(AIK)};\n`);
 }
