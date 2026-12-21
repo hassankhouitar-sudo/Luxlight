@@ -23,10 +23,16 @@ const mir = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const KLJ = 'luxlight_korpa';
 let SIJ_C = 200; const sijCena = () => cene().then(c => { const x = Object.values(c).find(y => y[3] === 'gu10-led-sijalica' && y[1] === '3000K / 7W'); if (x && x[2] !== SIJ_C) { SIJ_C = x[2]; return true; } }).catch(() => 0);
 const reflektora = k => +(String(k || '').match(/(\d+)\s*reflektor/i)?.[1] || 0);
-export const korpa = { l: LS.g(KLJ, []), cuvaj() { LS.s(KLJ, this.l); brojac(); }, broj() { return this.l.reduce((a, x) => a + x.q, 0); }, zbir() { return this.l.reduce((a, x) => a + x.q * x.p, 0); },
+export const korpa = { l: LS.g(KLJ, []), cuvaj() { LS.s(KLJ, this.l); brojac(); pamtiKorpu(); }, broj() { return this.l.reduce((a, x) => a + x.q, 0); }, zbir() { return this.l.reduce((a, x) => a + x.q * x.p, 0); },
   dodaj(x) { const k = x.id + JSON.stringify(x.m || {}), p = this.l.find(y => y.k === k); p ? p.q += x.q : this.l.push({ ...x, k }); this.cuvaj(); return k; }, // sijalice uz komplet prate broj kompleta (po jedna za svaki reflektor)
   prati(k, n) { const x = this.l.find(y => y.k === k), L = this.l.filter(y => y.m?.za === k); let d = n * reflektora(x?.m?.komplet); if (!L.length || !d) return; if (d > 0) L.at(-1).q = Math.min(999, L.at(-1).q + d); else for (const y of L.reverse()) { const a = Math.min(y.q, -d); y.q -= a; d += a; } this.l = this.l.filter(y => y.q > 0); },
   kol(k, n) { const x = this.l.find(y => y.k === k); if (x) { const s = x.q; x.q = Math.min(Math.max(99, s), Math.max(1, s + n)); this.prati(k, x.q - s); this.cuvaj(); } }, izbaci(k) { this.prati(k, -(this.l.find(y => y.k === k)?.q || 0)); this.l = this.l.filter(y => y.k !== k); this.cuvaj(); }, prazni() { this.l = []; this.cuvaj(); } };
+// ko se prijavio na newsletter: njegova korpa se pamti i bez kase, pa i on dobije podsetnik ako ode bez kupovine
+const NL_EMAIL = 'luxlight_email'; let pkT, pkPre = '';
+function pamtiKorpu(cekaj = 2000) {
+  clearTimeout(pkT); pkT = setTimeout(() => { const email = LS.g(NL_EMAIL, ''); if (!email || !korpa.l.length || document.getElementById('k-forma')) return; let id = ''; try { id = localStorage.getItem('luxlight_kid'); if (!id) localStorage.setItem('luxlight_kid', id = crypto.randomUUID()); } catch { } if (!id) return;
+    const j = JSON.stringify({ id, email, stavke: korpa.l.map(x => ({ id: x.id, q: x.q, m: x.m })) }); if (j === pkPre) return; pkPre = j; fetch('/api/korpa', { method: 'POST', headers: { 'content-type': 'application/json' }, body: j, keepalive: true }).catch(() => { pkPre = ''; }); }, cekaj);
+}
 function brojac() { $$('[data-korpa]').forEach(b => { $('.korpa-broj', b)?.remove(); const n = korpa.broj(); if (n) b.insertAdjacentHTML('beforeend', `<span class="korpa-broj">${n}</span>`); }); }
 addEventListener('storage', e => { if (e.key === KLJ) { korpa.l = LS.g(KLJ, []); brojac(); } });
 export const META = [['komplet', 'Komplet'], ['boja', 'Boja'], ['tip_reflektora', 'Tip reflektora'], ['snaga_reflektora', 'Snaga'], ['sijalice', 'Sijalice']];
@@ -167,7 +173,7 @@ function forme() { document.addEventListener('submit', async e => { const f = e.
   if (t === 'projektovanje') { const im = $('input[type=file]', f)?.files?.length; location.href = viber(['Zdravo, želim besplatan plan rasvete.', d.usluga && 'Usluga: ' + d.usluga, 'Ime: ' + d.ime, 'Telefon: ' + d.telefon, d.poruka && 'Opis: ' + d.poruka, im && 'Tlocrt / fotografiju šaljem u nastavku.'].filter(Boolean).join('\n')); return prim('Otvaramo Viber sa vašom porukom.'); }
   if (t === 'modularna') { location.href = viber(`Zdravo, želim predračun za modularnu galanteriju.\nIme: ${d.ime}\nTelefon: ${d.telefon}\nBoja: ${d.boja}\nPotrebno: ${d.potrebno}`); return prim('Otvaramo Viber sa vašom porukom.'); }
   const tx = b.innerHTML; b.disabled = true; b.textContent = 'Šaljem...'; try { await salji('/api/' + t, d);
-    if (t === 'newsletter') { LS.s('luxlight-newsletter-popup', 'prijavljen'); f.innerHTML = '<p class="text-sm leading-relaxed" role="status">Hvala na prijavi! Kod za 10% popusta poslali smo na vaš e-mail.</p>'; } else f.innerHTML = '<p class="text-sm leading-relaxed" role="status">Hvala, poruka je poslata. Odgovaramo u roku od 24 sata.</p>'; } catch (x) { prim(x.message, 1); b.disabled = false; b.innerHTML = tx; } }); }
+    if (t === 'newsletter') { LS.s('luxlight-newsletter-popup', 'prijavljen'); LS.s(NL_EMAIL, String(d.email || '').trim()); pamtiKorpu(0); f.innerHTML = '<p class="text-sm leading-relaxed" role="status">Hvala na prijavi! Kod za 10% popusta poslali smo na vaš e-mail.</p>'; } else f.innerHTML = '<p class="text-sm leading-relaxed" role="status">Hvala, poruka je poslata. Odgovaramo u roku od 24 sata.</p>'; } catch (x) { prim(x.message, 1); b.disabled = false; b.innerHTML = tx; } }); }
 
 /* ---------- zaglavlje, meni, iskacuci prozori ---------- */
 function okvir() {
