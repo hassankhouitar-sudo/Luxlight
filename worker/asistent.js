@@ -57,11 +57,16 @@ O PRODAVNICI
 const KONTAKT = /(?:\+?381|\b0)[\s/-]*6\d(?:[\s/-]*\d){6,8}\b|[^\s@]+@[^\s@]+\.[a-z]{2,}/i;
 const stanje = async db => { const [a, b] = await db.batch([db.prepare(`SELECT vrednost v FROM podesavanja WHERE kljuc = 'asistent'`), db.prepare(`SELECT vrsta, COALESCE(SUM(broj), 0) n FROM statistika WHERE dan = ? AND vrsta IN ('ai_neuroni', 'ai_poruke') GROUP BY vrsta`).bind(dan())]); const s = Object.fromEntries(b.results.map(x => [x.vrsta, x.n])); return { ukljucen: a.results[0]?.v !== '0', neuroni: s.ai_neuroni || 0, poruke: s.ai_poruke || 0 }; };
 export { stanje as stanjeAsistenta };
+// noviji modeli (OpenAI oblik) primaju max_completion_tokens i iskljucenje "razmisljanja"; stariji max_tokens
+const NOVI = /gemma-4|glm-4|qwen3|gpt-oss/;
 async function pitaj(env, model, poruke) {
-  const o = { messages: poruke, max_tokens: 450, temperature: .35 }, r = env.AI_PROBA ? await fetch(env.AI_PROBA, { method: 'POST', body: JSON.stringify({ model, ...o }) }).then(async x => { if (!x.ok) throw new Error(await x.text()); return x.json(); }) : await env.AI.run(model, o);
-  const tekst = typeof r?.response === 'string' ? r.response : r?.choices?.[0]?.message?.content ?? r?.result?.response ?? '';
-  return { tekst: String(tekst).replace(/<think>[\s\S]*?<\/think>/g, '').trim(), u: r?.usage || {} };
+  const o = { messages: poruke, temperature: .35, ...(NOVI.test(model) ? { max_completion_tokens: 900, chat_template_kwargs: { enable_thinking: false } } : { max_tokens: 500 }) };
+  const r = env.AI_PROBA ? await fetch(env.AI_PROBA, { method: 'POST', body: JSON.stringify({ model, ...o }) }).then(async x => { if (!x.ok) throw new Error(await x.text()); return x.json(); }) : await env.AI.run(model, o);
+  const c = r?.choices?.[0], m = c?.message, deo = x => typeof x === 'string' ? x : Array.isArray(x) ? x.map(y => y?.text ?? '').join('') : '';
+  const tekst = deo(r?.response) || deo(m?.content) || deo(r?.result?.response) || deo(c?.text);
+  return { tekst: String(tekst).replace(/<think>[\s\S]*?<\/think>/g, '').replace(/^[\s\S]*<\/think>/, '').trim(), u: r?.usage || {}, dijag: { kljucevi: Object.keys(r || {}).slice(0, 12), kraj: c?.finish_reason, poruka: m ? Object.keys(m) : null, rl: deo(m?.reasoning_content || m?.reasoning).length, tip: typeof r?.response } };
 }
+const REZERVNI = '@cf/mistralai/mistral-small-3.1-24b-instruct';
 export async function asistent(req, env, ctx, d) {
   const db = await baza(env).catch(() => null), u = new URL(req.url); if (!db) return gr('Asistent trenutno ne radi.', 503);
   const id = String(d.s || ''), tekst = t(d.t, 600).trim(); if (!/^[0-9a-f]{32}$/.test(id)) return gr('Neispravan zahtev'); if (!tekst) return gr('Napišite pitanje.');
@@ -71,13 +76,16 @@ export async function asistent(req, env, ctx, d) {
   const iz = await izmene(db), skr = new Set(iz.s), strana = String(d.p || '').startsWith('/products/') ? decodeURIComponent(String(d.p).slice(10).split(/[?#]/)[0]) : '', korpa = (Array.isArray(d.k) ? d.k : []).map(x => String(x?.h || '')).filter(h => PO[h]).slice(0, 10);
   const preth = ist.filter(x => x.r === 'u').slice(-2).map(x => x.t).join(' '), nadjeni = trazi(tekst, preth, PO[strana] ? strana : '', korpa, skr), kontakt = KONTAKT.test(tekst) && !r?.kontakt;
   const sistem = `${UPUTSTVO}\n\n${PO[strana] ? `Kupac trenutno gleda: ${PO[strana].t} [[${strana}]].\n` : d.p ? `Kupac je na strani: ${t(d.p, 80)}.\n` : ''}${korpa.length ? `U korpi ima: ${korpa.map(h => PO[h].t).join(', ')}.\n` : ''}${kontakt ? 'Kupac je upravo ostavio kontakt. Zahvali se i reci da će ga neko iz LuxLight tima kontaktirati čim bude moguće. Ne traži ponovo kontakt.\n' : ''}\nPROIZVODI (samo ove smeš da preporučiš):\n\n${nadjeni.map(h => opis(h, iz)).join('\n\n')}`;
-  let odg; try { odg = await pitaj(env, model, [{ role: 'system', content: sistem }, ...ist.slice(-10).map(x => ({ role: x.r === 'u' ? 'user' : 'assistant', content: x.t })), { role: 'user', content: tekst }]); } catch (x) { console.error('ai', model, x.message); return gr(/4006|neuron|limit|quota/i.test(x.message) ? 'Asistent je za danas odgovorio na previše pitanja.' : 'Asistent trenutno ne može da odgovori.', 503, { ljudi: true, ...(admin ? { detalj: x.message } : {}) }); }
+  const PP = [{ role: 'system', content: sistem }, ...ist.slice(-10).map(x => ({ role: x.r === 'u' ? 'user' : 'assistant', content: x.t })), { role: 'user', content: tekst }], dij = [];
+  let odg, koristi = model; for (const mm of [model, ...(model !== REZERVNI ? [REZERVNI] : [])]) { try { odg = await pitaj(env, mm, PP); koristi = mm; if (odg.tekst) break; dij.push({ model: mm, ...odg.dijag }); } catch (x) { console.error('ai', mm, x.message); dij.push({ model: mm, greska: String(x.message).slice(0, 300) }); if (/4006|neuron|quota/i.test(x.message)) return gr('Asistent je za danas odgovorio na previše pitanja.', 429, { ljudi: true }); } }
+  if (!odg?.tekst) return gr('Asistent trenutno ne može da odgovori.', 503, { ljudi: true, dijag: dij });
   let o = odg.tekst.replace(/https?:\/\/[^\s)]*\/products\/([\w-]+)[^\s)]*/g, '[[$1]]').replace(/\(\s*\/products\/([\w-]+)\s*\)/g, '[[$1]]').replace(/\[\[\s*([\w-]+)\s*\]\]/g, (a, h) => PO[h] && !skr.has(h) ? `[[${h}]]` : '').slice(0, 2000).trim(); if (!o) return gr('Asistent trenutno ne može da odgovori.', 503, { ljudi: true });
+  const model2 = koristi;
   const hs = [...new Set([...o.matchAll(/\[\[([\w-]+)\]\]/g)].map(x => x[1]))].slice(0, 4), proizvodi = Object.fromEntries(hs.map(h => { const c = cene(h, iz); return [h, { t: PO[h].t, c: c.min, od: /^od |;/.test(c.tekst) }]; }));
-  const neu = Math.ceil(((odg.u.prompt_tokens || (sistem.length + tekst.length) / 3.2) * (MODELI[model]?.[0] || 30000) + (odg.u.completion_tokens || o.length / 3.2) * (MODELI[model]?.[1] || 80000)) / 1e6), S = (v, n) => db.prepare(`INSERT INTO statistika VALUES (?, ?, '', ?) ON CONFLICT (dan, vrsta, kljuc) DO UPDATE SET broj = broj + excluded.broj`).bind(dan(), v, n);
+  const neu = Math.ceil(((odg.u.prompt_tokens || (sistem.length + tekst.length) / 3.2) * (MODELI[koristi]?.[0] || 30000) + (odg.u.completion_tokens || o.length / 3.2) * (MODELI[koristi]?.[1] || 80000)) / 1e6), S = (v, n) => db.prepare(`INSERT INTO statistika VALUES (?, ?, '', ?) ON CONFLICT (dan, vrsta, kljuc) DO UPDATE SET broj = broj + excluded.broj`).bind(dan(), v, n);
   const Q = [S('ai_neuroni', neu), S('ai_poruke', 1)];
   if (!proba) { const nova = [...ist, { r: 'u', t: tekst, v: sada() }, { r: 'a', t: o, v: sada() }].slice(-60); Q.push(db.prepare(`INSERT INTO razgovori (id, vreme, izmenjeno, strana, poruke, broj, kontakt, procitan, mesto, uredjaj) VALUES (?1, ?2, ?2, ?3, ?4, ?5, ?6, 0, ?7, ?8) ON CONFLICT (id) DO UPDATE SET izmenjeno = ?2, strana = ?3, poruke = ?4, broj = ?5, kontakt = COALESCE(kontakt, ?6), procitan = CASE WHEN ?6 IS NOT NULL THEN 0 ELSE procitan END`).bind(id, sada(), t(d.p, 160), JSON.stringify(nova), broj, kontakt ? tekst.match(KONTAKT)[0] : null, req.cf?.city ? `${t(req.cf.city, 60)}|${t(req.cf.country, 2)}` : '', /mobi|android|iphone/i.test(req.headers.get('user-agent') || '') ? 'Telefon' : 'Računar')); }
   await db.batch(Q);
   if (kontakt && !proba) ctx.waitUntil(javi(env, db, u.origin, { naslov: 'Kupac iz razgovora ostavio kontakt', tekst: tekst.slice(0, 160), url: `/admin#razgovori/${id}` }).catch(x => console.error('push', x.message)));
-  return J({ odgovor: o, proizvodi, ...(admin ? { model, neuroni: neu, tokeni: odg.u, nadjeni } : {}) });
+  return J({ odgovor: o, proizvodi, ...(admin ? { model: model2, neuroni: neu, tokeni: odg.u, nadjeni } : {}) });
 }
