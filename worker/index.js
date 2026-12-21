@@ -7,7 +7,7 @@ import { admin, sesija } from './admin.js';
 import { asistent } from './asistent.js';
 import { nalog } from './nalog.js';
 import { javi } from './push.js';
-const REZERVNI = { LUXLIGHT10: 10 }, KOD_DOBRODOSLICE = 'Luxlight10'; // koristi se samo ako baza ne radi
+const REZERVNI = { LUXLIGHT10: 10, LUXLIGHT5: 5 }, KOD_DOBRODOSLICE = 'Luxlight5'; // koristi se samo ako baza ne radi
 const slug = h => h.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^\w-]+/g, '-').toLowerCase();
 const bazaIli = async env => { try { return await baza(env); } catch (x) { console.error('baza', x.message); return null; } };
 const nazivi = { komplet: 'Komplet', boja: 'Boja', tip_reflektora: 'Tip reflektora', snaga_reflektora: 'Snaga', sijalice: 'Sijalice' };
@@ -103,7 +103,7 @@ async function api(p, req, env, ctx) {
     const sl = posalji(env, { na: za, odgovor: em, naslov: `Poruka sa sajta: ${t(d.tema, 60) || 'bez teme'}`, html: poruka(`${red(d.poruka)}\n\n${t(d.ime, 80)} ${t(d.prezime, 80)}, ${em}`, { naslov: t(d.tema, 60) || 'Poruka sa sajta', sajt: u.origin }) });
     if (upis) ctx.waitUntil(sl.catch(x => console.error('kontakt', x.message))); else try { await sl; } catch { return gr(`Trenutno ne možemo da pošaljemo. Pozovite nas na ${CFG.telefon}.`, 503); } return J({ ok: true }); }
   let nova = true; if (db) try { nova = (await db.prepare('INSERT OR IGNORE INTO prijave VALUES (?, ?)').bind(em.toLowerCase(), sada()).run()).meta.changes > 0; } catch { } if (!nova) return J({ ok: true });
-  try { await posalji(env, { na: em, odgovor: za, naslov: 'Vaš kod za 10% popusta | LuxLight', html: dobrodoslica(KOD_DOBRODOSLICE, u.origin) }); return J({ ok: true }); }
+  try { await posalji(env, { na: em, odgovor: za, naslov: 'Vaš kod za 5% popusta | LuxLight', html: dobrodoslica(KOD_DOBRODOSLICE, u.origin) }); return J({ ok: true }); }
   catch (x) { console.error(p, x.message); if (db) await db.prepare('DELETE FROM prijave WHERE email = ?').bind(em.toLowerCase()).run().catch(() => { }); return gr(`Trenutno ne možemo da pošaljemo. Pozovite nas na ${CFG.telefon}.`, 503); }
 }
 const daj = (env, u, p) => env.ASSETS.fetch(new Request(new URL(p, u), { method: 'GET' }));
