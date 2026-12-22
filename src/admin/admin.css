@@ -151,3 +151,6 @@ html,body{background:#fff!important}#app,#obavest,#demo{display:none!important}#
 #po-danima .sub{margin:2px 0 12px}.pd-zb{display:flex;flex-wrap:wrap;gap:10px 32px;margin-bottom:14px}.pd-zb span{display:grid;font-size:13px;color:var(--t2)}.pd-zb b{font-size:22px;font-weight:600;color:var(--t);line-height:1.2;font-variant-numeric:tabular-nums}
 .tab.pd td.d b{font-weight:600;display:inline-block;min-width:3ch;font-variant-numeric:tabular-nums}.pd-b{display:inline-block;vertical-align:middle;width:110px;height:8px;margin-right:10px;border-radius:4px;background:var(--lin);overflow:hidden}.pd-b i{display:block;height:100%;border-radius:4px;background:var(--g1)}.pd-danas td{font-weight:600}
 .tab.pd td:first-child{white-space:nowrap}.tab.pd td.d{white-space:nowrap}@media (max-width:600px){.pd-b{display:none}.tab.pd th,.tab.pd td{padding-left:6px;padding-right:6px}}
+
+/* partneri */
+.kpi.pk4{grid-template-columns:repeat(4,1fr)}.kpi.pk4>div{grid-column:auto!important}@media (max-width:760px){.kpi.pk4{grid-template-columns:1fr 1fr}}
