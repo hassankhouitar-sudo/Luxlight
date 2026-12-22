@@ -219,7 +219,7 @@ function efekti() {
 export const partner = () => decodeURIComponent(document.cookie.match(/(?:^|; )luxlight_ref=([^;]*)/)?.[1] || '');
 // GoAffPro skripta (prati partnerske linkove i prodaje); ne ucitava se ako je posetilac odbio kolacice
 export const GOAFFPRO = 'kukheoqddz';
-if (LS.g('luxlight-kolacici', '') !== 'ne' && !location.pathname.startsWith('/admin')) { const ucitaj = () => { if (document.getElementById('goaffpro-loader')) return; const s = document.createElement('script'); s.id = 'goaffpro-loader'; s.async = true; s.src = 'https://api.goaffpro.com/loader.js?shop=' + GOAFFPRO; document.head.appendChild(s); }; document.getElementById('hvala') ? ucitaj() : addEventListener('load', () => setTimeout(ucitaj, 1500), { once: true }); }
+if (LS.g('luxlight-kolacici', '') !== 'ne' && !location.pathname.startsWith('/admin')) { const ucitaj = () => { if (document.getElementById('goaffpro-loader')) return; const s = document.createElement('script'); s.id = 'goaffpro-loader'; s.async = true; s.src = 'https://api.goaffpro.com/loader.js?shop=' + GOAFFPRO; document.head.appendChild(s); }; document.getElementById('hvala') ? ucitaj() : document.readyState === 'complete' ? setTimeout(ucitaj, 1500) : addEventListener('load', () => setTimeout(ucitaj, 1500), { once: true }); }
 
 mera('poseta');
 // "tu sam" na 25 sekundi, samo dok je strana otvorena ispred kupca i dok je nesto radio u poslednja 3 minuta: iz toga panel zna ko je sada na sajtu
