@@ -21,7 +21,7 @@ function stavke(ulaz, iz) {
 }
 async function porudzbina(d, env, ctx, osnova) {
   if (d.website) return gr('Porudžbina nije mogla da bude poslata.');
-  const k = { email: t(d.email), ime: t(d.ime, 80), prezime: t(d.prezime, 80), adresa: t(d.adresa), stan: t(d.stan, 100), grad: t(d.grad, 80), opstina: t(d.opstina, 80), posta: t(d.posta, 10), telefon: t(d.telefon, 30), partner: t(d.partner, 60) };
+  const k = { email: t(d.email), ime: t(d.ime, 80), prezime: t(d.prezime, 80), adresa: t(d.adresa), stan: t(d.stan, 100), grad: t(d.grad, 80), opstina: t(d.opstina, 80), posta: t(d.posta, 10), telefon: t(d.telefon, 30), partner: t(d.partner, 60), uredjaj: /^[\w-]{8,64}$/.test(String(d.uredjaj || '')) ? String(d.uredjaj) : '' };
   if (!mejl(k.email) || !k.ime || !k.prezime || !k.adresa || !k.grad || !/^\d{5}$/.test(k.posta)) return gr('Proverite podatke za dostavu.'); if (!tel(k.telefon)) return gr('Upišite telefon, kurir zove pre isporuke.');
   if (!['uplata', 'pouzece'].includes(d.placanje) || !['bex', 'licno'].includes(d.dostava)) return gr('Izaberite način dostave i plaćanja.');
   const db = await bazaIli(env); let iz = null; if (db) try { iz = await izmene(db); } catch { }
@@ -94,7 +94,7 @@ async function api(p, req, env, ctx) {
   if (p === '/api/porudzbina') return porudzbina(d, env, ctx, u.origin);
   if (p === '/api/potvrda') return potvrda(req, env, u, d, ctx);
   if (p === '/api/povrat') return povrat(env, u, d, ctx);
-  if (p === '/api/popust') { const k = t(d.kod, 40).toUpperCase(), db = await bazaIli(env); try { if (db) { const r = await proveriKod(db, k, Math.round(+d.zbir) || 0, mejl(t(d.email)) ? { email: t(d.email), telefon: t(d.telefon, 30) } : null); return r.greska ? gr(r.greska, 404) : J({ kod: k, tip: r.tip, vrednost: r.vrednost }); } } catch { } return Object.hasOwn(REZERVNI, k) ? J({ kod: k, tip: 'procenat', vrednost: REZERVNI[k] }) : gr('Ovaj kod za popust nije ispravan.', 404); }
+  if (p === '/api/popust') { const k = t(d.kod, 40).toUpperCase(), db = await bazaIli(env); try { if (db) { const r = await proveriKod(db, k, Math.round(+d.zbir) || 0, { email: mejl(t(d.email)) ? t(d.email) : '', telefon: t(d.telefon, 30), adresa: t(d.adresa), grad: t(d.grad, 80), uredjaj: /^[\w-]{8,64}$/.test(String(d.uredjaj || '')) ? String(d.uredjaj) : '' }); return r.greska ? gr(r.greska, 404) : J({ kod: k, tip: r.tip, vrednost: r.vrednost }); } } catch { } return Object.hasOwn(REZERVNI, k) ? J({ kod: k, tip: 'procenat', vrednost: REZERVNI[k] }) : gr('Ovaj kod za popust nije ispravan.', 404); }
   if (p === '/api/korpa') { const em = t(d.email), id = t(d.id, 40), db = await bazaIli(env); if (!db || !mejl(em) || !/^[\w-]{8,40}$/.test(id)) return J({ ok: true }); const { s, zbir } = stavke(d.stavke, await izmene(db)); if (s) await db.prepare('INSERT INTO napustene (id, vreme, ime, email, telefon, stavke, ukupno, osnova) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8) ON CONFLICT (id) DO UPDATE SET vreme = ?2, ime = ?3, email = ?4, telefon = ?5, stavke = ?6, ukupno = ?7, osnova = ?8, resena = 0, korak = CASE WHEN poslato < ?9 THEN 0 ELSE korak END').bind(id, sada(), t(d.ime, 160), em, t(d.telefon, 30), JSON.stringify(s), zbir, u.origin, new Date(Date.now() - 14 * 864e5).toISOString()).run(); return J({ ok: true }); }
   if (!['/api/kontakt', '/api/newsletter'].includes(p)) return gr('Ne postoji', 404);
   const em = t(d.email); if (!mejl(em)) return gr('Unesite ispravnu e-mail adresu.'); const db = await bazaIli(env), za = await zaRadnju(env, db); let upis = false;

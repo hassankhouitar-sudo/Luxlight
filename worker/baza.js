@@ -22,9 +22,10 @@ const SEMA = [
 ];
 // Dopune postojecih tabela. Svaka se izvrsi jednom, redom; broj u podesavanjima kaze dokle se stiglo.
 const DOPUNE = { 3: [`ALTER TABLE porudzbine ADD COLUMN kanal TEXT`, `ALTER TABLE napustene ADD COLUMN korak INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE napustene ADD COLUMN poslato TEXT`, `ALTER TABLE napustene ADD COLUMN osnova TEXT`, `CREATE INDEX IF NOT EXISTS i_nap_email ON napustene(lower(email))`, `INSERT OR IGNORE INTO kodovi (kod, tip, vrednost) VALUES ('KORPA10', 'procenat', 10)`],
+  7: [`ALTER TABLE porudzbine ADD COLUMN uredjaj TEXT`, `ALTER TABLE porudzbine ADD COLUMN adresa_kljuc TEXT`, `CREATE INDEX IF NOT EXISTS i_por_uredjaj ON porudzbine(uredjaj)`, `CREATE INDEX IF NOT EXISTS i_por_adresa ON porudzbine(adresa_kljuc)`],
   6: [`INSERT OR IGNORE INTO kodovi (kod, tip, vrednost, prva) VALUES ('LUXLIGHT5', 'procenat', 5, 1)`],
   5: [`CREATE TABLE IF NOT EXISTS razgovori (id TEXT PRIMARY KEY, vreme TEXT NOT NULL, izmenjeno TEXT NOT NULL, strana TEXT, poruke TEXT NOT NULL, broj INTEGER NOT NULL DEFAULT 0, kontakt TEXT, procitan INTEGER NOT NULL DEFAULT 0, mesto TEXT, uredjaj TEXT)`, `CREATE INDEX IF NOT EXISTS i_razg ON razgovori(izmenjeno)`],
-  4: [`CREATE TABLE IF NOT EXISTS prisutni (hes TEXT PRIMARY KEY, od INTEGER NOT NULL, vreme INTEGER NOT NULL, strana TEXT, mesto TEXT, uredjaj TEXT, izvor TEXT, korpa INTEGER NOT NULL DEFAULT 0) WITHOUT ROWID`] }, VERZIJA = 6;
+  4: [`CREATE TABLE IF NOT EXISTS prisutni (hes TEXT PRIMARY KEY, od INTEGER NOT NULL, vreme INTEGER NOT NULL, strana TEXT, mesto TEXT, uredjaj TEXT, izvor TEXT, korpa INTEGER NOT NULL DEFAULT 0) WITHOUT ROWID`] }, VERZIJA = 7;
 const verzija = db => db.prepare(`SELECT vrednost v FROM podesavanja WHERE kljuc = 'verzija'`).first().then(x => +x?.v || 0).catch(() => 0);
 async function napravi(db) {
   const v = await verzija(db); if (v >= VERZIJA) return; const S = [...SEMA]; for (let i = v + 1; i <= VERZIJA; i++) S.push(...(DOPUNE[i] || [])); S.push(`INSERT INTO podesavanja VALUES ('verzija', '${VERZIJA}') ON CONFLICT (kljuc) DO UPDATE SET vrednost = '${VERZIJA}'`);
@@ -45,6 +46,10 @@ export const mejl = s => /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/.test(s);
 export const din = n => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '.') + ' RSD';
 // 060 123 4567, +381 60..., 00381... -> 38160...
 export const tel = s => { let x = String(s ?? '').replace(/[^\d+]/g, ''); if (x.startsWith('+')) x = x.slice(1); else if (x.startsWith('00')) x = x.slice(2); else if (x.startsWith('0')) x = '381' + x.slice(1); return x.length >= 8 && x.length <= 15 ? x : ''; };
+// adresa za poredjenje: mala slova, bez kvacica, razmaka i znakova (Bulevar Nemanjića, 12 = bulevar nemanjica 12)
+const bezZnakova = s => String(s || '').toLowerCase().replace(/đ/g, 'dj').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+export const adresaKljuc = (adresa, grad) => { const a = bezZnakova(adresa), g = bezZnakova(grad); return a.length >= 4 && g ? `${a}|${g}` : ''; };
+const staraAdresa = (adresa, grad) => { const a = String(adresa || '').toLowerCase().replace(/[ .,]/g, ''), g = String(grad || '').toLowerCase().replace(/ /g, ''); return a.length >= 4 && g ? `${a}|${g}` : ''; };
 export const kljucKupca = (email, telefon) => tel(telefon) || String(email || '').toLowerCase();
 export const nasumicno = (n = 16) => [...crypto.getRandomValues(new Uint8Array(n))].map(x => x.toString(16).padStart(2, '0')).join('');
 export const J = (d, s = 200, h = {}) => new Response(JSON.stringify(d), { status: s, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...h } });
@@ -55,9 +60,9 @@ export const podesavanje = async (db, k, d = '') => (await db.prepare('SELECT vr
 
 // Upis porudzbine: redni broj krece od 1001. Vraca broj.
 export async function upisi(db, p, pocetak = 1001) {
-  const r = await db.prepare(`INSERT INTO porudzbine (id, vreme, dan, status, placeno, izvor, kljuc, email, telefon, ime, prezime, adresa, stan, grad, opstina, posta, dostava, placanje, stavke, medjuzbir, popust, kod, ukupno, partner, napomena, kanal, token)
-    SELECT COALESCE(MAX(id) + 1, ?), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? FROM porudzbine RETURNING id`)
-    .bind(pocetak, sada(), dan(), p.status || 'nova', p.placeno ? 1 : 0, p.izvor || 'sajt', kljucKupca(p.email, p.telefon), p.email || '', p.telefon || '', p.ime || '', p.prezime || '', p.adresa || '', p.stan || '', p.grad || '', p.opstina || '', p.posta || '', p.dostava || 'bex', p.placanje || 'pouzece', JSON.stringify(p.stavke), p.medjuzbir, p.popust || 0, p.kod || '', p.ukupno, p.partner || '', p.napomena || '', p.kanal || '', p.token).first();
+  const r = await db.prepare(`INSERT INTO porudzbine (id, vreme, dan, status, placeno, izvor, kljuc, email, telefon, ime, prezime, adresa, stan, grad, opstina, posta, dostava, placanje, stavke, medjuzbir, popust, kod, ukupno, partner, napomena, kanal, token, uredjaj, adresa_kljuc)
+    SELECT COALESCE(MAX(id) + 1, ?), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? FROM porudzbine RETURNING id`)
+    .bind(pocetak, sada(), dan(), p.status || 'nova', p.placeno ? 1 : 0, p.izvor || 'sajt', kljucKupca(p.email, p.telefon), p.email || '', p.telefon || '', p.ime || '', p.prezime || '', p.adresa || '', p.stan || '', p.grad || '', p.opstina || '', p.posta || '', p.dostava || 'bex', p.placanje || 'pouzece', JSON.stringify(p.stavke), p.medjuzbir, p.popust || 0, p.kod || '', p.ukupno, p.partner || '', p.napomena || '', p.kanal || '', p.token, p.uredjaj || null, adresaKljuc(p.adresa, p.grad) || null).first();
   return r.id;
 }
 // Cene i dostupnost koje su promenjene u panelu
@@ -73,6 +78,8 @@ export async function proveriKod(db, kod, zbir, kupac) {
   if (k.do && k.do < dan()) return { greska: 'Ovaj kod za popust je istekao.' };
   if (k.najvise && k.iskoriscen >= k.najvise) return { greska: 'Ovaj kod za popust više nije dostupan.' };
   if (k.minimum && zbir < k.minimum) return { greska: `Ovaj kod važi za porudžbine od ${din(k.minimum)}.` };
-  if (k.prva && kupac) { const p = await db.prepare(`SELECT 1 FROM porudzbine WHERE (lower(email) = ?1 OR kljuc = ?2) AND status != 'otkazana' LIMIT 1`).bind(kupac.email.toLowerCase(), kljucKupca(kupac.email, kupac.telefon)).first(); if (p) return { greska: 'Ovaj kod važi samo za prvu kupovinu.' }; }
+  // kod za prvu kupovinu: ne vazi ako je ranije bila porudzbina sa istog e-maila, telefona, adrese ili uredjaja (otkazane se ne racunaju)
+  if (k.prva && kupac) { const ad = adresaKljuc(kupac.adresa, kupac.grad), tl = tel(kupac.telefon), em = String(kupac.email || '').toLowerCase(), ur = String(kupac.uredjaj || '');
+    if (em || tl || ad || ur) { const p = await db.prepare(`SELECT 1 FROM porudzbine WHERE status != 'otkazana' AND ((?1 != '' AND lower(email) = ?1) OR (?2 != '' AND kljuc = ?2) OR (?3 != '' AND uredjaj = ?3) OR (?4 != '' AND adresa_kljuc = ?4) OR (?5 != '' AND adresa_kljuc IS NULL AND lower(replace(replace(replace(adresa, ' ', ''), '.', ''), ',', '')) || '|' || lower(replace(grad, ' ', '')) = ?5)) LIMIT 1`).bind(em, tl || '', ur, ad, staraAdresa(kupac.adresa, kupac.grad)).first(); if (p) return { greska: 'Ovaj kod važi samo za prvu kupovinu.' }; } }
   return { kod, tip: k.tip, vrednost: k.vrednost, popust: Math.min(zbir, k.tip === 'procenat' ? Math.round(zbir * k.vrednost / 100) : k.vrednost) };
 }
