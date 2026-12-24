@@ -154,3 +154,8 @@ html,body{background:#fff!important}#app,#obavest,#demo{display:none!important}#
 
 /* partneri */
 .kpi.pk4{grid-template-columns:repeat(4,1fr)}.kpi.pk4>div{grid-column:auto!important}@media (max-width:760px){.kpi.pk4{grid-template-columns:1fr 1fr}}
+
+/* newsletter */
+.nl-tr{display:flex;align-items:center;gap:8px;margin-left:auto;padding:0 10px;height:36px;border:1px solid var(--lin);border-radius:8px;min-width:220px}.nl-tr .ic{width:16px;height:16px;color:var(--t2)}.nl-tr input{border:0;outline:0;background:none;color:inherit;font:inherit;width:100%}#newsletter header,.kar header:has(.nl-tr){display:flex;align-items:center;gap:12px;flex-wrap:wrap}.tab.nl td:first-child b{font-weight:500;overflow-wrap:anywhere}.b.mali{height:30px;width:30px;padding:0;justify-content:center}
+@media (max-width:600px){.nl-tr{min-width:0;width:100%}.tab.nl th:nth-child(4),.tab.nl td:nth-child(4){display:none}}
+.nl-o{max-height:none!important}

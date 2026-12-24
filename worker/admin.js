@@ -131,6 +131,11 @@ export async function admin(p, req, env, ctx) {
     if (m === 'GET') { if (!x.procitan) await q('UPDATE razgovori SET procitan = 1 WHERE id = ?', x.id).run(); return J({ ...x, poruke: JSON.parse(x.poruke) }); }
     if (m === 'DELETE') { await q('DELETE FROM razgovori WHERE id = ?', x.id).run(); return J({ ok: true }); }
   }
+  // newsletter: svi prijavljeni mailovi, da li su kupili i koji kod su koristili
+  if (sta === 'newsletter') {
+    if (m === 'GET') return J({ prijave: (await q(`SELECT p.email, p.vreme, COUNT(o.id) porudzbine, COALESCE(SUM(o.ukupno), 0) potroseno, GROUP_CONCAT(DISTINCT NULLIF(o.kod, '')) kodovi FROM prijave p LEFT JOIN porudzbine o ON lower(o.email) = p.email AND o.status != 'otkazana' GROUP BY p.email ORDER BY p.vreme DESC LIMIT 10000`).all()).results });
+    if (m === 'DELETE' && deo[0]) { await q('DELETE FROM prijave WHERE email = ?', decodeURIComponent(deo[0]).toLowerCase()).run(); return J({ ok: true }); }
+  }
   if (sta === 'poruke') {
     if (m === 'GET') return J({ poruke: (await q('SELECT * FROM poruke ORDER BY resena, id DESC LIMIT 300').all()).results, prijave: (await q('SELECT * FROM prijave ORDER BY vreme DESC LIMIT 5000').all()).results });
     const x = await q('SELECT * FROM poruke WHERE id = ?', parseInt(deo[0]) || 0).first(); if (!x) return gr('Ne postoji', 404);
