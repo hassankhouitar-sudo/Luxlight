@@ -133,7 +133,14 @@ export async function admin(p, req, env, ctx) {
   }
   // newsletter: svi prijavljeni mailovi, da li su kupili i koji kod su koristili
   if (sta === 'newsletter') {
-    if (m === 'GET') return J({ prijave: (await q(`SELECT p.email, p.vreme, COUNT(o.id) porudzbine, COALESCE(SUM(o.ukupno), 0) potroseno, GROUP_CONCAT(DISTINCT NULLIF(o.kod, '')) kodovi FROM prijave p LEFT JOIN porudzbine o ON lower(o.email) = p.email AND o.status != 'otkazana' GROUP BY p.email ORDER BY p.vreme DESC LIMIT 10000`).all()).results });
+    // svi mailovi sa sajta: newsletter (n), porudzbine (p), nedovrsene korpe (k), nalozi (a), poruke (m), AI razgovor (r)
+    if (m === 'GET') { // D1 dozvoljava najvise 5 UNION delova, zato posebni upiti pa spajanje ovde
+      const R = (await db.batch([q(`SELECT lower(email) e, vreme v, NULL ime FROM prijave`), q(`SELECT lower(email) e, vreme v, trim(COALESCE(ime, '') || ' ' || COALESCE(prezime, '')) ime FROM porudzbine WHERE email LIKE '%@%'`), q(`SELECT lower(email) e, vreme v, ime FROM napustene WHERE email LIKE '%@%'`), q(`SELECT lower(email) e, vreme v, trim(COALESCE(ime, '') || ' ' || COALESCE(prezime, '')) ime FROM nalozi`), q(`SELECT lower(email) e, vreme v, ime FROM poruke WHERE email LIKE '%@%'`), q(`SELECT lower(trim(kontakt)) e, vreme v, NULL ime FROM razgovori WHERE kontakt LIKE '%@%'`),
+        q(`SELECT lower(email) e, SUM(status != 'otkazana') porudzbine, SUM(CASE WHEN status != 'otkazana' THEN ukupno ELSE 0 END) potroseno, GROUP_CONCAT(DISTINCT NULLIF(kod, '')) kodovi FROM porudzbine WHERE email LIKE '%@%' GROUP BY lower(email)`), q(`SELECT email e FROM odjave`)])).map(x => x.results);
+      const M = new Map(), O = new Map(R[6].map(x => [x.e, x])), D = new Set(R[7].map(x => x.e));
+      ['n', 'p', 'k', 'a', 'm', 'r'].forEach((izv, n) => { for (const x of R[n]) { if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x.e || '')) continue; const s = M.get(x.e) || { email: x.e, vreme: x.v, poslednje: x.v, iz: new Set(), ime: '' }; if (x.v < s.vreme) s.vreme = x.v; if (x.v > s.poslednje) s.poslednje = x.v; s.iz.add(izv); if (x.ime && !s.ime) s.ime = x.ime; M.set(x.e, s); } });
+      const svi = [...M.values()].map(s => { const o = O.get(s.email) || {}; return { email: s.email, vreme: s.vreme, poslednje: s.poslednje, izvori: [...s.iz].join(','), ime: s.ime, porudzbine: o.porudzbine || 0, potroseno: o.potroseno || 0, kodovi: o.kodovi || null, odjavljen: D.has(s.email) ? 1 : 0 }; }).sort((a, b) => b.vreme.localeCompare(a.vreme)).slice(0, 20000);
+      return J({ prijave: svi }); }
     if (m === 'DELETE' && deo[0]) { await q('DELETE FROM prijave WHERE email = ?', decodeURIComponent(deo[0]).toLowerCase()).run(); return J({ ok: true }); }
   }
   if (sta === 'poruke') {
