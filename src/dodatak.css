@@ -154,3 +154,11 @@ html.as-otvoren #as-dugme{opacity:0;pointer-events:none;transform:translateY(.75
 .dn-v1{margin:0;font-size:.72rem;letter-spacing:.42em;text-transform:uppercase;color:hsl(40 12% 72%)}.dn-v2{margin:.35rem 0 .2rem;font-family:"Playfair Display",Georgia,serif;font-size:clamp(3rem,6vw,4.4rem);line-height:1;font-weight:600;color:hsl(var(--gold));text-shadow:0 0 40px hsl(var(--gold)/.35)}.dn-v3{margin:0;font-size:.9rem;color:#E9E3D6}
 .dn-crt{display:block;height:1px;margin:1.4rem .4rem 1.1rem;background:linear-gradient(90deg,transparent,hsl(var(--gold)/.5),transparent)}.dn-v4{margin:0;font-size:.8rem;color:hsl(40 15% 86%)}.dn-v5{margin:.25rem 0 0;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:hsl(40 10% 62%)}.dn-v5 span{color:hsl(var(--gold));margin:0 .25rem}
 @media (max-width:900px){.dn-kart{grid-template-columns:1fr;padding:2rem 1.4rem;gap:1.5rem}.dn-vau{order:-1;padding:.5rem 0 0}.dn-kup{transform:rotate(-2deg);width:min(100%,17.5rem);padding:1.6rem 1.3rem 1.4rem}.dn-v2{font-size:3.1rem}.dn-crt{margin:1rem .3rem .8rem}.dn-dug a{width:100%;justify-content:center;text-align:center}}
+
+/* fiksna pozadina: siluete rasvete, stoje dok se strana skroluje */
+.lx-poz{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;color:hsl(var(--gold));opacity:.12}
+.lx-poz svg{position:absolute;height:auto}
+.lx-poz-d{right:1vw;top:0;width:clamp(120px,13vw,215px)}
+.lx-poz-l{left:.5vw;bottom:0;width:clamp(120px,14vw,230px)}
+@media (max-width:767px){.lx-poz{opacity:.09}.lx-poz-d{width:120px;right:-14px}.lx-poz-l{width:120px;left:-24px}}
+@media print{.lx-poz{display:none}}
