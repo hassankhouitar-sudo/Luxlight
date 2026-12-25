@@ -81,8 +81,8 @@ function crtac(cv) {
   [['aPos', 3, 0], ['aNrm', 3, 12], ['aMat', 1, 24]].forEach(([n, k, o]) => { const l = d.getAttribLocation(p, n); d.enableVertexAttribArray(l); d.vertexAttribPointer(l, k, d.FLOAT, false, 28, o); });
   const U = n => d.getUniformLocation(p, n), mvp = U('uMVP'), rot = U('uRot'), li = U('uLight'); d.enable(d.DEPTH_TEST); d.clearColor(0, 0, 0, 0);
   const { left: L, right: R, top: T, bottom: B } = G, X = 2 / (R - L), Y = 2 / (T - B), tx = -(R + L) / (R - L), ty = -(T + B) / (T - B); let z = [0.3, 0, 0];
-  const crtaj = (e, t, s = 0) => { z = [e, t, s]; const i = 1 - Math.min(1, Math.max(0, e)), r = .28 * i, a = -.6 + 3.6 * i + s;
-    const o = uz(rx(.24 - .58 * e), uz([Math.cos(r), -Math.sin(r), 0, Math.sin(r), Math.cos(r), 0, 0, 0, 1], uz(rx(-(.95 * i)), [Math.cos(a), 0, Math.sin(a), 0, 1, 0, -Math.sin(a), 0, Math.cos(a)])));
+  const crtaj = (e, t, s = 0) => { z = [e, t, s]; const i = 1 - Math.min(1, Math.max(0, e)), r = .05 * i, a = -.6 + .55 * i + s;
+    const o = uz(rx(.24 - .58 * e), uz([Math.cos(r), -Math.sin(r), 0, Math.sin(r), Math.cos(r), 0, 0, 0, 1], uz(rx(-(.22 * i)), [Math.cos(a), 0, Math.sin(a), 0, 1, 0, -Math.sin(a), 0, Math.cos(a)])));
     d.viewport(0, 0, cv.width, cv.height); d.clear(d.COLOR_BUFFER_BIT | d.DEPTH_BUFFER_BIT);
     d.uniformMatrix4fv(mvp, false, new Float32Array([X * o[0], Y * o[3], -.0025 * o[6], 0, X * o[1], Y * o[4], -.0025 * o[7], 0, X * o[2], Y * o[5], -.0025 * o[8], 0, tx, ty, 0, 1]));
     d.uniformMatrix3fv(rot, false, new Float32Array([o[0], o[3], o[6], o[1], o[4], o[7], o[2], o[5], o[8]])); d.uniform1f(li, Math.min(1, Math.max(0, t))); d.drawArrays(d.TRIANGLES, 0, br); };
@@ -90,9 +90,9 @@ function crtac(cv) {
   new ResizeObserver(vel).observe(cv); vel(); return crtaj;
 }
 const R1 = e => Math.min(1, Math.max(0, e)), BT = (e, a, b) => R1((e - a) / (b - a)), gl = e => e * e * (3 - 2 * e), S3 = e => 1 - Math.pow(1 - e, 3);
-const DY = 150, ISPOD = 14; // pocetna udaljenost od sine i polozaj u kom ga magnet povuce (u jedinicama crteza)
-// svetlo se pali kao prava LED lampa: blic, kratak pad, pa puno
-const paljenje = t => t < 120 ? 0 : t < 190 ? .75 * BT(t, 120, 190) : t < 290 ? .75 - .6 * BT(t, 190, 290) : t < 350 ? .15 + .6 * BT(t, 290, 350) : t < 420 ? .75 - .3 * BT(t, 350, 420) : .45 + .55 * S3(BT(t, 420, 900));
+const DY = 150, ISPOD = 5; // pocetna udaljenost od sine i polozaj u kom ga magnet povuce (u jedinicama crteza)
+// svetlo se pali glatko i mirno (bez treperenja)
+const paljenje = t => t < 90 ? 0 : S3(BT(t, 90, 950));
 // Snop: mekan, racunat po pikselu (bez filtera, radi isto u svim pregledacima)
 function snop(cv, w, h, r0, rd, yd) {
   const q = w * h > 5e5 ? 3 : 2, W = cv.width = Math.max(1, Math.round(w / q)), H = cv.height = Math.max(1, Math.round(h / q)), c = cv.getContext('2d'), im = c.createImageData(W, H), d = im.data, X0 = W / 2, k = (rd - r0) / yd;
@@ -107,7 +107,7 @@ export function heroj(sek, el) {
   // e: put do sine 0..1, t: ms od kontakta (-1 = nije zakacen)
   const crtaj = (e, t) => {
     const p = e < 1 ? gl(BT(e, 0, .86)) : 1, dy = e < 1 ? ISPOD + (DY - ISPOD) * (1 - p) - ISPOD * gl(BT(e, .86, 1)) : 0, l = t < 0 ? 0 : paljenje(t), uz = t < 0 ? 0 : Math.max(0, 1 - t / 260);
-    st('--dy', dy.toFixed(2)); st('--l', l.toFixed(3)); st('--k', (t < 0 ? 0 : t < 60 ? t / 60 : Math.max(0, 1 - (t - 60) / 420)).toFixed(3)); st('--trz', (uz * 3 * Math.sin(t / 22)).toFixed(2)); st('--s', (nap ? 1 - BT(e, 0, .25) : 0).toFixed(3)); el.dataset.ready = t >= 330 ? '1' : '0'; cr?.(p, l, 0);
+    st('--dy', dy.toFixed(2)); st('--l', l.toFixed(3)); st('--k', (t < 0 ? 0 : t < 140 ? .3 * t / 140 : .3 * Math.max(0, 1 - (t - 140) / 600)).toFixed(3)); st('--trz', '0'); st('--s', (nap ? 1 - BT(e, 0, .25) : 0).toFixed(3)); el.dataset.ready = t >= 380 ? '1' : '0'; cr?.(p, l, 0);
   };
   const mesto = () => { const g = sek.getBoundingClientRect().top, z = zag ? Math.max(0, zag.getBoundingClientRect().bottom) : 0, v = Math.max(0, g); st('--gap', Math.round(v) + 'px'); st('--py', (Math.max(0, z - v) + r - 210 * k).toFixed(1)); st('--sy', (Math.max(0, z - v) - (zag ? zag.offsetHeight : 0)).toFixed(1)); };
   const mere = () => {
@@ -117,7 +117,7 @@ export function heroj(sek, el) {
   };
   mere(); el.dataset.js = '1'; if (document.fonts?.ready) document.fonts.ready.then(mere);
   if (mirno) { crtaj(1, 2000); addEventListener('scroll', mesto, { passive: true }); addEventListener('resize', mere); return; }
-  const BR = { prilaz: .86 / 1350, skok: .14 / 150, pad: .86 / 900, otkaci: .14 / 130 }; // brzine po milisekundi
+  const BR = { prilaz: .86 / 1250, skok: .14 / 240, pad: .86 / 900, otkaci: .14 / 160 }; // brzine po milisekundi
   let smer = 1, e = 0, t = -1, ek = scrollY, raf = 0, pre = 0; if (scrollY > .5 * innerHeight) { e = 1; t = 2000; }
   const korak = n => { raf = 0; const d = pre ? Math.min(40, n - pre) : 16; pre = n;
     if (smer > 0) { if (e < 1) e = Math.min(1, e + d * (e < .86 ? BR.prilaz : BR.skok)); else t = t < 0 ? 0 : Math.min(2000, t + d); }
