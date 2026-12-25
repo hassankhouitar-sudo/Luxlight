@@ -155,13 +155,10 @@ html.as-otvoren #as-dugme{opacity:0;pointer-events:none;transform:translateY(.75
 .dn-crt{display:block;height:1px;margin:1.4rem .4rem 1.1rem;background:linear-gradient(90deg,transparent,hsl(var(--gold)/.5),transparent)}.dn-v4{margin:0;font-size:.8rem;color:hsl(40 15% 86%)}.dn-v5{margin:.25rem 0 0;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:hsl(40 10% 62%)}.dn-v5 span{color:hsl(var(--gold));margin:0 .25rem}
 @media (max-width:900px){.dn-kart{grid-template-columns:1fr;padding:2rem 1.4rem;gap:1.5rem}.dn-vau{order:-1;padding:.5rem 0 0}.dn-kup{transform:rotate(-2deg);width:min(100%,17.5rem);padding:1.6rem 1.3rem 1.4rem}.dn-v2{font-size:3.1rem}.dn-crt{margin:1rem .3rem .8rem}.dn-dug a{width:100%;justify-content:center;text-align:center}}
 
-/* fiksna pozadina: siluete rasvete, stoje dok se strana skroluje (vide se i na pocetnoj iza animacije) */
-.lx-poz{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;color:hsl(var(--gold));opacity:.22}
-.lx-poz svg{position:absolute;height:auto}
-.lx-poz-d{right:0;top:56px;width:clamp(170px,19vw,300px)}
-.lx-poz-l{left:.5vw;bottom:0;width:clamp(130px,15vw,250px)}
-.lx-poz-z{left:1vw;top:30vh;width:clamp(44px,3.8vw,70px)}
-.lx-poz-t{right:1.5vw;bottom:0;width:clamp(80px,7.5vw,135px)}
-@media (max-width:1100px){.lx-poz-z,.lx-poz-t{display:none}}
-@media (max-width:767px){.lx-poz{opacity:.2}.lx-poz-d{width:165px;right:-8px;top:62px}.lx-poz-l{width:130px;left:-26px}.lx-poz-z{display:block;width:38px;left:2px;top:36vh}}
+/* fiksna pozadina: zid osvetljen ugradnim svetiljkama (meki snopovi svetla uz ivice), stoji dok se strana skroluje */
+.lx-poz{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;color:hsl(40 78% 74%);opacity:.26}
+.lx-ww{position:absolute;top:0;width:clamp(150px,14vw,220px);height:88vh}
+.lx-ww-l{left:calc(3vw - clamp(150px,14vw,220px)/2)}
+.lx-ww-r{right:calc(3vw - clamp(150px,14vw,220px)/2)}
+@media (max-width:767px){.lx-poz{opacity:.22}.lx-ww{width:120px;height:72vh}.lx-ww-l{left:-62px}.lx-ww-r{right:-62px}}
 @media print{.lx-poz{display:none}}
