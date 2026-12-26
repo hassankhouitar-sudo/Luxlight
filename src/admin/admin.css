@@ -162,3 +162,6 @@ html,body{background:#fff!important}#app,#obavest,#demo{display:none!important}#
 
 .tab.nl td small{display:block;color:var(--t2);font-size:12px;margin-top:2px}.tab.nl td small.nl-odj{color:#c2410c}.nl-izv{display:flex;flex-wrap:wrap;gap:4px}.nl-izv em{font-style:normal;font-size:11.5px;font-weight:500;padding:2px 8px;border-radius:999px;background:var(--lin);color:var(--t);white-space:nowrap}.nl-izv em.nl-n{background:color-mix(in srgb,var(--g1) 18%,transparent)}.nl-izv em.nl-p{background:color-mix(in srgb,#16a34a 16%,transparent)}.nl-f{margin:4px 0 12px}
 @media (max-width:600px){.tab.nl th:nth-child(3),.tab.nl td:nth-child(3){display:none}}
+
+/* cist profit u porudzbini */
+.prof{display:flex;align-items:center;gap:10px;margin-top:10px;max-width:300px}.prof input{flex:1;min-width:0;min-height:42px;padding:9px 12px;border:1px solid var(--rub);border-radius:var(--r);background:var(--kar);font-weight:600;font-variant-numeric:tabular-nums}.prof span{color:var(--t2);font-size:14px}.prof-m{margin-top:8px}

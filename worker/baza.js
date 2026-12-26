@@ -23,9 +23,10 @@ const SEMA = [
 // Dopune postojecih tabela. Svaka se izvrsi jednom, redom; broj u podesavanjima kaze dokle se stiglo.
 const DOPUNE = { 3: [`ALTER TABLE porudzbine ADD COLUMN kanal TEXT`, `ALTER TABLE napustene ADD COLUMN korak INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE napustene ADD COLUMN poslato TEXT`, `ALTER TABLE napustene ADD COLUMN osnova TEXT`, `CREATE INDEX IF NOT EXISTS i_nap_email ON napustene(lower(email))`, `INSERT OR IGNORE INTO kodovi (kod, tip, vrednost) VALUES ('KORPA10', 'procenat', 10)`],
   7: [`ALTER TABLE porudzbine ADD COLUMN uredjaj TEXT`, `ALTER TABLE porudzbine ADD COLUMN adresa_kljuc TEXT`, `CREATE INDEX IF NOT EXISTS i_por_uredjaj ON porudzbine(uredjaj)`, `CREATE INDEX IF NOT EXISTS i_por_adresa ON porudzbine(adresa_kljuc)`],
+  8: [`ALTER TABLE porudzbine ADD COLUMN profit INTEGER`],
   6: [`INSERT OR IGNORE INTO kodovi (kod, tip, vrednost, prva) VALUES ('LUXLIGHT5', 'procenat', 5, 1)`],
   5: [`CREATE TABLE IF NOT EXISTS razgovori (id TEXT PRIMARY KEY, vreme TEXT NOT NULL, izmenjeno TEXT NOT NULL, strana TEXT, poruke TEXT NOT NULL, broj INTEGER NOT NULL DEFAULT 0, kontakt TEXT, procitan INTEGER NOT NULL DEFAULT 0, mesto TEXT, uredjaj TEXT)`, `CREATE INDEX IF NOT EXISTS i_razg ON razgovori(izmenjeno)`],
-  4: [`CREATE TABLE IF NOT EXISTS prisutni (hes TEXT PRIMARY KEY, od INTEGER NOT NULL, vreme INTEGER NOT NULL, strana TEXT, mesto TEXT, uredjaj TEXT, izvor TEXT, korpa INTEGER NOT NULL DEFAULT 0) WITHOUT ROWID`] }, VERZIJA = 7;
+  4: [`CREATE TABLE IF NOT EXISTS prisutni (hes TEXT PRIMARY KEY, od INTEGER NOT NULL, vreme INTEGER NOT NULL, strana TEXT, mesto TEXT, uredjaj TEXT, izvor TEXT, korpa INTEGER NOT NULL DEFAULT 0) WITHOUT ROWID`] }, VERZIJA = 8;
 const verzija = db => db.prepare(`SELECT vrednost v FROM podesavanja WHERE kljuc = 'verzija'`).first().then(x => +x?.v || 0).catch(() => 0);
 async function napravi(db) {
   const v = await verzija(db); if (v >= VERZIJA) return; const S = [...SEMA]; for (let i = v + 1; i <= VERZIJA; i++) S.push(...(DOPUNE[i] || [])); S.push(`INSERT INTO podesavanja VALUES ('verzija', '${VERZIJA}') ON CONFLICT (kljuc) DO UPDATE SET vrednost = '${VERZIJA}'`);
