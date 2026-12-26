@@ -24,9 +24,11 @@ const SEMA = [
 const DOPUNE = { 3: [`ALTER TABLE porudzbine ADD COLUMN kanal TEXT`, `ALTER TABLE napustene ADD COLUMN korak INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE napustene ADD COLUMN poslato TEXT`, `ALTER TABLE napustene ADD COLUMN osnova TEXT`, `CREATE INDEX IF NOT EXISTS i_nap_email ON napustene(lower(email))`, `INSERT OR IGNORE INTO kodovi (kod, tip, vrednost) VALUES ('KORPA10', 'procenat', 10)`],
   7: [`ALTER TABLE porudzbine ADD COLUMN uredjaj TEXT`, `ALTER TABLE porudzbine ADD COLUMN adresa_kljuc TEXT`, `CREATE INDEX IF NOT EXISTS i_por_uredjaj ON porudzbine(uredjaj)`, `CREATE INDEX IF NOT EXISTS i_por_adresa ON porudzbine(adresa_kljuc)`],
   8: [`ALTER TABLE porudzbine ADD COLUMN profit INTEGER`],
+  // 26.12.2026: sve cene +20% (osnovne cene u products.json su vec podignute); i cene rucno menjane u panelu idu +20%
+  9: [`UPDATE izmene SET podaci = json_set(podaci, '$.c', CAST(ROUND(json_extract(podaci, '$.c') * 1.2) AS INTEGER), '$.s', CASE WHEN json_extract(podaci, '$.s') > 0 THEN CAST(ROUND(json_extract(podaci, '$.s') * 1.2) AS INTEGER) ELSE 0 END) WHERE kljuc LIKE 'v:%' AND json_extract(podaci, '$.c') > 0`],
   6: [`INSERT OR IGNORE INTO kodovi (kod, tip, vrednost, prva) VALUES ('LUXLIGHT5', 'procenat', 5, 1)`],
   5: [`CREATE TABLE IF NOT EXISTS razgovori (id TEXT PRIMARY KEY, vreme TEXT NOT NULL, izmenjeno TEXT NOT NULL, strana TEXT, poruke TEXT NOT NULL, broj INTEGER NOT NULL DEFAULT 0, kontakt TEXT, procitan INTEGER NOT NULL DEFAULT 0, mesto TEXT, uredjaj TEXT)`, `CREATE INDEX IF NOT EXISTS i_razg ON razgovori(izmenjeno)`],
-  4: [`CREATE TABLE IF NOT EXISTS prisutni (hes TEXT PRIMARY KEY, od INTEGER NOT NULL, vreme INTEGER NOT NULL, strana TEXT, mesto TEXT, uredjaj TEXT, izvor TEXT, korpa INTEGER NOT NULL DEFAULT 0) WITHOUT ROWID`] }, VERZIJA = 8;
+  4: [`CREATE TABLE IF NOT EXISTS prisutni (hes TEXT PRIMARY KEY, od INTEGER NOT NULL, vreme INTEGER NOT NULL, strana TEXT, mesto TEXT, uredjaj TEXT, izvor TEXT, korpa INTEGER NOT NULL DEFAULT 0) WITHOUT ROWID`] }, VERZIJA = 9;
 const verzija = db => db.prepare(`SELECT vrednost v FROM podesavanja WHERE kljuc = 'verzija'`).first().then(x => +x?.v || 0).catch(() => 0);
 async function napravi(db) {
   const v = await verzija(db); if (v >= VERZIJA) return; const S = [...SEMA]; for (let i = v + 1; i <= VERZIJA; i++) S.push(...(DOPUNE[i] || [])); S.push(`INSERT INTO podesavanja VALUES ('verzija', '${VERZIJA}') ON CONFLICT (kljuc) DO UPDATE SET vrednost = '${VERZIJA}'`);
