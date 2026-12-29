@@ -30,9 +30,11 @@ const DOPUNE = { 3: [`ALTER TABLE porudzbine ADD COLUMN kanal TEXT`, `ALTER TABL
   10: [`UPDATE kodovi SET minimum = 5000 WHERE minimum < 5000`],
   // 29.12.2026: sve cene -10% (osnovne cene u products.json su vec spustene); i cene rucno menjane u panelu idu -10%
   11: [`UPDATE izmene SET podaci = json_set(podaci, '$.c', CAST((json_extract(podaci, '$.c') * 9 + 5) / 10 AS INTEGER), '$.s', CASE WHEN json_extract(podaci, '$.s') > 0 THEN CAST((json_extract(podaci, '$.s') * 9 + 5) / 10 AS INTEGER) ELSE 0 END) WHERE kljuc LIKE 'v:%' AND json_extract(podaci, '$.c') > 0`],
+  // dnevnik svih poslatih mejlova (panel: Poslati mejlovi), cuva se 180 dana
+  12: [`CREATE TABLE IF NOT EXISTS mejlovi (id INTEGER PRIMARY KEY AUTOINCREMENT, vreme TEXT NOT NULL, na TEXT, naslov TEXT, vrsta TEXT, html TEXT, uspeh INTEGER NOT NULL DEFAULT 1, greska TEXT)`, `CREATE INDEX IF NOT EXISTS i_mejlovi_na ON mejlovi(na)`],
   6: [`INSERT OR IGNORE INTO kodovi (kod, tip, vrednost, prva) VALUES ('LUXLIGHT5', 'procenat', 5, 1)`],
   5: [`CREATE TABLE IF NOT EXISTS razgovori (id TEXT PRIMARY KEY, vreme TEXT NOT NULL, izmenjeno TEXT NOT NULL, strana TEXT, poruke TEXT NOT NULL, broj INTEGER NOT NULL DEFAULT 0, kontakt TEXT, procitan INTEGER NOT NULL DEFAULT 0, mesto TEXT, uredjaj TEXT)`, `CREATE INDEX IF NOT EXISTS i_razg ON razgovori(izmenjeno)`],
-  4: [`CREATE TABLE IF NOT EXISTS prisutni (hes TEXT PRIMARY KEY, od INTEGER NOT NULL, vreme INTEGER NOT NULL, strana TEXT, mesto TEXT, uredjaj TEXT, izvor TEXT, korpa INTEGER NOT NULL DEFAULT 0) WITHOUT ROWID`] }, VERZIJA = 11;
+  4: [`CREATE TABLE IF NOT EXISTS prisutni (hes TEXT PRIMARY KEY, od INTEGER NOT NULL, vreme INTEGER NOT NULL, strana TEXT, mesto TEXT, uredjaj TEXT, izvor TEXT, korpa INTEGER NOT NULL DEFAULT 0) WITHOUT ROWID`] }, VERZIJA = 12;
 const verzija = db => db.prepare(`SELECT vrednost v FROM podesavanja WHERE kljuc = 'verzija'`).first().then(x => +x?.v || 0).catch(() => 0);
 async function napravi(db) {
   const v = await verzija(db); if (v >= VERZIJA) return; const S = [...SEMA]; for (let i = v + 1; i <= VERZIJA; i++) S.push(...(DOPUNE[i] || [])); S.push(`INSERT INTO podesavanja VALUES ('verzija', '${VERZIJA}') ON CONFLICT (kljuc) DO UPDATE SET vrednost = '${VERZIJA}'`);

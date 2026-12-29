@@ -23,7 +23,7 @@ export async function nalog(p, req, env, ctx, d) {
     const D = dan(), z = await q('SELECT * FROM ulazi WHERE email = ?', em).first(), n = z?.dan === D ? z.danas : 0; if (z && S() - z.poslato < 45) return gr('Kod je upravo poslat. Sačekajte malo pa pokušajte ponovo.', 429, { poslat: true }); if (n >= 6) return gr('Previše zahteva za ovu adresu danas. Pokušajte sutra.', 429);
     if ((await q('SELECT COALESCE(SUM(danas), 0) n FROM ulazi WHERE dan = ?', D).first()).n >= DNEVNO) return gr('Prijava je trenutno zauzeta. Pokušajte kasnije.', 429);
     const x = crypto.getRandomValues(new Uint32Array(1))[0] % 1e6, kod = String(x).padStart(6, '0'); await q('INSERT OR REPLACE INTO ulazi (email, hes, istice, pokusaja, poslato, danas, dan) VALUES (?, ?, ?, 0, ?, ?, ?)', em, await hmac(await tajna(db), `${em}:${kod}`), S() + 600, S(), n + 1, D).run();
-    try { await posalji(env, { na: em, ...poruka(kod) }); } catch (y) { console.error('kod', y.message); await q('UPDATE ulazi SET poslato = 0, hes = \'\' WHERE email = ?', em).run(); return gr('Kod trenutno ne možemo da pošaljemo. Pokušajte malo kasnije.', 503); } return J({ ok: true });
+    try { await posalji(env, { vrsta: 'prijava', na: em, ...poruka(kod) }); } catch (y) { console.error('kod', y.message); await q('UPDATE ulazi SET poslato = 0, hes = \'\' WHERE email = ?', em).run(); return gr('Kod trenutno ne možemo da pošaljemo. Pokušajte malo kasnije.', 503); } return J({ ok: true });
   }
   if (sta === 'prijava' && m === 'POST') {
     const em = t(d.email).toLowerCase(), kod = String(d.kod ?? '').replace(/\D/g, ''); if (!mejl(em) || kod.length !== 6) return gr('Kod ima 6 cifara.');

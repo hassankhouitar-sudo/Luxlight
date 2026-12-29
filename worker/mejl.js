@@ -2,10 +2,16 @@
 import { CFG, SLIKE } from './podaci.js';
 import { din } from './baza.js';
 export const e = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-export async function posalji(env, { na, naslov, html, odgovor, uvod, odjava }) {
+async function slanje(env, { na, naslov, html, odgovor, uvod, odjava }) {
   if (!env.RESEND_API_KEY) throw Error('email nije podesen');
   const r = await fetch(env.RESEND_URL || 'https://api.resend.com/emails', { method: 'POST', headers: { authorization: 'Bearer ' + env.RESEND_API_KEY, 'content-type': 'application/json' }, body: JSON.stringify({ from: env.EMAIL_SA || 'LuxLight <info@podrska.luxlight.rs>', to: [na], subject: naslov, html: html.startsWith('<!doctype') ? html : omot(html, { uvod }), reply_to: odgovor || 'info@luxlight.rs', ...(odjava ? { headers: { 'List-Unsubscribe': `<${odjava}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } } : {}) }) });
   if (!r.ok) throw Object.assign(Error('email ' + r.status), { status: r.status });
+}
+// Svaki mejl (i neuspeo) ide u dnevnik, da vlasnik u panelu vidi sta je kome otislo i kako izgleda. Kod za prijavu se cuva bez sadrzaja.
+export async function posalji(env, o) {
+  let g = null; try { await slanje(env, o); } catch (x) { g = x; }
+  if (env.BAZA) try { await env.BAZA.prepare('INSERT INTO mejlovi (vreme, na, naslov, vrsta, html, uspeh, greska) VALUES (?, ?, ?, ?, ?, ?, ?)').bind(new Date().toISOString(), String(o.na || '').slice(0, 200), String(o.naslov || '').replace(o.vrsta === 'prijava' ? /\d{4,}/g : /$^/, '••••••').slice(0, 300), o.vrsta || '', o.vrsta === 'prijava' ? '' : String(o.html || '').startsWith('<!doctype') ? o.html : omot(o.html || '', { uvod: o.uvod }), g ? 0 : 1, g ? String(g.message || g).slice(0, 200) : null).run(); } catch (x) { console.error('dnevnik mejlova', x.message); }
+  if (g) throw g;
 }
 /* ---------- delovi ---------- */
 const MOR = '#0a1628', ZL = '#b8860b', KREM = '#faf8f2', LIN = '#ddd6c8', SIV = '#6b7280', SER = "Georgia,'Times New Roman',serif", SAN = "Inter,'Helvetica Neue',Arial,sans-serif";

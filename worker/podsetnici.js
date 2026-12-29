@@ -23,7 +23,7 @@ export async function podsetnici(env) {
     // trenutne cene; proizvodi kojih vise nema se izostavljaju
     const stavke = JSON.parse(k.stavke).filter(x => Object.hasOwn(CENE, x.id) && !(iz.v[x.id] ? iz.v[x.id].n : CENE[x.id][4]) && !iz.s.includes(CENE[x.id][3])).map(x => ({ ...x, c: iz.v[x.id]?.c ?? CENE[x.id][2] }));
     const z = await q('UPDATE napustene SET korak = korak + 1, poslato = ? WHERE id = ? AND korak = ?', sada(), k.id, k.korak).run(); if (!z.meta.changes || !mejl(k.email) || !stavke.length) continue;
-    try { await posalji(env, { na: k.email, odgovor: odg, ...zaKorpu[k.korak]({ ...k, osnova: k.osnova || CFG.sajt, stavke, ukupno: stavke.reduce((a, x) => a + x.c * x.q, 0) }, await linkOdjave(db, k.osnova || CFG.sajt, k.email)) }); n++; await q(`INSERT INTO statistika VALUES (?, 'mejl_korpa', ?, 1) ON CONFLICT (dan, vrsta, kljuc) DO UPDATE SET broj = broj + 1`, dan(), String(k.korak + 1)).run(); }
+    try { await posalji(env, { vrsta: 'korpa' + (k.korak + 1), na: k.email, odgovor: odg, ...zaKorpu[k.korak]({ ...k, osnova: k.osnova || CFG.sajt, stavke, ukupno: stavke.reduce((a, x) => a + x.c * x.q, 0) }, await linkOdjave(db, k.osnova || CFG.sajt, k.email)) }); n++; await q(`INSERT INTO statistika VALUES (?, 'mejl_korpa', ?, 1) ON CONFLICT (dan, vrsta, kljuc) DO UPDATE SET broj = broj + 1`, dan(), String(k.korak + 1)).run(); }
     catch (x) { console.error('podsetnik', k.id, x.message); if (!x.status || x.status === 429 || x.status >= 500) { await q('UPDATE napustene SET korak = ?, poslato = ? WHERE id = ?', k.korak, k.poslato, k.id).run(); break; } }
   }
   return n;
