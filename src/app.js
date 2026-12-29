@@ -21,7 +21,7 @@ const mir = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- korpa ---------- */
 const KLJ = 'luxlight_korpa';
-let SIJ_C = 240; const sijCena = () => cene().then(c => { const x = Object.values(c).find(y => y[3] === 'gu10-led-sijalica' && y[1] === '3000K / 7W'); if (x && x[2] !== SIJ_C) { SIJ_C = x[2]; return true; } }).catch(() => 0);
+let SIJ_C = 216; const sijCena = () => cene().then(c => { const x = Object.values(c).find(y => y[3] === 'gu10-led-sijalica' && y[1] === '3000K / 7W'); if (x && x[2] !== SIJ_C) { SIJ_C = x[2]; return true; } }).catch(() => 0);
 const reflektora = k => +(String(k || '').match(/(\d+)\s*reflektor/i)?.[1] || 0);
 export const korpa = { l: LS.g(KLJ, []), cuvaj() { LS.s(KLJ, this.l); brojac(); pamtiKorpu(); }, broj() { return this.l.reduce((a, x) => a + x.q, 0); }, zbir() { return this.l.reduce((a, x) => a + x.q * x.p, 0); },
   dodaj(x) { const k = x.id + JSON.stringify(x.m || {}), p = this.l.find(y => y.k === k); p ? p.q += x.q : this.l.push({ ...x, k }); this.cuvaj(); return k; }, // sijalice uz komplet prate broj kompleta (po jedna za svaki reflektor)
